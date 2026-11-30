@@ -4,11 +4,13 @@
 #
 # 1) Git · Node.js LTS · GitHub CLI 설치 (winget, 이미 있으면 건너뜀)
 # 2) GitHub 로그인 (브라우저 창에서 승인)
-# 3) 바탕화면\컴바인 에 저장소 받기 + 패키지 설치
+# 3) 회사 OneDrive\컴바인 웹사이트 에 저장소 받기 + 패키지 설치
+#    (OneDrive 로 이미 내려와 있으면 그대로 쓰고, OneDrive 가 없는 PC 만 바탕화면\컴바인 에 받음)
 # git·gh는 진행 메시지를 stderr로 내보내므로 Stop 대신 종료 코드로 확인
 $ErrorActionPreference = 'Continue'
 $Repo = 'jeonjinu940-hash/spyder-baseball-combine'
-$Target = Join-Path ([Environment]::GetFolderPath('Desktop')) '컴바인'
+$Target = if ($env:OneDriveCommercial -and (Test-Path $env:OneDriveCommercial)) { Join-Path $env:OneDriveCommercial '컴바인 웹사이트' }
+          else { Join-Path ([Environment]::GetFolderPath('Desktop')) '컴바인' }
 
 function Have($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
 function RefreshPath {

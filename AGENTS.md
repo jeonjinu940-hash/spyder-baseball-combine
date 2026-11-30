@@ -12,14 +12,15 @@
 - 같은 GitHub 저장소를 여러 PC에서 쓴다. **작업 시작 전 항상 `git pull --rebase`**, 끝나면 바로 push해서 다른 PC와 어긋나지 않게 한다.
 - push 충돌이 나면 `git pull --rebase` 후 다시 push. 사용자 파일을 덮어쓰거나 `--force` push 하지 않는다.
 - 사용자는 GitHub 사이트에 직접 들어가지 않는다. 커밋·푸시·배포 확인은 에이전트가 한다.
-- 운영 자료(기록 엑셀·현장 갤러리 원본)는 GitHub에 없고 **구글 드라이브 `컴바인 자료` 폴더**(PC마다 동기화)에 있다.
-  경로는 `local.config.json`의 `dataDir`(PC별, git 제외)로 지정 — `scripts/paths.mjs` 참고. 없으면 프로젝트 폴더를 사용.
+- 프로젝트 폴더는 회사 OneDrive `OneDrive - BrandsUniverse\컴바인 웹사이트` (2026-11-30부터, PC·노트북 공용).
+- 운영 자료(기록 엑셀·현장 갤러리 원본)는 GitHub에 없고 **프로젝트 폴더(OneDrive)에 그대로** 둔다.
+  다른 위치를 쓰려면 `local.config.json`의 `dataDir`(PC별, git 제외)로 지정 — `scripts/paths.mjs` 참고. 없으면 프로젝트 폴더를 사용.
 
 ## 새 PC 첫 설정 (사용자가 "이 PC 세팅해줘"라고 하면)
 1. PowerShell에서 `scripts/setup-windows.ps1` 실행 (아직 저장소가 없으면 아래로 받아서 실행):
    `Invoke-WebRequest https://github.com/jeonjinu940-hash/spyder-baseball-combine/raw/main/scripts/setup-windows.ps1 -OutFile $env:TEMP\combine-setup.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\combine-setup.ps1`
 2. GitHub 로그인 단계에서 터미널에 나오는 **일회용 코드**를 사용자에게 보여주고, 브라우저에서 승인하도록 안내한다 (PC당 1회).
-3. 완료 후 사용자에게 Antigravity에서 `바탕화면\컴바인` 폴더를 열도록 안내한다.
+3. 완료 후 사용자에게 Antigravity에서 `OneDrive - BrandsUniverse\컴바인 웹사이트` 폴더를 열도록 안내한다.
 
 ## 모든 수정 요청 처리 순서 (필수)
 0. `git pull --rebase`로 최신 상태 받기
