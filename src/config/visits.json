@@ -1,0 +1,4 @@
+{
+  "note": "방문자 기록용 구글 Apps Script 웹 앱 URL (…/exec). 비어 있으면 방문 기록·TODAY 표시를 하지 않음. 설치: tools/visitor-sheet/README.md",
+  "endpoint": ""
+}

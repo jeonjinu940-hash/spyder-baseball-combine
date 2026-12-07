@@ -660,6 +660,29 @@ main:focus {
   font-size: 13px;
   color: var(--text-3);
 }
+/* 오늘 방문자 수 (TODAY) — 방문 기록 시트 연결 시에만 표시 */
+.today-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid rgba(196, 30, 42, 0.45);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(74, 8, 13, 0.55), rgba(20, 5, 7, 0.55));
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.today-count b {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.today-count .num {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 720px) {
   .footer-grid {
     grid-template-columns: 1fr;

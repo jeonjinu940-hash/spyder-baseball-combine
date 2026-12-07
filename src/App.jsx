@@ -10,6 +10,7 @@ import Schools from './pages/Schools.jsx';
 import Rankings from './pages/Rankings.jsx';
 import MyRecords from './pages/MyRecords.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { recordVisit } from './lib/visits.js';
 
 // 경로가 바뀌면 맨 위로, #앵커가 있으면 해당 섹션으로 이동
 function ScrollManager() {
@@ -24,6 +25,15 @@ function ScrollManager() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+  return null;
+}
+
+// 페이지를 열 때마다 방문 기록 (관리자 구글 시트) — src/lib/visits.js
+function VisitTracker() {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    recordVisit(pathname + search);
+  }, [pathname, search]);
   return null;
 }
 
@@ -52,6 +62,7 @@ export default function App() {
   return (
     <DataProvider>
       <ScrollManager />
+      <VisitTracker />
       <a className="skip-link" href="#main">본문 바로가기</a>
       <DemoBanner />
       <Header />
