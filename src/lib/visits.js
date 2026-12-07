@@ -62,7 +62,8 @@ export function recordVisit(path) {
   lastSent = path;
   const [vid, first] = stored(localStorage, 'sbc-vid');
   const [sid] = stored(sessionStorage, 'sbc-sid');
-  const params = new URLSearchParams({ mode: 'hit', vid, sid, first: first ? '1' : '0', path, title: document.title, ref: referrer(), ...deviceInfo() });
+  // 주의: Apps Script 웹 앱은 매개변수 이름 'sid'·'c'를 예약해 요청을 막으므로 세션 ID는 'ses'로 보낸다
+  const params = new URLSearchParams({ mode: 'hit', vid, ses: sid, first: first ? '1' : '0', path, title: document.title, ref: referrer(), ...deviceInfo() });
   prevPath = path;
   fetch(`${ENDPOINT}?${params}`, { method: 'GET', redirect: 'follow' })
     .then((r) => r.json())

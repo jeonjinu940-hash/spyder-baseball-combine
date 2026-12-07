@@ -50,7 +50,7 @@ function hit_(p) {
 
     var log = sheet_(ss, LOG, LOG_HEAD, false);
     log.appendRow([
-      time, date, vid, s_(p.sid, 40), p.first === '1' ? 'Y' : '',
+      time, date, vid, s_(p.ses || p.sid, 40), // 사이트는 'ses'로 보냄 ('sid'는 구글 예약어라 요청이 막힘) p.first === '1' ? 'Y' : '',
       s_(p.path, 200), s_(p.title, 120), s_(p.ref, 200),
       s_(p.device, 20), s_(p.browser, 40), s_(p.os, 40), s_(p.screen, 20), s_(p.lang, 20),
     ]);
