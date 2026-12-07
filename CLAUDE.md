@@ -28,7 +28,7 @@
 - 사이트: https://spyder-baseball-combine.onrender.com (GitHub `jeonjinu940-hash/spyder-baseball-combine`, `main` push → 자동 배포)
 - 최근 반영 기록 파일: `(SPYDER) 베이스볼컴바인 기록 (12.01).xlsx` (프로젝트 폴더). 사용자는 날짜별 새 엑셀을 넣고 "기록 반영해줘"라고 요청한다.
 - 참가 학교 21개. 마산용마고는 참가 학교·지도·선수 기록에서 빼고 실시간 순위·나의 기록에만 악력 반영(`schools.json` `rankOnly`·`gripOnly`).
-- 방문자 수(TODAY)·관리자 방문 기록 시트: 코드 완료, **사용자가 구글 시트에 Apps Script 설치 후 웹 앱 URL 전달 대기** → 받으면 `src/config/visits.json` `endpoint` 에 넣고 배포, TODAY 표시 PC·모바일 확인 (`tools/visitor-sheet/README.md`).
+- 방문자 수(TODAY)·관리자 방문 기록 시트: 연결 완료(2026-12-07). 시트 https://docs.google.com/spreadsheets/d/1BV6TRMhG8HMMdYrTxk2vImvidMKIQd1C-aVkOOE7wVA , 웹 앱 URL 은 `src/config/visits.json`. Apps Script 매개변수 `sid`·`c` 는 구글 예약어(요청 막힘). 시트에 배포된 코드는 세션 ID 를 `sid` 로 읽는 구버전 — 사용자가 `tools/visitor-sheet/Code.gs` 새 버전을 다시 배포하기 전까지 '세션 ID' 열은 비어 있음.
 - 포지션: `야수`만 적힌 선수는 학교 시트 세부 포지션, `외야수 / 투수` 같은 복수 표기는 앞 포지션만 (import 스크립트 자동).
 - 나의 기록 보기: 실제 아이디 파일 `(COMBINE) 학교별 온라인몰 할인 쿠폰 증정 명단.xlsx` 반영(2026-12-07, 50명 연결). 아직 5개 학교 시트만 있음 — 다른 학교 명단이 추가되면 원본(`AI 자동화` 폴더)을 다시 복사해 반영.
 - PRD Change Log 의 "확인 필요" 항목(북일고·광주일고 지역 구분 등)은 운영팀 확인 대기.
