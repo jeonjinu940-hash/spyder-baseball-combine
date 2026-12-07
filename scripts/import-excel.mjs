@@ -104,7 +104,8 @@ function main() {
     process.exit(1);
   }
 
-  const { season, schools } = readJson(SCHOOLS);
+  const { season, schools, excluded = [] } = readJson(SCHOOLS);
+  const skipped = {}; // 사이트에서 뺀 학교(excluded)의 행 수
   const byName = Object.fromEntries(schools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
   const wb = XLSX.read(readFileSync(file), { type: 'buffer' });
   const ws = wb.Sheets[RECORD_SHEET];
@@ -143,6 +144,10 @@ function main() {
     if (!schoolName && !name) return; // 빈 행
     const err = (msg) => errors.push(`${line}행 (${schoolName || '?'} ${name || '?'}): ${msg}`);
     if (!schoolName) return err('학교 누락');
+    if (excluded.includes(schoolName)) {
+      skipped[schoolName] = (skipped[schoolName] ?? 0) + 1;
+      return;
+    }
     if (!name) return err('이름 누락');
     const school = byName[schoolName];
     if (!school) return err(`참가 학교 목록에 없는 학교 "${schoolName}"`);
@@ -163,6 +168,7 @@ function main() {
   });
 
   console.log(`\n파일: ${basename(file)}  ·  측정 선수 ${measured.length}명 · 학교 ${Object.keys(seq).length}곳`);
+  for (const [s, n] of Object.entries(skipped)) console.log(`  제외 학교: ${s} ${n}행 (schools.json excluded — 사이트·순위·나의 기록에 싣지 않음)`);
 
   if (errors.length) {
     console.error(`\n✖ 검증 실패: 오류 ${errors.length}건 — 기존 공개 데이터는 변경되지 않았습니다.\n`);

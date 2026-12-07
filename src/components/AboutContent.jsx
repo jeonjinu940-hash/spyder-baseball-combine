@@ -31,7 +31,7 @@ export default function AboutContent() {
           <div className="notice mt-24">
             <span className="i" aria-hidden="true">i</span>
             <span>
-              <strong>2026 시범 운영</strong> — 전국 고교 야구 104개 팀 중 22개 팀이 참가합니다.{' '}
+              <strong>2026 시범 운영</strong> — 전국 고교 야구 104개 팀 중 21개 팀이 참가합니다.{' '}
               <Link to="/schools">참가 학교 보기 →</Link>
             </span>
           </div>
