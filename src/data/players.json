@@ -317,7 +317,7 @@
       "name": "조원빈",
       "schoolId": "kyunggi-commercial",
       "grade": "2",
-      "position": "야수",
+      "position": "외야수",
       "measuredAt": "2026-10-14",
       "measuredWeekday": "수",
       "schoolRank": 1,
@@ -333,7 +333,7 @@
       "name": "주하율",
       "schoolId": "kyunggi-commercial",
       "grade": "1",
-      "position": "야수",
+      "position": "내야수",
       "measuredAt": "2026-10-14",
       "measuredWeekday": "수",
       "schoolRank": 2,
@@ -349,7 +349,7 @@
       "name": "이준우",
       "schoolId": "kyunggi-commercial",
       "grade": "2",
-      "position": "야수",
+      "position": "내야수",
       "measuredAt": "2026-10-14",
       "measuredWeekday": "수",
       "schoolRank": 3,
@@ -365,7 +365,7 @@
       "name": "정이준",
       "schoolId": "kyunggi-commercial",
       "grade": "1",
-      "position": "야수",
+      "position": "포수",
       "measuredAt": "2026-10-14",
       "measuredWeekday": "수",
       "schoolRank": 4,
@@ -381,7 +381,7 @@
       "name": "신승원",
       "schoolId": "kyunggi-commercial",
       "grade": "2",
-      "position": "야수",
+      "position": "내야수",
       "measuredAt": "2026-10-14",
       "measuredWeekday": "수",
       "schoolRank": 5,
@@ -1931,7 +1931,7 @@
         "name": "조원빈",
         "schoolId": "kyunggi-commercial",
         "grade": "2",
-        "position": "야수",
+        "position": "외야수",
         "playerId": "kyunggi-commercial-5"
       },
       {
@@ -2005,7 +2005,7 @@
         "name": "조원빈",
         "schoolId": "kyunggi-commercial",
         "grade": "2",
-        "position": "야수",
+        "position": "외야수",
         "playerId": "kyunggi-commercial-5"
       },
       {
@@ -2077,7 +2077,7 @@
         "name": "주하율",
         "schoolId": "kyunggi-commercial",
         "grade": "1",
-        "position": "야수",
+        "position": "내야수",
         "playerId": "kyunggi-commercial-6"
       },
       {
@@ -2142,7 +2142,7 @@
         "name": "조원빈",
         "schoolId": "kyunggi-commercial",
         "grade": "2",
-        "position": "야수",
+        "position": "외야수",
         "playerId": "kyunggi-commercial-5"
       },
       {
@@ -2169,7 +2169,7 @@
         "name": "주하율",
         "schoolId": "kyunggi-commercial",
         "grade": "1",
-        "position": "야수",
+        "position": "내야수",
         "playerId": "kyunggi-commercial-6"
       },
       {
@@ -2302,6 +2302,16 @@
       },
       {
         "rank": 5,
+        "value": 75.4,
+        "name": "이승수",
+        "schoolId": "masan-yongma",
+        "schoolName": "마산용마고",
+        "grade": "1",
+        "position": "내야수",
+        "playerId": null
+      },
+      {
+        "rank": 6,
         "value": 75.1,
         "name": "권혁준",
         "schoolId": "deoksu",
@@ -2310,7 +2320,7 @@
         "playerId": "deoksu-2"
       },
       {
-        "rank": 5,
+        "rank": 6,
         "value": 75.1,
         "name": "이홍석",
         "schoolId": "deoksu",
@@ -2319,7 +2329,7 @@
         "playerId": "deoksu-4"
       },
       {
-        "rank": 7,
+        "rank": 8,
         "value": 74.2,
         "name": "정주원",
         "schoolId": "busan",
@@ -2328,7 +2338,7 @@
         "playerId": null
       },
       {
-        "rank": 8,
+        "rank": 9,
         "value": 74.1,
         "name": "이성곤",
         "schoolId": "choongam",
@@ -2337,7 +2347,7 @@
         "playerId": "choongam-7"
       },
       {
-        "rank": 9,
+        "rank": 10,
         "value": 73.6,
         "name": "이동윤",
         "schoolId": "daejeon",
@@ -2346,7 +2356,7 @@
         "playerId": null
       },
       {
-        "rank": 10,
+        "rank": 11,
         "value": 73.5,
         "name": "이승진",
         "schoolId": "bugil",
@@ -2355,7 +2365,7 @@
         "playerId": null
       },
       {
-        "rank": 11,
+        "rank": 12,
         "value": 72.9,
         "name": "김재혁",
         "schoolId": "choongam",
@@ -2364,7 +2374,7 @@
         "playerId": null
       },
       {
-        "rank": 12,
+        "rank": 13,
         "value": 72.8,
         "name": "전영훈",
         "schoolId": "sekwang",
@@ -2373,7 +2383,7 @@
         "playerId": "sekwang-6"
       },
       {
-        "rank": 13,
+        "rank": 14,
         "value": 72.6,
         "name": "김도윤",
         "schoolId": "gaesung",
@@ -2382,21 +2392,12 @@
         "playerId": "gaesung-2"
       },
       {
-        "rank": 13,
+        "rank": 14,
         "value": 72.6,
         "name": "송준혁",
         "schoolId": "yatap",
         "grade": "1",
         "position": "투수",
-        "playerId": null
-      },
-      {
-        "rank": 15,
-        "value": 72.3,
-        "name": "박율민",
-        "schoolId": "choongam",
-        "grade": "1",
-        "position": "내야수",
         "playerId": null
       }
     ]

@@ -46,7 +46,7 @@ export default function Rankings() {
   const podium = rows.filter((r) => r.rank <= 3);
   const rest = rows.filter((r) => r.rank > 3);
 
-  const meta = (r) => [schoolsById[r.schoolId]?.name, r.grade ? `${r.grade}학년` : null, r.position].filter(Boolean).join(' · ');
+  const meta = (r) => [schoolsById[r.schoolId]?.name ?? r.schoolName, r.grade ? `${r.grade}학년` : null, r.position].filter(Boolean).join(' · ');
 
   return (
     <>

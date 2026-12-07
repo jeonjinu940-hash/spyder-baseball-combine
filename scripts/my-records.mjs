@@ -86,9 +86,11 @@ function encrypt(key, data) {
 }
 
 // measured: import-excel의 전체 측정 선수, 반환: 경고 목록·매칭 수. confirm일 때만 파일 기록
-export function buildMyRecords({ measured, schools, excluded = [], schedule, measuredSchools, updatedAt, idsFile, confirm }) {
-  const schoolsById = Object.fromEntries(schools.map((s) => [s.id, s]));
-  const byName = Object.fromEntries(schools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
+export function buildMyRecords({ measured, schools, rankOnly = [], schedule, measuredSchools, updatedAt, idsFile, confirm }) {
+  // 순위 전용 학교(예: 마산용마고 악력만)도 나의 기록에는 포함
+  const allSchools = [...schools, ...rankOnly];
+  const schoolsById = Object.fromEntries(allSchools.map((s) => [s.id, s]));
+  const byName = Object.fromEntries(allSchools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
   const warnings = [];
 
   // 교내 순위(전원)·전체 순위(55m)
@@ -105,7 +107,7 @@ export function buildMyRecords({ measured, schools, excluded = [], schedule, mea
     ranked.filter((p) => p.schoolId === s.id).forEach((p, i) => schoolRank.set(p, i + 1));
   }
 
-  const ids = readIds(idsFile).filter((r) => !excluded.includes(r.school)); // 사이트에서 뺀 학교는 조용히 건너뜀
+  const ids = readIds(idsFile);
   const matched = new Map(); // 선수 → 아이디
   for (const r of ids) {
     if (!r.name || !r.id) {
@@ -156,9 +158,9 @@ export function buildMyRecords({ measured, schools, excluded = [], schedule, mea
         position: p.position,
         measuredAt: schedule[p.schoolId]?.date ?? null,
         measuredWeekday: schedule[p.schoolId]?.weekday ?? null,
-        records: { split5: p.m5, split27: p.m27, sprint: p.m55, grip: ms?.gripMeasured ? p.grip : null },
+        records: { split5: p.m5, split27: p.m27, sprint: p.m55, grip: ms?.gripMeasured || p.rankOnly ? p.grip : null },
         schoolRank: schoolRank.get(p) ?? null,
-        schoolCount: ms?.measuredCount ?? null,
+        schoolCount: ms?.measuredCount ?? measured.filter((q) => q.schoolId === p.schoolId).length,
         overallRank: overall.get(p) ?? null,
         overallCount: ranked.length,
         updatedAt,

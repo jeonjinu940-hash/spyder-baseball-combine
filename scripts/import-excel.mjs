@@ -67,6 +67,35 @@ function parseNumber(v, label, err) {
   return Math.round(n * 1000) / 1000;
 }
 
+// 포지션 표기 정리: '외야수 / 투수'처럼 두 개면 앞의 포지션만 사용
+function normPosition(v) {
+  if (!v) return null;
+  return v.split('/')[0].trim() || null;
+}
+const normKey = (s) => clean(s).replace(/\s+/g, '');
+
+// 학교 시트(시트 이름 = 학교명)의 이름 → 포지션. 이름·포지션 열만 읽는다
+const sheetPosCache = new Map();
+function schoolSheetPositions(wb, ...sheetNames) {
+  const sheet = sheetNames.find((n) => wb.Sheets[n]);
+  if (!sheet) return {};
+  if (sheetPosCache.has(sheet)) return sheetPosCache.get(sheet);
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheet], { header: 1, defval: null, raw: false });
+  const out = {};
+  const h = rows.findIndex((r) => r.map(clean).includes('이름') && r.map(clean).includes('포지션'));
+  if (h >= 0) {
+    const ni = rows[h].map(clean).indexOf('이름');
+    const pi = rows[h].map(clean).indexOf('포지션');
+    for (const r of rows.slice(h + 1)) {
+      const n = normKey(r[ni]);
+      const p = normPosition(clean(r[pi]));
+      if (n && p && !(n in out)) out[n] = p;
+    }
+  }
+  sheetPosCache.set(sheet, out);
+  return out;
+}
+
 // 파일 이름의 (10.28) → 2026-10-28 (시즌 연도 기준)
 function dateFromFilename(file, season) {
   const m = basename(file).match(/\((\d{1,2})\.(\d{1,2})\)/);
@@ -104,8 +133,11 @@ function main() {
     process.exit(1);
   }
 
-  const { season, schools, excluded = [] } = readJson(SCHOOLS);
-  const skipped = {}; // 사이트에서 뺀 학교(excluded)의 행 수
+  const { season, schools, rankOnly = [] } = readJson(SCHOOLS);
+  // 순위·나의 기록에만 넣는 학교(참가 학교 목록·지도·선수 기록 제외)
+  const rankOnlyByName = Object.fromEntries(rankOnly.map((s) => [s.name, s]));
+  const rankOnlyCount = {};
+  const positionFixes = [];
   const byName = Object.fromEntries(schools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
   const wb = XLSX.read(readFileSync(file), { type: 'buffer' });
   const ws = wb.Sheets[RECORD_SHEET];
@@ -144,31 +176,49 @@ function main() {
     if (!schoolName && !name) return; // 빈 행
     const err = (msg) => errors.push(`${line}행 (${schoolName || '?'} ${name || '?'}): ${msg}`);
     if (!schoolName) return err('학교 누락');
-    if (excluded.includes(schoolName)) {
-      skipped[schoolName] = (skipped[schoolName] ?? 0) + 1;
-      return;
-    }
     if (!name) return err('이름 누락');
-    const school = byName[schoolName];
+    const ro = rankOnlyByName[schoolName];
+    const school = byName[schoolName] ?? ro;
     if (!school) return err(`참가 학교 목록에 없는 학교 "${schoolName}"`);
 
-    seq[school.id] = (seq[school.id] ?? 0) + 1;
-    measured.push({
+    const p = {
       line,
-      seq: seq[school.id],
       schoolId: school.id,
       name,
       grade: clean(r[col.grade]) || null,
-      position: clean(r[col.position]) || null,
+      position: normPosition(clean(r[col.position]) || null),
       m5: col.m5 != null ? parseNumber(r[col.m5], '5m', err) : null,
       m27: col.m27 != null ? parseNumber(r[col.m27], '27m', err) : null,
       m55: parseNumber(r[col.m55], '55m', err),
       grip: col.grip != null ? parseNumber(r[col.grip], '악력', err) : null,
-    });
+    };
+    // '전체 측정표'에 '야수'로만 적힌 선수는 학교 시트의 세부 포지션(내야수·외야수·포수)을 사용
+    if (p.position === '야수') {
+      const detail = schoolSheetPositions(wb, school.name, schoolName)[normKey(name)];
+      if (detail && detail !== '야수') {
+        positionFixes.push(`${school.name} ${name}: 야수 → ${detail}`);
+        p.position = detail;
+      }
+    }
+    if (ro) {
+      // 순위 전용 학교: 참가 학교 집계(seq)에 넣지 않음. gripOnly면 악력만 사용
+      rankOnlyCount[ro.name] = (rankOnlyCount[ro.name] ?? 0) + 1;
+      p.seq = rankOnlyCount[ro.name];
+      p.rankOnly = true;
+      if (ro.gripOnly) p.m5 = p.m27 = p.m55 = null;
+    } else {
+      seq[school.id] = (seq[school.id] ?? 0) + 1;
+      p.seq = seq[school.id];
+    }
+    measured.push(p);
   });
 
   console.log(`\n파일: ${basename(file)}  ·  측정 선수 ${measured.length}명 · 학교 ${Object.keys(seq).length}곳`);
-  for (const [s, n] of Object.entries(skipped)) console.log(`  제외 학교: ${s} ${n}행 (schools.json excluded — 사이트·순위·나의 기록에 싣지 않음)`);
+  for (const [s, n] of Object.entries(rankOnlyCount)) {
+    const gripOnly = rankOnly.find((x) => x.name === s)?.gripOnly;
+    console.log(`  순위 전용 학교: ${s} ${n}명 — 참가 학교·선수 기록 제외, 실시간 순위·나의 기록에${gripOnly ? ' 악력만' : ''} 반영`);
+  }
+  if (positionFixes.length) console.log(`  포지션 보정 ${positionFixes.length}명 (학교 시트 기준): ${positionFixes.join(', ')}`);
 
   if (errors.length) {
     console.error(`\n✖ 검증 실패: 오류 ${errors.length}건 — 기존 공개 데이터는 변경되지 않았습니다.\n`);
@@ -177,7 +227,7 @@ function main() {
   }
 
   // 학교별 55M 상위 5명 (동기록 시 27m → 5m → 측정 순번 순)
-  const schedule = readSchedule(wb, schools, season);
+  const schedule = readSchedule(wb, [...schools, ...rankOnly], season);
   const warnings = [];
   const players = [];
   const measuredSchools = [];
@@ -235,6 +285,8 @@ function main() {
           value: p[b.field],
           name: p.name,
           schoolId: p.schoolId,
+          // 순위 전용 학교는 참가 학교 목록에 없으므로 학교명을 함께 저장
+          ...(p.rankOnly ? { schoolName: rankOnly.find((s) => s.id === p.schoolId).name } : {}),
           grade: p.grade,
           position: p.position,
           playerId: publishedIds.has(id) ? id : null,
@@ -242,8 +294,8 @@ function main() {
       })
       .filter((r) => r.rank <= RANK_LIMIT);
   }
-  const rankOnly = new Set(Object.values(rankings).flat().filter((r) => !r.playerId).map((r) => `${r.schoolId}:${r.name}`));
-  console.log(`  실시간 순위: 보드 ${RANK_BOARDS.length}개 × TOP ${RANK_LIMIT} (상위 5명 밖 선수 ${rankOnly.size}명은 순위에만 표시)`);
+  const rankOnlyPlayers = new Set(Object.values(rankings).flat().filter((r) => !r.playerId).map((r) => `${r.schoolId}:${r.name}`));
+  console.log(`  실시간 순위: 보드 ${RANK_BOARDS.length}개 × TOP ${RANK_LIMIT} (상위 5명 밖 선수 ${rankOnlyPlayers.size}명은 순위에만 표시)`);
 
   warnings.forEach((w) => console.log(`  ⚠ ${w}`));
   console.log(`\n✔ 검증 통과 — 공개 대상: ${measuredSchools.length}개 학교 × 상위 ${TOP_N}명 = ${players.length}명`);
@@ -268,7 +320,7 @@ function main() {
   const idsArg = args.includes('--ids') ? args[args.indexOf('--ids') + 1] : null;
   const idsFile = findIdsFile(idsArg);
   if (idsFile && existsSync(idsFile)) {
-    const my = buildMyRecords({ measured, schools, excluded, schedule, measuredSchools, updatedAt, idsFile, confirm });
+    const my = buildMyRecords({ measured, schools, rankOnly, schedule, measuredSchools, updatedAt, idsFile, confirm });
     console.log(`\n나의 기록 보기: 아이디 파일 ${my.idsFile} · ${my.idsCount}건 중 ${my.matchedCount}명 연결 (아이디 없는 측정 선수 ${my.noIdCount}명)`);
     my.warnings.slice(0, 50).forEach((w) => console.log(`  ⚠ ${w}`));
     if (my.warnings.length > 50) console.log(`  ... 외 ${my.warnings.length - 50}건`);

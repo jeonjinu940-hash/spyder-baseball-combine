@@ -1,7 +1,9 @@
 {
   "season": "2026",
-  "note": "2026 시범 운영 공식 참가 학교 21개 (PRD 4.4). aliases는 기록 엑셀에 쓰인 다른 표기, excluded는 엑셀에 있어도 사이트에 싣지 않는 학교. region은 운영팀 제공 지역 구분, province는 지도 표시용 시·도.",
-  "excluded": ["마산용마고"],
+  "note": "2026 시범 운영 공식 참가 학교 21개 (PRD 4.4). aliases는 기록 엑셀에 쓰인 다른 표기, rankOnly는 참가 학교 목록·지도·선수 기록에는 싣지 않고 실시간 순위·나의 기록에만 넣는 학교(gripOnly: 악력만). region은 운영팀 제공 지역 구분, province는 지도 표시용 시·도.",
+  "rankOnly": [
+    { "id": "masan-yongma", "name": "마산용마고", "gripOnly": true }
+  ],
   "schools": [
     { "id": "convention", "name": "컨벤션고", "region": "서울", "province": "seoul" },
     { "id": "seongnam", "name": "성남고", "region": "서울", "province": "seoul" },
