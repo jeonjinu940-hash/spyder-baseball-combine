@@ -23,6 +23,6 @@
     { "id": "gwangju-dongsung", "name": "광주동성고", "region": "전남", "province": "jeonnam" },
     { "id": "sekwang", "name": "세광고", "region": "충청북도", "province": "chungbuk" },
     { "id": "daegu", "name": "대구고", "region": "대구", "province": "daegu" },
-    { "id": "bugil", "name": "북일고", "region": "대전", "province": "daejeon" }
+    { "id": "bugil", "name": "북일고", "region": "천안", "province": "chungnam", "city": "천안" }
   ]
 }

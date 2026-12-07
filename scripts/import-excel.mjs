@@ -268,7 +268,7 @@ function main() {
   const idsArg = args.includes('--ids') ? args[args.indexOf('--ids') + 1] : null;
   const idsFile = findIdsFile(idsArg);
   if (idsFile && existsSync(idsFile)) {
-    const my = buildMyRecords({ measured, schools, schedule, measuredSchools, updatedAt, idsFile, confirm });
+    const my = buildMyRecords({ measured, schools, excluded, schedule, measuredSchools, updatedAt, idsFile, confirm });
     console.log(`\n나의 기록 보기: 아이디 파일 ${my.idsFile} · ${my.idsCount}건 중 ${my.matchedCount}명 연결 (아이디 없는 측정 선수 ${my.noIdCount}명)`);
     my.warnings.slice(0, 50).forEach((w) => console.log(`  ⚠ ${w}`));
     if (my.warnings.length > 50) console.log(`  ... 외 ${my.warnings.length - 50}건`);

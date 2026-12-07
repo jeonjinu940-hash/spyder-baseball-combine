@@ -26,7 +26,7 @@ export function findIdsFile(arg) {
     .filter(existsSync)
     .flatMap((d) =>
       readdirSync(d)
-        .filter((f) => /\.(xlsx|csv)$/i.test(f) && !f.startsWith('~$') && /아이디|(^|[^a-z])id([^a-z]|$)/i.test(f))
+        .filter((f) => /\.(xlsx|csv)$/i.test(f) && !f.startsWith('~$') && /아이디|쿠폰 증정 명단|(^|[^a-z])id([^a-z]|$)/i.test(f))
         .map((f) => join(d, f)),
     );
   list.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
@@ -50,16 +50,22 @@ function readIds(file) {
       id: head.findIndex((c) => /아이디|^id$|온라인몰/i.test(c)),
       school: head.indexOf('학교'),
       grade: head.indexOf('학년'),
+      role: head.indexOf('구분'),
     };
+    // 학교 칸이 병합돼 첫 행에만 있는 명단(학교별 시트): 위 값을 이어받고, 없으면 시트 이름
+    let lastSchool = '';
     rows.slice(h + 1).forEach((r, k) => {
+      if (col.school >= 0 && clean(r[col.school])) lastSchool = clean(r[col.school]);
       const nm = clean(r[col.name]);
       const id = clean(r[col.id]);
       if (!nm && !id) return;
+      // 감독·코치 행은 선수가 아니므로 제외
+      if (col.role >= 0 && /감독|코치/.test(clean(r[col.role]))) return;
       out.push({
         line: `${name} ${h + k + 2}행`,
         name: nm,
         id,
-        school: col.school >= 0 ? clean(r[col.school]) : '',
+        school: col.school >= 0 ? lastSchool || clean(name) : '',
         grade: col.grade >= 0 ? clean(r[col.grade]) : '',
       });
     });
@@ -80,7 +86,7 @@ function encrypt(key, data) {
 }
 
 // measured: import-excel의 전체 측정 선수, 반환: 경고 목록·매칭 수. confirm일 때만 파일 기록
-export function buildMyRecords({ measured, schools, schedule, measuredSchools, updatedAt, idsFile, confirm }) {
+export function buildMyRecords({ measured, schools, excluded = [], schedule, measuredSchools, updatedAt, idsFile, confirm }) {
   const schoolsById = Object.fromEntries(schools.map((s) => [s.id, s]));
   const byName = Object.fromEntries(schools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
   const warnings = [];
@@ -99,7 +105,7 @@ export function buildMyRecords({ measured, schools, schedule, measuredSchools, u
     ranked.filter((p) => p.schoolId === s.id).forEach((p, i) => schoolRank.set(p, i + 1));
   }
 
-  const ids = readIds(idsFile);
+  const ids = readIds(idsFile).filter((r) => !excluded.includes(r.school)); // 사이트에서 뺀 학교는 조용히 건너뜀
   const matched = new Map(); // 선수 → 아이디
   for (const r of ids) {
     if (!r.name || !r.id) {
@@ -130,13 +136,18 @@ export function buildMyRecords({ measured, schools, schedule, measuredSchools, u
     rmSync(OUT, { recursive: true, force: true });
     mkdirSync(OUT, { recursive: true });
     const seen = new Set();
+    let written = 0;
     for (const [p, id] of matched) {
-      const { file, key } = deriveKey(p.name, id);
+     // 간편가입(카카오 @k·네이버 @n 등) 아이디는 '@x'를 뺀 입력으로도 열리게 같은 기록을 하나 더 저장
+     const variants = [id, ...(/^[^@\s]+@[a-z]$/i.test(id) ? [id.replace(/@[a-z]$/i, '')] : [])];
+     for (const [vi, idv] of variants.entries()) {
+      const { file, key } = deriveKey(p.name, idv);
       if (seen.has(file)) {
-        warnings.push(`${p.name}: 이름+아이디 조합 중복 — 건너뜀`);
+        if (vi === 0) warnings.push(`${p.name}: 이름+아이디 조합 중복 — 건너뜀`);
         continue;
       }
       seen.add(file);
+      if (vi === 0) written++;
       const ms = measuredSchools.find((m) => m.schoolId === p.schoolId);
       const data = {
         name: p.name,
@@ -153,9 +164,10 @@ export function buildMyRecords({ measured, schools, schedule, measuredSchools, u
         updatedAt,
       };
       writeFileSync(join(OUT, `${file}.json`), JSON.stringify(encrypt(key, data)));
+     }
     }
     // 공개해도 되는 요약만 (선수 정보 없음)
-    writeFileSync(join(OUT, 'index.json'), JSON.stringify({ updatedAt, count: seen.size, iterations: MY_ITERATIONS }));
+    writeFileSync(join(OUT, 'index.json'), JSON.stringify({ updatedAt, count: written, iterations: MY_ITERATIONS }));
   }
 
   return { idsCount: ids.length, matchedCount: matched.size, noIdCount: noId.length, warnings, idsFile: basename(idsFile) };
