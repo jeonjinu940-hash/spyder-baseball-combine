@@ -30,7 +30,7 @@ function parseFolder(name) {
   const m = name.trim().match(/^(?:(\d{4})[.\-/])?(\d{1,2})[.\-/](\d{1,2})\.?\s+(.+)$/);
   if (!m) return null;
   const [, y, mo, d, schoolText] = m;
-  const school = schools.find((s) => s.name === schoolText.trim() || fullSchoolName(s) === schoolText.trim());
+  const school = schools.find((s) => s.name === schoolText.trim() || (s.aliases ?? []).includes(schoolText.trim()) || fullSchoolName(s) === schoolText.trim());
   return {
     year: y ?? season,
     month: mo.padStart(2, '0'),

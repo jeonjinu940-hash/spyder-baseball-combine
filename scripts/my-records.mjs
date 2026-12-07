@@ -82,7 +82,7 @@ function encrypt(key, data) {
 // measured: import-excel의 전체 측정 선수, 반환: 경고 목록·매칭 수. confirm일 때만 파일 기록
 export function buildMyRecords({ measured, schools, schedule, measuredSchools, updatedAt, idsFile, confirm }) {
   const schoolsById = Object.fromEntries(schools.map((s) => [s.id, s]));
-  const byName = Object.fromEntries(schools.map((s) => [s.name, s]));
+  const byName = Object.fromEntries(schools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
   const warnings = [];
 
   // 교내 순위(전원)·전체 순위(55m)

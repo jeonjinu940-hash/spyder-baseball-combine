@@ -82,7 +82,7 @@ function readSchedule(wb, schools, season) {
   for (const row of XLSX.utils.sheet_to_json(ws, { header: 1, defval: null, raw: false })) {
     const cells = row.map(clean);
     const dateCell = cells.find((c) => /^\d{1,2}\/\d{1,2}/.test(c));
-    const school = schools.find((s) => cells.includes(s.name));
+    const school = schools.find((s) => [s.name, ...(s.aliases ?? [])].some((n) => cells.includes(n)));
     if (!dateCell || !school) continue;
     const [, mo, d] = dateCell.match(/^(\d{1,2})\/(\d{1,2})/);
     const weekday = dateCell.match(/\(([월화수목금토일])\)/)?.[1] ?? null;
@@ -105,7 +105,7 @@ function main() {
   }
 
   const { season, schools } = readJson(SCHOOLS);
-  const byName = Object.fromEntries(schools.map((s) => [s.name, s]));
+  const byName = Object.fromEntries(schools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
   const wb = XLSX.read(readFileSync(file), { type: 'buffer' });
   const ws = wb.Sheets[RECORD_SHEET];
   if (!ws) {

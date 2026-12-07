@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-10-28",
-  "source": "(SPYDER) 베이스볼컴바인 기록 (10.28).xlsx",
+  "updatedAt": "2026-12-01",
+  "source": "(SPYDER) 베이스볼컴바인 기록 (12.01).xlsx",
   "topN": 5,
   "measuredSchools": [
     {
@@ -64,6 +64,97 @@
       "measuredAt": "2026-10-28",
       "measuredWeekday": "수",
       "measuredCount": 15,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "busan",
+      "measuredAt": "2026-11-02",
+      "measuredWeekday": "월",
+      "measuredCount": 22,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "gaesung",
+      "measuredAt": "2026-11-03",
+      "measuredWeekday": "화",
+      "measuredCount": 18,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "kyungnam",
+      "measuredAt": "2026-11-04",
+      "measuredWeekday": "수",
+      "measuredCount": 28,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "masan-yongma",
+      "measuredAt": "2026-11-05",
+      "measuredWeekday": "목",
+      "measuredCount": 26,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "gangneung",
+      "measuredAt": "2026-11-09",
+      "measuredWeekday": "월",
+      "measuredCount": 18,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "yatap",
+      "measuredAt": "2026-11-11",
+      "measuredWeekday": "수",
+      "measuredCount": 17,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "daejeon",
+      "measuredAt": "2026-11-12",
+      "measuredWeekday": "목",
+      "measuredCount": 20,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "choongam",
+      "measuredAt": "2026-11-13",
+      "measuredWeekday": "금",
+      "measuredCount": 17,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "gwangju-first",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "measuredCount": 22,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "gwangju-dongsung",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "measuredCount": 21,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "sekwang",
+      "measuredAt": "2026-11-17",
+      "measuredWeekday": "화",
+      "measuredCount": 28,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "daegu",
+      "measuredAt": "2026-11-24",
+      "measuredWeekday": "화",
+      "measuredCount": 30,
+      "gripMeasured": true
+    },
+    {
+      "schoolId": "bugil",
+      "measuredAt": "2026-11-30",
+      "measuredWeekday": "월",
+      "measuredCount": 23,
       "gripMeasured": true
     }
   ],
@@ -787,6 +878,966 @@
         "sprint": 6.908,
         "grip": 70
       }
+    },
+    {
+      "id": "busan-5",
+      "name": "이창민",
+      "schoolId": "busan",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-02",
+      "measuredWeekday": "월",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.113,
+        "split27": 3.878,
+        "sprint": 6.976,
+        "grip": 54.4
+      }
+    },
+    {
+      "id": "busan-4",
+      "name": "최현웅",
+      "schoolId": "busan",
+      "grade": "1",
+      "position": "내야수",
+      "measuredAt": "2026-11-02",
+      "measuredWeekday": "월",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.024,
+        "split27": 3.804,
+        "sprint": 6.992,
+        "grip": 45.3
+      }
+    },
+    {
+      "id": "busan-18",
+      "name": "문승찬",
+      "schoolId": "busan",
+      "grade": "1",
+      "position": "투수",
+      "measuredAt": "2026-11-02",
+      "measuredWeekday": "월",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.083,
+        "split27": 3.93,
+        "sprint": 7.165,
+        "grip": 62.4
+      }
+    },
+    {
+      "id": "busan-3",
+      "name": "하현진",
+      "schoolId": "busan",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-02",
+      "measuredWeekday": "월",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.075,
+        "split27": 3.978,
+        "sprint": 7.188,
+        "grip": 63.5
+      }
+    },
+    {
+      "id": "busan-6",
+      "name": "노현서",
+      "schoolId": "busan",
+      "grade": "1",
+      "position": "내야수",
+      "measuredAt": "2026-11-02",
+      "measuredWeekday": "월",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.006,
+        "split27": 3.884,
+        "sprint": 7.256,
+        "grip": 53.7
+      }
+    },
+    {
+      "id": "gaesung-12",
+      "name": "배민성",
+      "schoolId": "gaesung",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-03",
+      "measuredWeekday": "화",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.191,
+        "split27": 3.932,
+        "sprint": 7.015,
+        "grip": 50.4
+      }
+    },
+    {
+      "id": "gaesung-4",
+      "name": "강민준",
+      "schoolId": "gaesung",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-03",
+      "measuredWeekday": "화",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.172,
+        "split27": 3.966,
+        "sprint": 7.118,
+        "grip": 58.1
+      }
+    },
+    {
+      "id": "gaesung-13",
+      "name": "전영웅",
+      "schoolId": "gaesung",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-03",
+      "measuredWeekday": "화",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.207,
+        "split27": 3.999,
+        "sprint": 7.135,
+        "grip": 68.8
+      }
+    },
+    {
+      "id": "gaesung-2",
+      "name": "김도윤",
+      "schoolId": "gaesung",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-03",
+      "measuredWeekday": "화",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.174,
+        "split27": 3.952,
+        "sprint": 7.141,
+        "grip": 72.6
+      }
+    },
+    {
+      "id": "gaesung-3",
+      "name": "강대호",
+      "schoolId": "gaesung",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-03",
+      "measuredWeekday": "화",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.176,
+        "split27": 3.994,
+        "sprint": 7.179,
+        "grip": 56.2
+      }
+    },
+    {
+      "id": "kyungnam-10",
+      "name": "하지후",
+      "schoolId": "kyungnam",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-04",
+      "measuredWeekday": "수",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.144,
+        "split27": 3.838,
+        "sprint": 6.876,
+        "grip": 54
+      }
+    },
+    {
+      "id": "kyungnam-24",
+      "name": "김현중",
+      "schoolId": "kyungnam",
+      "grade": "1",
+      "position": "투수",
+      "measuredAt": "2026-11-04",
+      "measuredWeekday": "수",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.066,
+        "split27": 3.819,
+        "sprint": 7.148,
+        "grip": 52.4
+      }
+    },
+    {
+      "id": "kyungnam-3",
+      "name": "김동현",
+      "schoolId": "kyungnam",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-04",
+      "measuredWeekday": "수",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.236,
+        "split27": 4.042,
+        "sprint": 7.241,
+        "grip": 56.6
+      }
+    },
+    {
+      "id": "kyungnam-14",
+      "name": "정현준",
+      "schoolId": "kyungnam",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-04",
+      "measuredWeekday": "수",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.042,
+        "split27": 3.906,
+        "sprint": 7.265,
+        "grip": 65.1
+      }
+    },
+    {
+      "id": "kyungnam-11",
+      "name": "조상협",
+      "schoolId": "kyungnam",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-04",
+      "measuredWeekday": "수",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.223,
+        "split27": 4.01,
+        "sprint": 7.274,
+        "grip": 71
+      }
+    },
+    {
+      "id": "gangneung-4",
+      "name": "전나엘",
+      "schoolId": "gangneung",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-09",
+      "measuredWeekday": "월",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.159,
+        "split27": 3.893,
+        "sprint": 7.043,
+        "grip": 45.4
+      }
+    },
+    {
+      "id": "gangneung-15",
+      "name": "라윤환",
+      "schoolId": "gangneung",
+      "grade": "1",
+      "position": "투수",
+      "measuredAt": "2026-11-09",
+      "measuredWeekday": "월",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.181,
+        "split27": 3.939,
+        "sprint": 7.133,
+        "grip": 57.9
+      }
+    },
+    {
+      "id": "gangneung-17",
+      "name": "오정진",
+      "schoolId": "gangneung",
+      "grade": "1",
+      "position": "투수",
+      "measuredAt": "2026-11-09",
+      "measuredWeekday": "월",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.186,
+        "split27": 3.995,
+        "sprint": 7.248,
+        "grip": 54.1
+      }
+    },
+    {
+      "id": "gangneung-16",
+      "name": "김서우",
+      "schoolId": "gangneung",
+      "grade": "1",
+      "position": "투수",
+      "measuredAt": "2026-11-09",
+      "measuredWeekday": "월",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.162,
+        "split27": 4.095,
+        "sprint": 7.408,
+        "grip": 51.3
+      }
+    },
+    {
+      "id": "gangneung-5",
+      "name": "김연우",
+      "schoolId": "gangneung",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-09",
+      "measuredWeekday": "월",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.208,
+        "split27": 4.112,
+        "sprint": 7.478,
+        "grip": 60
+      }
+    },
+    {
+      "id": "yatap-12",
+      "name": "문규태",
+      "schoolId": "yatap",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-11",
+      "measuredWeekday": "수",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.137,
+        "split27": 3.91,
+        "sprint": 7.072,
+        "grip": 49.7
+      }
+    },
+    {
+      "id": "yatap-3",
+      "name": "박유환",
+      "schoolId": "yatap",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-11",
+      "measuredWeekday": "수",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.15,
+        "split27": 3.925,
+        "sprint": 7.087,
+        "grip": 56.8
+      }
+    },
+    {
+      "id": "yatap-5",
+      "name": "이명섭",
+      "schoolId": "yatap",
+      "grade": "1",
+      "position": "내야수",
+      "measuredAt": "2026-11-11",
+      "measuredWeekday": "수",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.163,
+        "split27": 4.001,
+        "sprint": 7.25,
+        "grip": 59.3
+      }
+    },
+    {
+      "id": "yatap-13",
+      "name": "이용일",
+      "schoolId": "yatap",
+      "grade": "1",
+      "position": "투수",
+      "measuredAt": "2026-11-11",
+      "measuredWeekday": "수",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.107,
+        "split27": 4.054,
+        "sprint": 7.382,
+        "grip": 63.4
+      }
+    },
+    {
+      "id": "yatap-11",
+      "name": "노승연",
+      "schoolId": "yatap",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-11",
+      "measuredWeekday": "수",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.115,
+        "split27": 4.023,
+        "sprint": 7.451,
+        "grip": 55.7
+      }
+    },
+    {
+      "id": "daejeon-15",
+      "name": "신현우",
+      "schoolId": "daejeon",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-12",
+      "measuredWeekday": "목",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.144,
+        "split27": 3.725,
+        "sprint": 6.722,
+        "grip": 59.7
+      }
+    },
+    {
+      "id": "daejeon-6",
+      "name": "박준서",
+      "schoolId": "daejeon",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-12",
+      "measuredWeekday": "목",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.03,
+        "split27": 3.719,
+        "sprint": 6.874,
+        "grip": 63.4
+      }
+    },
+    {
+      "id": "daejeon-14",
+      "name": "임한결",
+      "schoolId": "daejeon",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-12",
+      "measuredWeekday": "목",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.015,
+        "split27": 3.743,
+        "sprint": 6.913,
+        "grip": 71
+      }
+    },
+    {
+      "id": "daejeon-1",
+      "name": "신기하",
+      "schoolId": "daejeon",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-12",
+      "measuredWeekday": "목",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.016,
+        "split27": 3.811,
+        "sprint": 7.016,
+        "grip": 53.8
+      }
+    },
+    {
+      "id": "daejeon-3",
+      "name": "조성호",
+      "schoolId": "daejeon",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-12",
+      "measuredWeekday": "목",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.006,
+        "split27": 3.83,
+        "sprint": 7.167,
+        "grip": 62.3
+      }
+    },
+    {
+      "id": "choongam-2",
+      "name": "오유찬",
+      "schoolId": "choongam",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-13",
+      "measuredWeekday": "금",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.069,
+        "split27": 3.768,
+        "sprint": 6.953,
+        "grip": 61.3
+      }
+    },
+    {
+      "id": "choongam-7",
+      "name": "이성곤",
+      "schoolId": "choongam",
+      "grade": "1",
+      "position": "내야수",
+      "measuredAt": "2026-11-13",
+      "measuredWeekday": "금",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.038,
+        "split27": 3.802,
+        "sprint": 7.007,
+        "grip": 74.1
+      }
+    },
+    {
+      "id": "choongam-5",
+      "name": "박세진",
+      "schoolId": "choongam",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-13",
+      "measuredWeekday": "금",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.162,
+        "split27": 3.914,
+        "sprint": 7.06,
+        "grip": 69.1
+      }
+    },
+    {
+      "id": "choongam-8",
+      "name": "이유준",
+      "schoolId": "choongam",
+      "grade": "1",
+      "position": "내야수",
+      "measuredAt": "2026-11-13",
+      "measuredWeekday": "금",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.156,
+        "split27": 3.897,
+        "sprint": 7.119,
+        "grip": 53.8
+      }
+    },
+    {
+      "id": "choongam-1",
+      "name": "김민규",
+      "schoolId": "choongam",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-13",
+      "measuredWeekday": "금",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.165,
+        "split27": 3.922,
+        "sprint": 7.26,
+        "grip": 59.4
+      }
+    },
+    {
+      "id": "gwangju-first-4",
+      "name": "김시우",
+      "schoolId": "gwangju-first",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.022,
+        "split27": 3.71,
+        "sprint": 6.948,
+        "grip": 60.3
+      }
+    },
+    {
+      "id": "gwangju-first-8",
+      "name": "정지훈",
+      "schoolId": "gwangju-first",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.183,
+        "split27": 3.892,
+        "sprint": 7.092,
+        "grip": 66.9
+      }
+    },
+    {
+      "id": "gwangju-first-6",
+      "name": "복현우",
+      "schoolId": "gwangju-first",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.19,
+        "split27": 3.919,
+        "sprint": 7.124,
+        "grip": 61.6
+      }
+    },
+    {
+      "id": "gwangju-first-11",
+      "name": "윤수형",
+      "schoolId": "gwangju-first",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.186,
+        "split27": 3.966,
+        "sprint": 7.124,
+        "grip": 59
+      }
+    },
+    {
+      "id": "gwangju-first-2",
+      "name": "이제웅",
+      "schoolId": "gwangju-first",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.187,
+        "split27": 3.934,
+        "sprint": 7.148,
+        "grip": 55.4
+      }
+    },
+    {
+      "id": "gwangju-dongsung-17",
+      "name": "박겸",
+      "schoolId": "gwangju-dongsung",
+      "grade": "1",
+      "position": "투수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.076,
+        "split27": 3.79,
+        "sprint": 6.899,
+        "grip": 51.3
+      }
+    },
+    {
+      "id": "gwangju-dongsung-1",
+      "name": "김재원",
+      "schoolId": "gwangju-dongsung",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.192,
+        "split27": 3.853,
+        "sprint": 6.931,
+        "grip": 52.8
+      }
+    },
+    {
+      "id": "gwangju-dongsung-6",
+      "name": "류민형",
+      "schoolId": "gwangju-dongsung",
+      "grade": "1",
+      "position": "내야수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.11,
+        "split27": 3.822,
+        "sprint": 7.029,
+        "grip": 67.8
+      }
+    },
+    {
+      "id": "gwangju-dongsung-15",
+      "name": "박현민",
+      "schoolId": "gwangju-dongsung",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.049,
+        "split27": 3.846,
+        "sprint": 7.082,
+        "grip": 50.5
+      }
+    },
+    {
+      "id": "gwangju-dongsung-4",
+      "name": "이정재",
+      "schoolId": "gwangju-dongsung",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-16",
+      "measuredWeekday": "월",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.072,
+        "split27": 3.904,
+        "sprint": 7.165,
+        "grip": 57.4
+      }
+    },
+    {
+      "id": "sekwang-7",
+      "name": "여준후",
+      "schoolId": "sekwang",
+      "grade": "1",
+      "position": "내야수",
+      "measuredAt": "2026-11-17",
+      "measuredWeekday": "화",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.022,
+        "split27": 3.683,
+        "sprint": 6.751,
+        "grip": 55.4
+      }
+    },
+    {
+      "id": "sekwang-6",
+      "name": "전영훈",
+      "schoolId": "sekwang",
+      "grade": "2",
+      "position": "포수",
+      "measuredAt": "2026-11-17",
+      "measuredWeekday": "화",
+      "schoolRank": 2,
+      "records": {
+        "split5": 0.97,
+        "split27": 3.687,
+        "sprint": 6.891,
+        "grip": 72.8
+      }
+    },
+    {
+      "id": "sekwang-4",
+      "name": "이승기",
+      "schoolId": "sekwang",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-17",
+      "measuredWeekday": "화",
+      "schoolRank": 3,
+      "records": {
+        "split5": 0.972,
+        "split27": 3.755,
+        "sprint": 6.919,
+        "grip": 64.4
+      }
+    },
+    {
+      "id": "sekwang-21",
+      "name": "김동유",
+      "schoolId": "sekwang",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-17",
+      "measuredWeekday": "화",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.044,
+        "split27": 3.789,
+        "sprint": 6.975,
+        "grip": 47.2
+      }
+    },
+    {
+      "id": "sekwang-20",
+      "name": "박상민",
+      "schoolId": "sekwang",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-17",
+      "measuredWeekday": "화",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.012,
+        "split27": 3.84,
+        "sprint": 7.226,
+        "grip": 53.7
+      }
+    },
+    {
+      "id": "daegu-3",
+      "name": "문찬희",
+      "schoolId": "daegu",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-24",
+      "measuredWeekday": "화",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.057,
+        "split27": 3.721,
+        "sprint": 6.731,
+        "grip": 65.9
+      }
+    },
+    {
+      "id": "daegu-2",
+      "name": "정시온",
+      "schoolId": "daegu",
+      "grade": "2",
+      "position": "내야수",
+      "measuredAt": "2026-11-24",
+      "measuredWeekday": "화",
+      "schoolRank": 2,
+      "records": {
+        "split5": 0.965,
+        "split27": 3.779,
+        "sprint": 7.023,
+        "grip": 55.9
+      }
+    },
+    {
+      "id": "daegu-8",
+      "name": "김대욱",
+      "schoolId": "daegu",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-24",
+      "measuredWeekday": "화",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.136,
+        "split27": 3.908,
+        "sprint": 7.128,
+        "grip": null
+      }
+    },
+    {
+      "id": "daegu-18",
+      "name": "이재서",
+      "schoolId": "daegu",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-24",
+      "measuredWeekday": "화",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.2,
+        "split27": 3.959,
+        "sprint": 7.138,
+        "grip": 50.9
+      }
+    },
+    {
+      "id": "daegu-23",
+      "name": "이채훈",
+      "schoolId": "daegu",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-24",
+      "measuredWeekday": "화",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.111,
+        "split27": 3.95,
+        "sprint": 7.325,
+        "grip": 35
+      }
+    },
+    {
+      "id": "bugil-2",
+      "name": "송승준",
+      "schoolId": "bugil",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-30",
+      "measuredWeekday": "월",
+      "schoolRank": 1,
+      "records": {
+        "split5": 1.083,
+        "split27": 3.723,
+        "sprint": 6.727,
+        "grip": 64.1
+      }
+    },
+    {
+      "id": "bugil-7",
+      "name": "신용재",
+      "schoolId": "bugil",
+      "grade": "1",
+      "position": "외야수",
+      "measuredAt": "2026-11-30",
+      "measuredWeekday": "월",
+      "schoolRank": 2,
+      "records": {
+        "split5": 1.047,
+        "split27": 3.81,
+        "sprint": 6.924,
+        "grip": 55.1
+      }
+    },
+    {
+      "id": "bugil-4",
+      "name": "조현태",
+      "schoolId": "bugil",
+      "grade": "2",
+      "position": "외야수",
+      "measuredAt": "2026-11-30",
+      "measuredWeekday": "월",
+      "schoolRank": 3,
+      "records": {
+        "split5": 1.124,
+        "split27": 3.873,
+        "sprint": 6.934,
+        "grip": 58.2
+      }
+    },
+    {
+      "id": "bugil-1",
+      "name": "이도윤",
+      "schoolId": "bugil",
+      "grade": "2",
+      "position": "포수",
+      "measuredAt": "2026-11-30",
+      "measuredWeekday": "월",
+      "schoolRank": 4,
+      "records": {
+        "split5": 1.159,
+        "split27": 3.896,
+        "sprint": 7.039,
+        "grip": 84.2
+      }
+    },
+    {
+      "id": "bugil-13",
+      "name": "윤현준",
+      "schoolId": "bugil",
+      "grade": "2",
+      "position": "투수",
+      "measuredAt": "2026-11-30",
+      "measuredWeekday": "월",
+      "schoolRank": 5,
+      "records": {
+        "split5": 1.13,
+        "split27": 3.873,
+        "sprint": 7.058,
+        "grip": 68.5
+      }
     }
   ],
   "rankings": {
@@ -829,6 +1880,15 @@
       },
       {
         "rank": 5,
+        "value": 6.722,
+        "name": "신현우",
+        "schoolId": "daejeon",
+        "grade": "2",
+        "position": "투수",
+        "playerId": "daejeon-15"
+      },
+      {
+        "rank": 6,
         "value": 6.726,
         "name": "이도윤",
         "schoolId": "incheon",
@@ -837,7 +1897,25 @@
         "playerId": "incheon-6"
       },
       {
-        "rank": 6,
+        "rank": 7,
+        "value": 6.727,
+        "name": "송승준",
+        "schoolId": "bugil",
+        "grade": "2",
+        "position": "외야수",
+        "playerId": "bugil-2"
+      },
+      {
+        "rank": 8,
+        "value": 6.731,
+        "name": "문찬희",
+        "schoolId": "daegu",
+        "grade": "2",
+        "position": "외야수",
+        "playerId": "daegu-3"
+      },
+      {
+        "rank": 9,
         "value": 6.734,
         "name": "민병준",
         "schoolId": "whimoon",
@@ -846,7 +1924,7 @@
         "playerId": "whimoon-13"
       },
       {
-        "rank": 7,
+        "rank": 10,
         "value": 6.735,
         "name": "이홍석",
         "schoolId": "deoksu",
@@ -855,7 +1933,7 @@
         "playerId": "deoksu-4"
       },
       {
-        "rank": 8,
+        "rank": 11,
         "value": 6.738,
         "name": "조원빈",
         "schoolId": "kyunggi-commercial",
@@ -864,7 +1942,16 @@
         "playerId": "kyunggi-commercial-5"
       },
       {
-        "rank": 9,
+        "rank": 12,
+        "value": 6.751,
+        "name": "여준후",
+        "schoolId": "sekwang",
+        "grade": "1",
+        "position": "내야수",
+        "playerId": "sekwang-7"
+      },
+      {
+        "rank": 13,
         "value": 6.793,
         "name": "이주혁",
         "schoolId": "deoksu",
@@ -873,7 +1960,7 @@
         "playerId": "deoksu-9"
       },
       {
-        "rank": 10,
+        "rank": 14,
         "value": 6.811,
         "name": "김수민",
         "schoolId": "yushin",
@@ -882,49 +1969,13 @@
         "playerId": "yushin-6"
       },
       {
-        "rank": 11,
+        "rank": 15,
         "value": 6.817,
         "name": "권혁준",
         "schoolId": "deoksu",
         "grade": "2",
         "position": "외야수",
         "playerId": "deoksu-2"
-      },
-      {
-        "rank": 12,
-        "value": 6.827,
-        "name": "허진호",
-        "schoolId": "whimoon",
-        "grade": "2",
-        "position": "외야수",
-        "playerId": "whimoon-4"
-      },
-      {
-        "rank": 13,
-        "value": 6.829,
-        "name": "권민재",
-        "schoolId": "convention",
-        "grade": "2",
-        "position": "투수",
-        "playerId": "convention-11"
-      },
-      {
-        "rank": 14,
-        "value": 6.832,
-        "name": "김예준",
-        "schoolId": "incheon",
-        "grade": "1",
-        "position": "투수",
-        "playerId": "incheon-16"
-      },
-      {
-        "rank": 15,
-        "value": 6.834,
-        "name": "김건희",
-        "schoolId": "incheon",
-        "grade": "1",
-        "position": "외야수",
-        "playerId": "incheon-9"
       }
     ],
     "split27": [
@@ -1019,7 +2070,16 @@
         "playerId": "convention-11"
       },
       {
-        "rank": 11,
+        "rank": 10,
+        "value": 3.683,
+        "name": "여준후",
+        "schoolId": "sekwang",
+        "grade": "1",
+        "position": "내야수",
+        "playerId": "sekwang-7"
+      },
+      {
+        "rank": 12,
         "value": 3.685,
         "name": "주하율",
         "schoolId": "kyunggi-commercial",
@@ -1028,7 +2088,7 @@
         "playerId": "kyunggi-commercial-6"
       },
       {
-        "rank": 12,
+        "rank": 13,
         "value": 3.686,
         "name": "권혁준",
         "schoolId": "deoksu",
@@ -1037,31 +2097,22 @@
         "playerId": "deoksu-2"
       },
       {
-        "rank": 13,
+        "rank": 14,
+        "value": 3.687,
+        "name": "전영훈",
+        "schoolId": "sekwang",
+        "grade": "2",
+        "position": "포수",
+        "playerId": "sekwang-6"
+      },
+      {
+        "rank": 15,
         "value": 3.697,
         "name": "유지호",
         "schoolId": "incheon",
         "grade": "1",
         "position": "외야수",
         "playerId": "incheon-8"
-      },
-      {
-        "rank": 14,
-        "value": 3.708,
-        "name": "정우진",
-        "schoolId": "seoul",
-        "grade": "1",
-        "position": "내야수",
-        "playerId": "seoul-8"
-      },
-      {
-        "rank": 15,
-        "value": 3.709,
-        "name": "김하준",
-        "schoolId": "convention",
-        "grade": "2",
-        "position": "외야수",
-        "playerId": "convention-2"
       }
     ],
     "split5": [
@@ -1208,11 +2259,29 @@
         "grade": "1",
         "position": "내야수",
         "playerId": null
+      },
+      {
+        "rank": 15,
+        "value": 0.961,
+        "name": "송호진",
+        "schoolId": "gwangju-dongsung",
+        "grade": "2",
+        "position": "투수",
+        "playerId": null
       }
     ],
     "grip": [
       {
         "rank": 1,
+        "value": 84.2,
+        "name": "이도윤",
+        "schoolId": "bugil",
+        "grade": "2",
+        "position": "포수",
+        "playerId": "bugil-1"
+      },
+      {
+        "rank": 2,
         "value": 75.8,
         "name": "진준혁",
         "schoolId": "deoksu",
@@ -1221,7 +2290,7 @@
         "playerId": null
       },
       {
-        "rank": 1,
+        "rank": 2,
         "value": 75.8,
         "name": "한태원",
         "schoolId": "deoksu",
@@ -1230,7 +2299,25 @@
         "playerId": null
       },
       {
-        "rank": 3,
+        "rank": 4,
+        "value": 75.7,
+        "name": "정도건",
+        "schoolId": "gwangju-first",
+        "grade": "2",
+        "position": "투수",
+        "playerId": null
+      },
+      {
+        "rank": 5,
+        "value": 75.4,
+        "name": "이승수",
+        "schoolId": "masan-yongma",
+        "grade": "1",
+        "position": "내야수",
+        "playerId": null
+      },
+      {
+        "rank": 6,
         "value": 75.1,
         "name": "권혁준",
         "schoolId": "deoksu",
@@ -1239,7 +2326,7 @@
         "playerId": "deoksu-2"
       },
       {
-        "rank": 3,
+        "rank": 6,
         "value": 75.1,
         "name": "이홍석",
         "schoolId": "deoksu",
@@ -1248,103 +2335,76 @@
         "playerId": "deoksu-4"
       },
       {
-        "rank": 5,
-        "value": 71,
-        "name": "김윤오",
-        "schoolId": "deoksu",
-        "grade": "2",
-        "position": "투수",
-        "playerId": null
-      },
-      {
-        "rank": 6,
-        "value": 70,
-        "name": "김주원",
-        "schoolId": "deoksu",
-        "grade": "2",
-        "position": "투수",
-        "playerId": "deoksu-11"
-      },
-      {
-        "rank": 7,
-        "value": 68.7,
-        "name": "윤정찬",
-        "schoolId": "deoksu",
-        "grade": "1",
-        "position": "포수",
-        "playerId": null
-      },
-      {
         "rank": 8,
-        "value": 66.3,
-        "name": "장민재",
-        "schoolId": "deoksu",
+        "value": 74.2,
+        "name": "정주원",
+        "schoolId": "busan",
         "grade": "1",
-        "position": "내야수",
+        "position": "투수",
         "playerId": null
       },
       {
         "rank": 9,
-        "value": 65.4,
-        "name": "김현재",
-        "schoolId": "deoksu",
+        "value": 74.1,
+        "name": "이성곤",
+        "schoolId": "choongam",
         "grade": "1",
-        "position": "투수",
-        "playerId": "deoksu-14"
+        "position": "내야수",
+        "playerId": "choongam-7"
       },
       {
         "rank": 10,
-        "value": 64.3,
-        "name": "심건우",
-        "schoolId": "deoksu",
+        "value": 73.6,
+        "name": "이동윤",
+        "schoolId": "daejeon",
         "grade": "1",
-        "position": "내야수",
+        "position": "투수",
         "playerId": null
       },
       {
         "rank": 11,
-        "value": 64.1,
-        "name": "양영우",
-        "schoolId": "deoksu",
-        "grade": "1",
-        "position": "외야수",
+        "value": 73.5,
+        "name": "이승진",
+        "schoolId": "bugil",
+        "grade": "2",
+        "position": "투수",
         "playerId": null
       },
       {
         "rank": 12,
-        "value": 63.1,
-        "name": "윤민혁",
-        "schoolId": "deoksu",
-        "grade": "1",
+        "value": 72.9,
+        "name": "김재혁",
+        "schoolId": "choongam",
+        "grade": "2",
         "position": "투수",
         "playerId": null
       },
       {
         "rank": 13,
-        "value": 58.7,
-        "name": "이서준",
-        "schoolId": "deoksu",
-        "grade": "1",
-        "position": "투수",
-        "playerId": null
+        "value": 72.8,
+        "name": "전영훈",
+        "schoolId": "sekwang",
+        "grade": "2",
+        "position": "포수",
+        "playerId": "sekwang-6"
       },
       {
         "rank": 14,
-        "value": 54.9,
-        "name": "이윤재",
-        "schoolId": "deoksu",
+        "value": 72.6,
+        "name": "김도윤",
+        "schoolId": "gaesung",
         "grade": "2",
-        "position": "내야수",
-        "playerId": null
+        "position": "외야수",
+        "playerId": "gaesung-2"
       },
       {
-        "rank": 15,
-        "value": 54.7,
-        "name": "이주혁",
-        "schoolId": "deoksu",
+        "rank": 14,
+        "value": 72.6,
+        "name": "송준혁",
+        "schoolId": "yatap",
         "grade": "1",
-        "position": "외야수",
-        "playerId": "deoksu-9"
+        "position": "투수",
+        "playerId": null
       }
     ]
   }
