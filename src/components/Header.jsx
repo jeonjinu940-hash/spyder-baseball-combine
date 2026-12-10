@@ -10,6 +10,7 @@ const NAV = [
   { to: { pathname: '/records' }, label: '선수 기록', match: ['/records', '/players'] },
   { to: { pathname: '/rankings' }, label: '실시간 순위', match: '/rankings' },
   { to: { pathname: '/my' }, label: '나의 기록 보기', match: '/my' },
+  { to: { pathname: '/shop' }, label: 'SHOP', match: '/shop' },
 ];
 
 function isActive(item, pathname) {

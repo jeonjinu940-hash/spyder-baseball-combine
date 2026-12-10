@@ -9,6 +9,7 @@ import PlayerDetail from './pages/PlayerDetail.jsx';
 import Schools from './pages/Schools.jsx';
 import Rankings from './pages/Rankings.jsx';
 import MyRecords from './pages/MyRecords.jsx';
+import Shop from './pages/Shop.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { recordVisit } from './lib/visits.js';
 
@@ -75,6 +76,7 @@ export default function App() {
             <Route path="/players/:id" element={<PlayerDetail />} />
             <Route path="/rankings" element={<Rankings />} />
             <Route path="/my" element={<MyRecords />} />
+            <Route path="/shop" element={<Shop />} />
             {/* 기존 주소 호환: 소개·갤러리는 홈으로 통합 */}
             <Route path="/about" element={<Navigate to={{ pathname: '/', hash: '#about' }} replace />} />
             <Route path="/gallery" element={<Navigate to={{ pathname: '/', hash: '#gallery' }} replace />} />
