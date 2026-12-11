@@ -3,6 +3,7 @@ import { SPRINT_COLUMNS, formatGrip, formatMeasured, formatTime, formatDate } fr
 import { lookupMyRecord } from '../lib/myRecords.js';
 import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
 import PageBanner from '../components/PageBanner.jsx';
+import { trackLookup } from '../lib/analytics.js';
 
 // 나의 기록 보기: 이름 + 스파이더 온라인몰 아이디가 일치하는 본인 기록만 표시 (전체 측정 선수 대상)
 export default function MyRecords() {
@@ -21,8 +22,10 @@ export default function MyRecords() {
         setRecord(r);
         setStatus('idle');
       } else setStatus('notfound');
+      trackLookup(r ? 'found' : 'notfound');
     } catch {
       setStatus('error');
+      trackLookup('error');
     }
   };
 
@@ -37,7 +40,8 @@ export default function MyRecords() {
     <>
       <PageBanner title="나의 기록 보기">이름과 스파이더 온라인몰 아이디로 본인의 측정 기록을 확인할 수 있습니다.</PageBanner>
 
-      <section className="container">
+      {/* data-clarity-mask: Clarity 세션 녹화·히트맵에서 이름·아이디·개인 기록을 가림 */}
+      <section className="container" data-clarity-mask="True">
         {record ? (
           <MyRecordCard r={record} onReset={reset} />
         ) : (

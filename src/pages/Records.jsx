@@ -8,6 +8,7 @@ import RecordList from '../components/RecordList.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import UpdatedAt from '../components/UpdatedAt.jsx';
 import PageBanner from '../components/PageBanner.jsx';
+import { trackFilter, trackSearch } from '../lib/analytics.js';
 
 const PAGE = 30;
 const SORTS = [
@@ -42,9 +43,17 @@ export default function Records() {
     else next.delete(key);
     if (key === 'region') next.delete('school');
     setParams(next, { replace: true });
+    if (key !== 'q' && value) trackFilter(key, value);
   };
 
   useEffect(() => setLimit(PAGE), [q, province, position, school, sort]);
+
+  // 검색 1회 = 입력을 1.5초 멈춘 시점 (검색어 자체는 기록하지 않음)
+  useEffect(() => {
+    if (!q.trim()) return undefined;
+    const t = setTimeout(() => trackSearch('records'), 1500);
+    return () => clearTimeout(t);
+  }, [q]);
 
   const provinces = useMemo(() => [...new Set(schools.map((s) => s.province))], [schools]);
   const positions = useMemo(() => [...new Set(players.map((p) => p.position).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')), [players]);

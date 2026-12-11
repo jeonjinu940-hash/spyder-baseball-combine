@@ -12,6 +12,7 @@ import MyRecords from './pages/MyRecords.jsx';
 import Shop from './pages/Shop.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { recordVisit } from './lib/visits.js';
+import { initAnalytics, pageView } from './lib/analytics.js';
 
 // 경로가 바뀌면 맨 위로, #앵커가 있으면 해당 섹션으로 이동
 function ScrollManager() {
@@ -29,12 +30,15 @@ function ScrollManager() {
   return null;
 }
 
-// 페이지를 열 때마다 방문 기록 (관리자 구글 시트) — src/lib/visits.js
+// 페이지를 열 때마다 방문 기록 (관리자 구글 시트 — src/lib/visits.js) + GA4 페이지뷰·체류 시간 (src/lib/analytics.js)
+// 주소의 ?q=(검색어)·필터 값은 빼고 경로만 기록 — 검색창에 글자를 칠 때마다 페이지뷰가 늘고 검색어가 시트에 남던 문제 방지
+initAnalytics();
 function VisitTracker() {
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
   useEffect(() => {
-    recordVisit(pathname + search);
-  }, [pathname, search]);
+    recordVisit(pathname);
+    pageView(pathname);
+  }, [pathname]);
   return null;
 }
 

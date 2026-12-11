@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import shop from '../data/shop.json';
 import PageBanner from '../components/PageBanner.jsx';
+import { trackShopClick } from '../lib/analytics.js';
 
 // SHOP: 품목(카테고리)별 상품 카드 — 누르면 해당 온라인몰 상품 페이지로 새 탭 이동 (사이트 안에서 결제하지 않음)
 // 상품 추가·수정: src/data/shop.json + public/shop/ 이미지
@@ -51,6 +52,8 @@ function ProductCard({ p, category }) {
       href={p.url}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackShopClick(p, category?.id)}
+      onAuxClick={(e) => e.button === 1 && trackShopClick(p, category?.id)}
       aria-label={`${p.name} ${p.color ?? ''} — ${p.store}에서 보기 (새 창)`}
     >
       {body}

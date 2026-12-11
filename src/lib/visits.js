@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react';
 import config from '../config/visits.json';
 
 const ENDPOINT = (config.endpoint || '').trim();
-const LOCAL = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
+export const LOCAL = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
 export const visitsEnabled = Boolean(ENDPOINT) && !LOCAL;
 
 let today = null;
@@ -69,4 +69,18 @@ export function recordVisit(path) {
     .then((r) => r.json())
     .then((d) => typeof d.today === 'number' && setToday(d.today))
     .catch(() => {});
+}
+
+// 행동 기록 → 같은 시트의 '이벤트 기록' (SHOP 상품 클릭·체류 시간·나의 기록 조회 결과·검색·필터)
+// keepalive: 새 창 이동·페이지 닫기 직전에도 요청이 끝까지 전송되게. 응답은 기다리지 않음 (실패해도 화면 동작에 영향 없음)
+export function sendEvent(ev, tg = '', val = '') {
+  if (!visitsEnabled) return;
+  const [vid] = stored(localStorage, 'sbc-vid');
+  const [sid] = stored(sessionStorage, 'sbc-sid');
+  const params = new URLSearchParams({ mode: 'ev', vid, ses: sid, ev, tg: String(tg).slice(0, 120), val: String(val).slice(0, 120), path: location.pathname, device: deviceInfo().device });
+  try {
+    fetch(`${ENDPOINT}?${params}`, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => {});
+  } catch {
+    /* 무시 */
+  }
 }

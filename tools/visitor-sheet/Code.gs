@@ -10,6 +10,7 @@
  *  · 방문 기록 : 페이지를 열 때마다 한 줄 (실시간)
  *  · 일별 요약 : 날짜별 방문자 수(고유) · 페이지뷰
  *  · _고유     : 날짜별 고유 방문자 판별용 (숨김, 수정하지 마세요)
+ *  · 이벤트 기록 : SHOP 상품 클릭 · 페이지 체류 시간 · 나의 기록 조회 결과 · 선수 검색(검색어 제외) · 기록 필터
  *
  * 수집 항목: 익명 방문자 ID(브라우저에 저장된 임의 값), 페이지, 유입 경로, 기기·브라우저·OS, 화면 크기, 언어.
  * 이름·연락처·IP 주소·나의 기록 조회 입력값은 수집하지 않습니다.
@@ -20,6 +21,9 @@ var LOG = '방문 기록';
 var DAILY = '일별 요약';
 var UNIQ = '_고유';
 var LOG_HEAD = ['시간', '날짜', '방문자 ID', '세션 ID', '신규 방문자', '페이지', '페이지 제목', '유입 경로', '기기', '브라우저', 'OS', '화면', '언어'];
+// 행동 기록: SHOP 상품 클릭(shop_click)·페이지 체류 시간(dwell, 초)·나의 기록 조회 결과(my_lookup)·선수 검색(search, 검색어는 저장 안 함)·기록 필터(filter)
+var EVT = '이벤트 기록';
+var EVT_HEAD = ['시간', '날짜', '방문자 ID', '세션 ID', '이벤트', '대상', '값', '페이지', '기기'];
 
 // 관리자 대시보드(AI 워크스페이스 → BASEBALL COMBINE → Visitor Analytics)용 집계 조회 키.
 // 저장소에는 비워 두고, 에이전트가 시트에 붙여넣을 사본에만 실제 키를 넣는다. 비어 있으면 집계 조회를 막는다.
@@ -30,6 +34,7 @@ function doGet(e) {
   var out;
   try {
     if (p.mode === 'hit') out = hit_(p);
+    else if (p.mode === 'ev') out = event_(p);
     else if (p.mode === 'stats') out = STATS_KEY && p.key === STATS_KEY ? stats_(Number(p.days) || 30) : { error: 'unauthorized' };
     else out = { today: todayCount_() };
   } catch (err) {
@@ -55,8 +60,9 @@ function hit_(p) {
     if (isNewToday) uniq.appendRow([key]);
 
     var log = sheet_(ss, LOG, LOG_HEAD, false);
+    // 세션 ID: 사이트는 'ses'로 보냄 ('sid'는 구글 예약어라 요청이 막힘)
     log.appendRow([
-      time, date, vid, s_(p.ses || p.sid, 40), // 사이트는 'ses'로 보냄 ('sid'는 구글 예약어라 요청이 막힘) p.first === '1' ? 'Y' : '',
+      time, date, vid, s_(p.ses || p.sid, 40), p.first === '1' ? 'Y' : '',
       s_(p.path, 200), s_(p.title, 120), s_(p.ref, 200),
       s_(p.device, 20), s_(p.browser, 40), s_(p.os, 40), s_(p.screen, 20), s_(p.lang, 20),
     ]);
@@ -80,6 +86,19 @@ function hit_(p) {
   } finally {
     lock.releaseLock();
   }
+}
+
+var EVENTS = { shop_click: 1, dwell: 1, my_lookup: 1, search: 1, filter: 1 };
+function event_(p) {
+  var ev = String(p.ev || '');
+  if (!EVENTS[ev]) return { ok: false };
+  var now = new Date();
+  var sh = sheet_(SpreadsheetApp.getActiveSpreadsheet(), EVT, EVT_HEAD, false);
+  sh.appendRow([
+    Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'), Utilities.formatDate(now, TZ, 'yyyy-MM-dd'),
+    s_(p.vid, 40), s_(p.ses, 40), ev, s_(p.tg, 120), s_(p.val, 120), s_(p.path, 200), s_(p.device, 20),
+  ]);
+  return { ok: true };
 }
 
 // 최근 N일 집계 (방문자 ID 등 개별 기록은 내보내지 않고 숫자만)
@@ -129,6 +148,46 @@ function stats_(days) {
       .sort(function (a, b) { return b.pv - a.pv; }).slice(0, n || 20);
   };
   var nVis = Object.keys(vis).length, nNew = Object.keys(newVis).length;
+
+  // 행동 기록 (이벤트 기록 시트)
+  var evs = ss.getSheetByName(EVT);
+  var erows = evs && evs.getLastRow() > 1 ? evs.getRange(2, 1, evs.getLastRow() - 1, EVT_HEAD.length).getValues() : [];
+  var prod = {}, clicks = 0, clickers = {}, prevClicks = 0, dwell = {}, dwellSec = 0, dwellSess = {};
+  var lookups = {}, searches = 0, searchVis = {}, filters = {};
+  erows.forEach(function (r) {
+    var date = String(r[1]), vid = String(r[2]), sid = String(r[3]), ev = String(r[4]), tg = String(r[5]), val = String(r[6]);
+    if (date >= prevSince && date < since) { if (ev === 'shop_click') prevClicks++; return; }
+    if (date < since || date > today) return;
+    if (ev === 'shop_click') {
+      clicks++; if (vid) clickers[vid] = 1;
+      var x = (prod[tg] = prod[tg] || { id: tg, label: val, clicks: 0, v: {} });
+      x.clicks++; if (vid) x.v[vid] = 1; if (val) x.label = val;
+    } else if (ev === 'dwell') {
+      var sec = Math.max(0, Math.min(1800, Number(val) || 0));
+      var pth = tg.split('?')[0] || '/';
+      dwell[pth] = (dwell[pth] || 0) + sec; dwellSec += sec; if (sid) dwellSess[sid] = 1;
+    } else if (ev === 'my_lookup') {
+      lookups[tg] = (lookups[tg] || 0) + 1;
+    } else if (ev === 'search') {
+      searches++; if (vid) searchVis[vid] = 1;
+    } else if (ev === 'filter') {
+      var fk = tg + '|' + val; filters[fk] = (filters[fk] || 0) + 1;
+    }
+  });
+  var nDwellSess = Object.keys(dwellSess).length;
+  var events = {
+    firstDate: erows.length ? String(erows[0][1]) : null,
+    shopClicks: clicks, shopClickers: Object.keys(clickers).length, prevShopClicks: prevClicks,
+    products: Object.keys(prod).map(function (k) { return { id: k, label: prod[k].label, clicks: prod[k].clicks, v: Object.keys(prod[k].v).length }; })
+      .sort(function (a, b) { return b.clicks - a.clicks; }),
+    dwellSeconds: dwellSec, dwellSessions: nDwellSess, avgSession: nDwellSess ? Math.round(dwellSec / nDwellSess) : 0,
+    // 페이지별 평균 체류 = 그 페이지 체류 합계 ÷ 그 페이지 페이지뷰
+    dwellPages: Object.keys(dwell).map(function (k) { return { k: k, sec: dwell[k], pv: pages[k] ? pages[k].pv : 0 }; })
+      .sort(function (a, b) { return b.sec - a.sec; }).slice(0, 40),
+    lookups: lookups, searches: searches, searchVisitors: Object.keys(searchVis).length,
+    filters: Object.keys(filters).map(function (k) { var s = k.split('|'); return { type: s[0], value: s[1], n: filters[k] }; })
+      .sort(function (a, b) { return b.n - a.n; }).slice(0, 15),
+  };
   return {
     ok: true,
     generatedAt: Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'),
@@ -144,6 +203,7 @@ function stats_(days) {
     devices: top(dev, 5), browsers: top(br, 10), os: top(os, 8),
     hours: hours,
     recent: recent.slice(-30).reverse().map(function (x) { return { time: x[0], path: x[1], device: x[2], browser: x[3], ref: x[4] }; }),
+    events: events,
   };
 }
 
@@ -163,7 +223,7 @@ function sheet_(ss, name, head, hidden) {
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#140507').setFontColor('#ffffff');
     // 시간·날짜 칸은 글자 그대로 (구글이 날짜로 바꿔 검색이 안 되는 것 방지). 숫자 칸은 그대로 숫자
-    sh.getRange(name === LOG ? 'A:B' : 'A:A').setNumberFormat('@');
+    sh.getRange(name === LOG || name === EVT ? 'A:B' : 'A:A').setNumberFormat('@');
     if (hidden) sh.hideSheet();
   }
   return sh;
@@ -181,6 +241,7 @@ function setup() {
   sheet_(ss, LOG, LOG_HEAD, false);
   sheet_(ss, DAILY, ['날짜', '방문자 수', '페이지뷰'], false);
   sheet_(ss, UNIQ, ['키'], true);
+  sheet_(ss, EVT, EVT_HEAD, false);
   var first = ss.getSheets()[0];
   if (first.getName() !== LOG && first.getLastRow() === 0 && ss.getSheets().length > 3) ss.deleteSheet(first); // 빈 '시트1' 정리
 }
