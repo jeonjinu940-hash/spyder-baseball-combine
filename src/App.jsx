@@ -32,12 +32,16 @@ function ScrollManager() {
 
 // 페이지를 열 때마다 방문 기록 (관리자 구글 시트 — src/lib/visits.js) + GA4 페이지뷰·체류 시간 (src/lib/analytics.js)
 // 주소의 ?q=(검색어)·필터 값은 빼고 경로만 기록 — 검색창에 글자를 칠 때마다 페이지뷰가 늘고 검색어가 시트에 남던 문제 방지
+// 실제 메뉴 주소만 기록 — 오타 주소(/x, /설 등 '페이지를 찾을 수 없습니다')는 통계에 남기지 않음
+const TRACKED = /^\/(schools|records|rankings|my|shop|players\/[^/]+)?$/;
 initAnalytics();
 function VisitTracker() {
   const { pathname } = useLocation();
   useEffect(() => {
-    recordVisit(pathname);
-    pageView(pathname);
+    const p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    if (!TRACKED.test(p)) return;
+    recordVisit(p);
+    pageView(p);
   }, [pathname]);
   return null;
 }
