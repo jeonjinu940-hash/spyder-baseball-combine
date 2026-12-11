@@ -653,6 +653,7 @@ portal\
 
 | 날짜 | 구분 | 내용 | 관련 섹션 |
 |---|---|---|---|
+| 2026-12-11 | GA4 연결 | Google Analytics 4 측정 ID `G-14QRMR8W8Y` 연결 — 탭 이동마다 page_view, SHOP select_item·mall_redirect, my_record_lookup, search, filter_record. 구글 신호·광고 개인화 끔. 푸터 안내에 'Google Analytics·Microsoft Clarity 사용' 표시. | 4.5-1 |
 | 2026-12-11 | Clarity 연결 | Microsoft Clarity 프로젝트 `SPYDER COMBINE`(ID `zr68ac7ksw`) 연결 — 히트맵·세션 녹화. `src/config/analytics.json`. 푸터 개인정보 안내에 'Microsoft Clarity 사용' 자동 표시. GA4 는 측정 ID 대기. | 4.5-1 |
 | 2026-12-11 | 행동 분석 · GA4/Clarity | "상품 클릭·체류시간·히트맵 알아서 해줘" — 시트 `이벤트 기록`(SHOP 상품 클릭·체류 시간·나의 기록 조회 결과·검색 횟수·필터) 수집 + 워크스페이스 Visitors '행동 분석' 표시. GA4·Clarity 코드 준비(ID 입력 대기). 페이지뷰는 경로만 기록(검색 입력마다 페이지뷰·검색어 기록되던 문제 수정). Code.gs '신규 방문자' 열 누락 오류 수정. 시트 스크립트 새 버전 배포 필요. | 4.5-1 |
 | 2026-12-11 | 방문자 분석 | 시트 Apps Script 에 관리자 집계 조회(`?mode=stats&days=N&key=…`) 추가 — AI 워크스페이스 컴바인 탭 `04 Visitors` 대시보드가 사용. 조회 키 `STATS_KEY`는 시트에만 넣고 저장소에는 빈 값 유지. 사이트 화면 변경 없음. | 4.5-1 |
