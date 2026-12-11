@@ -48,12 +48,19 @@ export default function Records() {
 
   useEffect(() => setLimit(PAGE), [q, province, position, school, sort]);
 
-  // 검색 1회 = 입력을 1.5초 멈춘 시점 (검색어 자체는 기록하지 않음)
+  // 검색 1회 = 입력을 1.5초 멈춘 시점. 검색어 원문은 기록하지 않고,
+  // 2글자 이상이고 공개된 선수 1~3명과 이름이 맞을 때만 그 선수(이름 · 학교, 사이트에 공개된 정보)를 '선수 검색'으로 기록
   useEffect(() => {
-    if (!q.trim()) return undefined;
-    const t = setTimeout(() => trackSearch('records'), 1500);
+    const needle = q.replace(/\s+/g, '').toLowerCase();
+    if (!needle) return undefined;
+    const t = setTimeout(() => {
+      trackSearch('records');
+      if (needle.length < 2) return;
+      const hits = players.filter((p) => p.name.replace(/\s+/g, '').toLowerCase().includes(needle));
+      if (hits.length >= 1 && hits.length <= 3) hits.forEach((p) => trackFilter('player', `${p.name} · ${schoolsById[p.schoolId]?.name || ''}`));
+    }, 1500);
     return () => clearTimeout(t);
-  }, [q]);
+  }, [q, players, schoolsById]);
 
   const provinces = useMemo(() => [...new Set(schools.map((s) => s.province))], [schools]);
   const positions = useMemo(() => [...new Set(players.map((p) => p.position).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')), [players]);
