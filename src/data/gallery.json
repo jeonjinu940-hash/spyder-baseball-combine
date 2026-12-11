@@ -2,144 +2,1052 @@
   "note": "자동 생성 파일 — 직접 수정하지 말고 `현장 갤러리/` 폴더에 사진을 넣은 뒤 `npm run gallery` 실행. 공개 동의·권한이 확인된 사진만 넣을 것.",
   "albums": [
     {
+      "id": "20261116-gwangju-first",
+      "schoolId": "gwangju-first",
+      "schoolName": "광주제일고등학교",
+      "date": "2026-11-16",
+      "dateLabel": "2026.11.16.",
+      "cover": {
+        "src": "/gallery/20261116-gwangju-first/01.jpg?v=ec83be53",
+        "thumb": "/gallery/20261116-gwangju-first/01-thumb.jpg?v=879df526",
+        "width": 1600,
+        "height": 900,
+        "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 1"
+      },
+      "photos": [
+        {
+          "src": "/gallery/20261116-gwangju-first/01.jpg?v=ec83be53",
+          "thumb": "/gallery/20261116-gwangju-first/01-thumb.jpg?v=879df526",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 1"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/02.jpg?v=6683bb6b",
+          "thumb": "/gallery/20261116-gwangju-first/02-thumb.jpg?v=c94e6ef7",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 2"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/03.jpg?v=1357ac3f",
+          "thumb": "/gallery/20261116-gwangju-first/03-thumb.jpg?v=a1d26208",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 3"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/04.jpg?v=ee5bd121",
+          "thumb": "/gallery/20261116-gwangju-first/04-thumb.jpg?v=380dfa84",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 4"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/05.jpg?v=7ee25fdc",
+          "thumb": "/gallery/20261116-gwangju-first/05-thumb.jpg?v=fe7c91ed",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 5"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/06.jpg?v=b720ae57",
+          "thumb": "/gallery/20261116-gwangju-first/06-thumb.jpg?v=8ab08b97",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 6"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/07.jpg?v=b47e8e96",
+          "thumb": "/gallery/20261116-gwangju-first/07-thumb.jpg?v=e1fa494b",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 7"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/08.jpg?v=451f77e0",
+          "thumb": "/gallery/20261116-gwangju-first/08-thumb.jpg?v=6b460644",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 8"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/09.jpg?v=401dc036",
+          "thumb": "/gallery/20261116-gwangju-first/09-thumb.jpg?v=8a62af02",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 9"
+        },
+        {
+          "src": "/gallery/20261116-gwangju-first/10.jpg?v=b2d1e500",
+          "thumb": "/gallery/20261116-gwangju-first/10-thumb.jpg?v=a13ed589",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.16. 광주제일고등학교 측정 현장 사진 10"
+        }
+      ]
+    },
+    {
+      "id": "20261111-yatap",
+      "schoolId": "yatap",
+      "schoolName": "야탑고등학교",
+      "date": "2026-11-11",
+      "dateLabel": "2026.11.11.",
+      "cover": {
+        "src": "/gallery/20261111-yatap/01.jpg?v=fa4fd931",
+        "thumb": "/gallery/20261111-yatap/01-thumb.jpg?v=001b8fc4",
+        "width": 1600,
+        "height": 900,
+        "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 1"
+      },
+      "photos": [
+        {
+          "src": "/gallery/20261111-yatap/01.jpg?v=fa4fd931",
+          "thumb": "/gallery/20261111-yatap/01-thumb.jpg?v=001b8fc4",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 1"
+        },
+        {
+          "src": "/gallery/20261111-yatap/02.jpg?v=b4d7f1a7",
+          "thumb": "/gallery/20261111-yatap/02-thumb.jpg?v=fc954f0f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 2"
+        },
+        {
+          "src": "/gallery/20261111-yatap/03.jpg?v=3594cee5",
+          "thumb": "/gallery/20261111-yatap/03-thumb.jpg?v=1809d9f3",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 3"
+        },
+        {
+          "src": "/gallery/20261111-yatap/04.jpg?v=b802ae43",
+          "thumb": "/gallery/20261111-yatap/04-thumb.jpg?v=6790b8dc",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 4"
+        },
+        {
+          "src": "/gallery/20261111-yatap/05.jpg?v=b355edfd",
+          "thumb": "/gallery/20261111-yatap/05-thumb.jpg?v=47e5845f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 5"
+        },
+        {
+          "src": "/gallery/20261111-yatap/06.jpg?v=a2be0b47",
+          "thumb": "/gallery/20261111-yatap/06-thumb.jpg?v=913a725a",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 6"
+        },
+        {
+          "src": "/gallery/20261111-yatap/07.jpg?v=9ccffef2",
+          "thumb": "/gallery/20261111-yatap/07-thumb.jpg?v=0e3aec94",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 7"
+        },
+        {
+          "src": "/gallery/20261111-yatap/08.jpg?v=800f5ede",
+          "thumb": "/gallery/20261111-yatap/08-thumb.jpg?v=d2e9640a",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.11. 야탑고등학교 측정 현장 사진 8"
+        }
+      ]
+    },
+    {
+      "id": "20261109-gangneung",
+      "schoolId": "gangneung",
+      "schoolName": "강릉고등학교",
+      "date": "2026-11-09",
+      "dateLabel": "2026.11.09.",
+      "cover": {
+        "src": "/gallery/20261109-gangneung/01.jpg?v=e21a4421",
+        "thumb": "/gallery/20261109-gangneung/01-thumb.jpg?v=bc4e6eec",
+        "width": 1600,
+        "height": 900,
+        "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 1"
+      },
+      "photos": [
+        {
+          "src": "/gallery/20261109-gangneung/01.jpg?v=e21a4421",
+          "thumb": "/gallery/20261109-gangneung/01-thumb.jpg?v=bc4e6eec",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 1"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/02.jpg?v=6401d188",
+          "thumb": "/gallery/20261109-gangneung/02-thumb.jpg?v=8a15fde7",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 2"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/03.jpg?v=16ca98a4",
+          "thumb": "/gallery/20261109-gangneung/03-thumb.jpg?v=0b7cccb1",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 3"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/04.jpg?v=8560a284",
+          "thumb": "/gallery/20261109-gangneung/04-thumb.jpg?v=8fdf3b87",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 4"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/05.jpg?v=77dbe1bb",
+          "thumb": "/gallery/20261109-gangneung/05-thumb.jpg?v=80e3dfb9",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 5"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/06.jpg?v=a91ccc46",
+          "thumb": "/gallery/20261109-gangneung/06-thumb.jpg?v=cea166db",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 6"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/07.jpg?v=3a3f8b11",
+          "thumb": "/gallery/20261109-gangneung/07-thumb.jpg?v=8e8cfc6c",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 7"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/08.jpg?v=503a649b",
+          "thumb": "/gallery/20261109-gangneung/08-thumb.jpg?v=ebc0ac9f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 8"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/09.jpg?v=373e8e23",
+          "thumb": "/gallery/20261109-gangneung/09-thumb.jpg?v=08cb6d99",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 9"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/10.jpg?v=2d2ca925",
+          "thumb": "/gallery/20261109-gangneung/10-thumb.jpg?v=83ca91d8",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 10"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/11.jpg?v=7cf9ef60",
+          "thumb": "/gallery/20261109-gangneung/11-thumb.jpg?v=b85c94aa",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 11"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/12.jpg?v=3fbff182",
+          "thumb": "/gallery/20261109-gangneung/12-thumb.jpg?v=f3518fa4",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 12"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/13.jpg?v=b13ff95f",
+          "thumb": "/gallery/20261109-gangneung/13-thumb.jpg?v=af1fabe8",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 13"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/14.jpg?v=0a5f833b",
+          "thumb": "/gallery/20261109-gangneung/14-thumb.jpg?v=3b75c35a",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 14"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/15.jpg?v=38965a99",
+          "thumb": "/gallery/20261109-gangneung/15-thumb.jpg?v=3f600647",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 15"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/16.jpg?v=fea8e660",
+          "thumb": "/gallery/20261109-gangneung/16-thumb.jpg?v=2b0aa0cc",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 16"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/17.jpg?v=c8fcae9a",
+          "thumb": "/gallery/20261109-gangneung/17-thumb.jpg?v=ca9daf03",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 17"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/18.jpg?v=47b01379",
+          "thumb": "/gallery/20261109-gangneung/18-thumb.jpg?v=34910918",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 18"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/19.jpg?v=be8fee42",
+          "thumb": "/gallery/20261109-gangneung/19-thumb.jpg?v=100ac459",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 19"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/20.jpg?v=288bfc09",
+          "thumb": "/gallery/20261109-gangneung/20-thumb.jpg?v=3aee578c",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 20"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/21.jpg?v=a7a98375",
+          "thumb": "/gallery/20261109-gangneung/21-thumb.jpg?v=6ef17703",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 21"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/22.jpg?v=f2bbf581",
+          "thumb": "/gallery/20261109-gangneung/22-thumb.jpg?v=c2ab2142",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 22"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/23.jpg?v=db17c6ac",
+          "thumb": "/gallery/20261109-gangneung/23-thumb.jpg?v=08c550ba",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 23"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/24.jpg?v=cf4a365d",
+          "thumb": "/gallery/20261109-gangneung/24-thumb.jpg?v=b56f32e8",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 24"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/25.jpg?v=d95c5049",
+          "thumb": "/gallery/20261109-gangneung/25-thumb.jpg?v=8146b2f6",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 25"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/26.jpg?v=50d549d1",
+          "thumb": "/gallery/20261109-gangneung/26-thumb.jpg?v=4644c436",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 26"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/27.jpg?v=72575945",
+          "thumb": "/gallery/20261109-gangneung/27-thumb.jpg?v=a68244ee",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 27"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/28.jpg?v=7037db23",
+          "thumb": "/gallery/20261109-gangneung/28-thumb.jpg?v=0dff81e7",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 28"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/29.jpg?v=a8f4a65e",
+          "thumb": "/gallery/20261109-gangneung/29-thumb.jpg?v=8956d52b",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 29"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/30.jpg?v=35cf090f",
+          "thumb": "/gallery/20261109-gangneung/30-thumb.jpg?v=560de01f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 30"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/31.jpg?v=dbfe1fc4",
+          "thumb": "/gallery/20261109-gangneung/31-thumb.jpg?v=d9e9db65",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 31"
+        },
+        {
+          "src": "/gallery/20261109-gangneung/32.jpg?v=0d7e8ba3",
+          "thumb": "/gallery/20261109-gangneung/32-thumb.jpg?v=7f08c7db",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.09. 강릉고등학교 측정 현장 사진 32"
+        }
+      ]
+    },
+    {
+      "id": "20261104-kyungnam",
+      "schoolId": "kyungnam",
+      "schoolName": "경남고등학교",
+      "date": "2026-11-04",
+      "dateLabel": "2026.11.04.",
+      "cover": {
+        "src": "/gallery/20261104-kyungnam/01.jpg?v=fe4704b8",
+        "thumb": "/gallery/20261104-kyungnam/01-thumb.jpg?v=64c18dfa",
+        "width": 1600,
+        "height": 900,
+        "alt": "2026.11.04. 경남고등학교 측정 현장 사진 1"
+      },
+      "photos": [
+        {
+          "src": "/gallery/20261104-kyungnam/01.jpg?v=fe4704b8",
+          "thumb": "/gallery/20261104-kyungnam/01-thumb.jpg?v=64c18dfa",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 1"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/02.jpg?v=933f48b0",
+          "thumb": "/gallery/20261104-kyungnam/02-thumb.jpg?v=49ecd73f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 2"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/03.jpg?v=29112236",
+          "thumb": "/gallery/20261104-kyungnam/03-thumb.jpg?v=a61d833f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 3"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/04.jpg?v=ee6d5a62",
+          "thumb": "/gallery/20261104-kyungnam/04-thumb.jpg?v=e9a95a54",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 4"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/05.jpg?v=65bcfa55",
+          "thumb": "/gallery/20261104-kyungnam/05-thumb.jpg?v=4435a2ff",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 5"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/06.jpg?v=b1de278b",
+          "thumb": "/gallery/20261104-kyungnam/06-thumb.jpg?v=f0dd2b31",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 6"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/07.jpg?v=84870531",
+          "thumb": "/gallery/20261104-kyungnam/07-thumb.jpg?v=809ad878",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 7"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/08.jpg?v=4e17b5c8",
+          "thumb": "/gallery/20261104-kyungnam/08-thumb.jpg?v=accb3924",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 8"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/09.jpg?v=a1af9092",
+          "thumb": "/gallery/20261104-kyungnam/09-thumb.jpg?v=2b165c89",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 9"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/10.jpg?v=cbd51483",
+          "thumb": "/gallery/20261104-kyungnam/10-thumb.jpg?v=8aecbe6b",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 10"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/11.jpg?v=1563568c",
+          "thumb": "/gallery/20261104-kyungnam/11-thumb.jpg?v=c128db45",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 11"
+        },
+        {
+          "src": "/gallery/20261104-kyungnam/12.jpg?v=0f431cfd",
+          "thumb": "/gallery/20261104-kyungnam/12-thumb.jpg?v=68be55ea",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.04. 경남고등학교 측정 현장 사진 12"
+        }
+      ]
+    },
+    {
+      "id": "20261102-busan",
+      "schoolId": "busan",
+      "schoolName": "부산고등학교",
+      "date": "2026-11-02",
+      "dateLabel": "2026.11.02.",
+      "cover": {
+        "src": "/gallery/20261102-busan/01.jpg?v=d3cbecc0",
+        "thumb": "/gallery/20261102-busan/01-thumb.jpg?v=1d528e8d",
+        "width": 1600,
+        "height": 900,
+        "alt": "2026.11.02. 부산고등학교 측정 현장 사진 1"
+      },
+      "photos": [
+        {
+          "src": "/gallery/20261102-busan/01.jpg?v=d3cbecc0",
+          "thumb": "/gallery/20261102-busan/01-thumb.jpg?v=1d528e8d",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 1"
+        },
+        {
+          "src": "/gallery/20261102-busan/02.jpg?v=ea1760a4",
+          "thumb": "/gallery/20261102-busan/02-thumb.jpg?v=5ba191bb",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 2"
+        },
+        {
+          "src": "/gallery/20261102-busan/03.jpg?v=c2c507a4",
+          "thumb": "/gallery/20261102-busan/03-thumb.jpg?v=20615988",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 3"
+        },
+        {
+          "src": "/gallery/20261102-busan/04.jpg?v=2615ef93",
+          "thumb": "/gallery/20261102-busan/04-thumb.jpg?v=96e2d554",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 4"
+        },
+        {
+          "src": "/gallery/20261102-busan/05.jpg?v=be942f74",
+          "thumb": "/gallery/20261102-busan/05-thumb.jpg?v=714650b6",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 5"
+        },
+        {
+          "src": "/gallery/20261102-busan/06.jpg?v=fee61d62",
+          "thumb": "/gallery/20261102-busan/06-thumb.jpg?v=7c763b36",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 6"
+        },
+        {
+          "src": "/gallery/20261102-busan/07.jpg?v=effac4ec",
+          "thumb": "/gallery/20261102-busan/07-thumb.jpg?v=6ec41502",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 7"
+        },
+        {
+          "src": "/gallery/20261102-busan/08.jpg?v=cddaf397",
+          "thumb": "/gallery/20261102-busan/08-thumb.jpg?v=508c99d6",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 8"
+        },
+        {
+          "src": "/gallery/20261102-busan/09.jpg?v=c6314001",
+          "thumb": "/gallery/20261102-busan/09-thumb.jpg?v=9bcb840d",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 9"
+        },
+        {
+          "src": "/gallery/20261102-busan/10.jpg?v=228c112e",
+          "thumb": "/gallery/20261102-busan/10-thumb.jpg?v=c6bdf131",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 10"
+        },
+        {
+          "src": "/gallery/20261102-busan/11.jpg?v=25456543",
+          "thumb": "/gallery/20261102-busan/11-thumb.jpg?v=a86978fc",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 11"
+        },
+        {
+          "src": "/gallery/20261102-busan/12.jpg?v=fd9ae77e",
+          "thumb": "/gallery/20261102-busan/12-thumb.jpg?v=91de56e0",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 12"
+        },
+        {
+          "src": "/gallery/20261102-busan/13.jpg?v=81028d35",
+          "thumb": "/gallery/20261102-busan/13-thumb.jpg?v=556722c2",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 13"
+        },
+        {
+          "src": "/gallery/20261102-busan/14.jpg?v=0d57bc3a",
+          "thumb": "/gallery/20261102-busan/14-thumb.jpg?v=97c4ba96",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 14"
+        },
+        {
+          "src": "/gallery/20261102-busan/15.jpg?v=4233faaf",
+          "thumb": "/gallery/20261102-busan/15-thumb.jpg?v=f6342691",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 15"
+        },
+        {
+          "src": "/gallery/20261102-busan/16.jpg?v=d3c08eec",
+          "thumb": "/gallery/20261102-busan/16-thumb.jpg?v=a6d6dd47",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 16"
+        },
+        {
+          "src": "/gallery/20261102-busan/17.jpg?v=67f2aeda",
+          "thumb": "/gallery/20261102-busan/17-thumb.jpg?v=56d869d7",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 17"
+        },
+        {
+          "src": "/gallery/20261102-busan/18.jpg?v=b5833ea0",
+          "thumb": "/gallery/20261102-busan/18-thumb.jpg?v=c36156bb",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 18"
+        },
+        {
+          "src": "/gallery/20261102-busan/19.jpg?v=c00b4cc0",
+          "thumb": "/gallery/20261102-busan/19-thumb.jpg?v=d92d6c2d",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 19"
+        },
+        {
+          "src": "/gallery/20261102-busan/20.jpg?v=74a34d40",
+          "thumb": "/gallery/20261102-busan/20-thumb.jpg?v=d6535c44",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 20"
+        },
+        {
+          "src": "/gallery/20261102-busan/21.jpg?v=b27dc79b",
+          "thumb": "/gallery/20261102-busan/21-thumb.jpg?v=416645fe",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 21"
+        },
+        {
+          "src": "/gallery/20261102-busan/22.jpg?v=09d18f61",
+          "thumb": "/gallery/20261102-busan/22-thumb.jpg?v=65fca1f6",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 22"
+        },
+        {
+          "src": "/gallery/20261102-busan/23.jpg?v=84f8262c",
+          "thumb": "/gallery/20261102-busan/23-thumb.jpg?v=968d78ac",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 23"
+        },
+        {
+          "src": "/gallery/20261102-busan/24.jpg?v=1420c0dd",
+          "thumb": "/gallery/20261102-busan/24-thumb.jpg?v=5f324544",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 24"
+        },
+        {
+          "src": "/gallery/20261102-busan/25.jpg?v=fb7c2c3f",
+          "thumb": "/gallery/20261102-busan/25-thumb.jpg?v=07bd1c5f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 25"
+        },
+        {
+          "src": "/gallery/20261102-busan/26.jpg?v=e384a6f4",
+          "thumb": "/gallery/20261102-busan/26-thumb.jpg?v=b4d58d9b",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 26"
+        },
+        {
+          "src": "/gallery/20261102-busan/27.jpg?v=e7840bd4",
+          "thumb": "/gallery/20261102-busan/27-thumb.jpg?v=80635809",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 27"
+        },
+        {
+          "src": "/gallery/20261102-busan/28.jpg?v=112086f9",
+          "thumb": "/gallery/20261102-busan/28-thumb.jpg?v=12d6f87e",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 28"
+        },
+        {
+          "src": "/gallery/20261102-busan/29.jpg?v=dd8ed670",
+          "thumb": "/gallery/20261102-busan/29-thumb.jpg?v=f577df21",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 29"
+        },
+        {
+          "src": "/gallery/20261102-busan/30.jpg?v=53462964",
+          "thumb": "/gallery/20261102-busan/30-thumb.jpg?v=108d6bb0",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 30"
+        },
+        {
+          "src": "/gallery/20261102-busan/31.jpg?v=2c53ac9d",
+          "thumb": "/gallery/20261102-busan/31-thumb.jpg?v=d7d02aba",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 31"
+        },
+        {
+          "src": "/gallery/20261102-busan/32.jpg?v=77c99d3d",
+          "thumb": "/gallery/20261102-busan/32-thumb.jpg?v=1246ce07",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 32"
+        },
+        {
+          "src": "/gallery/20261102-busan/33.jpg?v=51261ee0",
+          "thumb": "/gallery/20261102-busan/33-thumb.jpg?v=e388ca89",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 33"
+        },
+        {
+          "src": "/gallery/20261102-busan/34.jpg?v=04be6fd8",
+          "thumb": "/gallery/20261102-busan/34-thumb.jpg?v=a1eede12",
+          "width": 1600,
+          "height": 1200,
+          "alt": "2026.11.02. 부산고등학교 측정 현장 사진 34"
+        }
+      ]
+    },
+    {
       "id": "20261028-jeonju",
       "schoolId": "jeonju",
       "schoolName": "전주고등학교",
       "date": "2026-10-28",
       "dateLabel": "2026.10.28.",
       "cover": {
-        "src": "/gallery/20261028-jeonju/01.jpg?v=d29a3c52",
-        "thumb": "/gallery/20261028-jeonju/01-thumb.jpg?v=e9e5d8c6",
+        "src": "/gallery/20261028-jeonju/01.jpg?v=eec02d38",
+        "thumb": "/gallery/20261028-jeonju/01-thumb.jpg?v=50f47e40",
         "width": 1600,
         "height": 900,
         "alt": "2026.10.28. 전주고등학교 측정 현장 사진 1"
       },
       "photos": [
         {
-          "src": "/gallery/20261028-jeonju/01.jpg?v=d29a3c52",
-          "thumb": "/gallery/20261028-jeonju/01-thumb.jpg?v=e9e5d8c6",
+          "src": "/gallery/20261028-jeonju/01.jpg?v=eec02d38",
+          "thumb": "/gallery/20261028-jeonju/01-thumb.jpg?v=50f47e40",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 1"
         },
         {
-          "src": "/gallery/20261028-jeonju/02.jpg?v=cad80090",
-          "thumb": "/gallery/20261028-jeonju/02-thumb.jpg?v=57531d55",
+          "src": "/gallery/20261028-jeonju/02.jpg?v=74482240",
+          "thumb": "/gallery/20261028-jeonju/02-thumb.jpg?v=e302f7da",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 2"
         },
         {
-          "src": "/gallery/20261028-jeonju/03.jpg?v=67ec4534",
-          "thumb": "/gallery/20261028-jeonju/03-thumb.jpg?v=a53d2ff9",
+          "src": "/gallery/20261028-jeonju/03.jpg?v=b9962134",
+          "thumb": "/gallery/20261028-jeonju/03-thumb.jpg?v=984fc6bb",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 3"
         },
         {
-          "src": "/gallery/20261028-jeonju/04.jpg?v=302a62ab",
-          "thumb": "/gallery/20261028-jeonju/04-thumb.jpg?v=dab4f7a9",
+          "src": "/gallery/20261028-jeonju/04.jpg?v=c5c7f872",
+          "thumb": "/gallery/20261028-jeonju/04-thumb.jpg?v=53e44cda",
           "width": 1200,
           "height": 1600,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 4"
         },
         {
-          "src": "/gallery/20261028-jeonju/05.jpg?v=47acfcdb",
-          "thumb": "/gallery/20261028-jeonju/05-thumb.jpg?v=504185b3",
+          "src": "/gallery/20261028-jeonju/05.jpg?v=9dcfbd43",
+          "thumb": "/gallery/20261028-jeonju/05-thumb.jpg?v=d2a5b2e2",
           "width": 1200,
           "height": 1600,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 5"
         },
         {
-          "src": "/gallery/20261028-jeonju/06.jpg?v=91b49b55",
-          "thumb": "/gallery/20261028-jeonju/06-thumb.jpg?v=c6eb378f",
+          "src": "/gallery/20261028-jeonju/06.jpg?v=6c9674bf",
+          "thumb": "/gallery/20261028-jeonju/06-thumb.jpg?v=27a989b0",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 6"
         },
         {
-          "src": "/gallery/20261028-jeonju/07.jpg?v=43736c12",
-          "thumb": "/gallery/20261028-jeonju/07-thumb.jpg?v=b5140f42",
+          "src": "/gallery/20261028-jeonju/07.jpg?v=73382fe9",
+          "thumb": "/gallery/20261028-jeonju/07-thumb.jpg?v=f55a97aa",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 7"
         },
         {
-          "src": "/gallery/20261028-jeonju/08.jpg?v=6fc0368d",
-          "thumb": "/gallery/20261028-jeonju/08-thumb.jpg?v=3961d25f",
+          "src": "/gallery/20261028-jeonju/08.jpg?v=e549e48b",
+          "thumb": "/gallery/20261028-jeonju/08-thumb.jpg?v=174606d0",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 8"
         },
         {
-          "src": "/gallery/20261028-jeonju/09.jpg?v=bc5d7c45",
-          "thumb": "/gallery/20261028-jeonju/09-thumb.jpg?v=0636086c",
+          "src": "/gallery/20261028-jeonju/09.jpg?v=a617268f",
+          "thumb": "/gallery/20261028-jeonju/09-thumb.jpg?v=9078456e",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 9"
         },
         {
-          "src": "/gallery/20261028-jeonju/10.jpg?v=eff71536",
-          "thumb": "/gallery/20261028-jeonju/10-thumb.jpg?v=15c813de",
+          "src": "/gallery/20261028-jeonju/10.jpg?v=112c676e",
+          "thumb": "/gallery/20261028-jeonju/10-thumb.jpg?v=16087736",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 10"
         },
         {
-          "src": "/gallery/20261028-jeonju/11.jpg?v=b11d9a38",
-          "thumb": "/gallery/20261028-jeonju/11-thumb.jpg?v=5024f56b",
+          "src": "/gallery/20261028-jeonju/11.jpg?v=6790c0df",
+          "thumb": "/gallery/20261028-jeonju/11-thumb.jpg?v=8a200524",
           "width": 1600,
           "height": 900,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 11"
         },
         {
-          "src": "/gallery/20261028-jeonju/12.jpg?v=d2f61e48",
-          "thumb": "/gallery/20261028-jeonju/12-thumb.jpg?v=bead7523",
+          "src": "/gallery/20261028-jeonju/12.jpg?v=616a6740",
+          "thumb": "/gallery/20261028-jeonju/12-thumb.jpg?v=fbcee8e6",
           "width": 1600,
           "height": 1200,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 12"
         },
         {
-          "src": "/gallery/20261028-jeonju/13.jpg?v=1642f5fd",
-          "thumb": "/gallery/20261028-jeonju/13-thumb.jpg?v=d674fea7",
+          "src": "/gallery/20261028-jeonju/13.jpg?v=a586a4d3",
+          "thumb": "/gallery/20261028-jeonju/13-thumb.jpg?v=2a85c904",
           "width": 1600,
           "height": 1200,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 13"
         },
         {
-          "src": "/gallery/20261028-jeonju/14.jpg?v=166d0f0d",
-          "thumb": "/gallery/20261028-jeonju/14-thumb.jpg?v=8e451958",
+          "src": "/gallery/20261028-jeonju/14.jpg?v=b47f9be6",
+          "thumb": "/gallery/20261028-jeonju/14-thumb.jpg?v=d2631dc9",
           "width": 1600,
           "height": 1200,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 14"
         },
         {
-          "src": "/gallery/20261028-jeonju/15.jpg?v=58cc0d62",
-          "thumb": "/gallery/20261028-jeonju/15-thumb.jpg?v=d0b8e620",
+          "src": "/gallery/20261028-jeonju/15.jpg?v=cef438db",
+          "thumb": "/gallery/20261028-jeonju/15-thumb.jpg?v=7e486698",
           "width": 1600,
           "height": 1200,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 15"
         },
         {
-          "src": "/gallery/20261028-jeonju/16.jpg?v=4ccfb1a1",
-          "thumb": "/gallery/20261028-jeonju/16-thumb.jpg?v=c045385b",
+          "src": "/gallery/20261028-jeonju/16.jpg?v=8afa8a1c",
+          "thumb": "/gallery/20261028-jeonju/16-thumb.jpg?v=474bdbac",
           "width": 900,
           "height": 1600,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 16"
         },
         {
-          "src": "/gallery/20261028-jeonju/17.jpg?v=f9970329",
-          "thumb": "/gallery/20261028-jeonju/17-thumb.jpg?v=719fa4dd",
+          "src": "/gallery/20261028-jeonju/17.jpg?v=2b988025",
+          "thumb": "/gallery/20261028-jeonju/17-thumb.jpg?v=659c4d0d",
           "width": 900,
           "height": 1600,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 17"
         },
         {
-          "src": "/gallery/20261028-jeonju/18.jpg?v=9546e112",
-          "thumb": "/gallery/20261028-jeonju/18-thumb.jpg?v=da46dc2d",
+          "src": "/gallery/20261028-jeonju/18.jpg?v=b36c4e04",
+          "thumb": "/gallery/20261028-jeonju/18-thumb.jpg?v=4815b0cd",
           "width": 1600,
           "height": 1200,
           "alt": "2026.10.28. 전주고등학교 측정 현장 사진 18"
+        }
+      ]
+    },
+    {
+      "id": "20261006-convention",
+      "schoolId": "convention",
+      "schoolName": "컨벤션고등학교",
+      "date": "2026-10-06",
+      "dateLabel": "2026.10.06.",
+      "cover": {
+        "src": "/gallery/20261006-convention/01.jpg?v=4edd1ba8",
+        "thumb": "/gallery/20261006-convention/01-thumb.jpg?v=7eb9ddfc",
+        "width": 1600,
+        "height": 900,
+        "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 1"
+      },
+      "photos": [
+        {
+          "src": "/gallery/20261006-convention/01.jpg?v=4edd1ba8",
+          "thumb": "/gallery/20261006-convention/01-thumb.jpg?v=7eb9ddfc",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 1"
+        },
+        {
+          "src": "/gallery/20261006-convention/02.jpg?v=7257fe8d",
+          "thumb": "/gallery/20261006-convention/02-thumb.jpg?v=c5a70bf4",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 2"
+        },
+        {
+          "src": "/gallery/20261006-convention/03.jpg?v=f01fc0eb",
+          "thumb": "/gallery/20261006-convention/03-thumb.jpg?v=94e19c98",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 3"
+        },
+        {
+          "src": "/gallery/20261006-convention/04.jpg?v=0f3df4f6",
+          "thumb": "/gallery/20261006-convention/04-thumb.jpg?v=bd553ae8",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 4"
+        },
+        {
+          "src": "/gallery/20261006-convention/05.jpg?v=aabe37c7",
+          "thumb": "/gallery/20261006-convention/05-thumb.jpg?v=7aec47a7",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 5"
+        },
+        {
+          "src": "/gallery/20261006-convention/06.jpg?v=aabe37c7",
+          "thumb": "/gallery/20261006-convention/06-thumb.jpg?v=7aec47a7",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 6"
+        },
+        {
+          "src": "/gallery/20261006-convention/07.jpg?v=6b1b9568",
+          "thumb": "/gallery/20261006-convention/07-thumb.jpg?v=daf1259f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 7"
+        },
+        {
+          "src": "/gallery/20261006-convention/08.jpg?v=ca711c2a",
+          "thumb": "/gallery/20261006-convention/08-thumb.jpg?v=e22eda4f",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 8"
+        },
+        {
+          "src": "/gallery/20261006-convention/09.jpg?v=d7b1577d",
+          "thumb": "/gallery/20261006-convention/09-thumb.jpg?v=3e4e2c84",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 9"
+        },
+        {
+          "src": "/gallery/20261006-convention/10.jpg?v=9f1bf0d2",
+          "thumb": "/gallery/20261006-convention/10-thumb.jpg?v=73c56ed6",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 10"
+        },
+        {
+          "src": "/gallery/20261006-convention/11.jpg?v=28b48fdd",
+          "thumb": "/gallery/20261006-convention/11-thumb.jpg?v=b49e8894",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 11"
+        },
+        {
+          "src": "/gallery/20261006-convention/12.jpg?v=efbe38e2",
+          "thumb": "/gallery/20261006-convention/12-thumb.jpg?v=d49dc9a3",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 12"
+        },
+        {
+          "src": "/gallery/20261006-convention/13.jpg?v=8e7a7d89",
+          "thumb": "/gallery/20261006-convention/13-thumb.jpg?v=c05eab97",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 13"
+        },
+        {
+          "src": "/gallery/20261006-convention/14.jpg?v=485d2a18",
+          "thumb": "/gallery/20261006-convention/14-thumb.jpg?v=fb68add5",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 14"
+        },
+        {
+          "src": "/gallery/20261006-convention/15.jpg?v=09669db3",
+          "thumb": "/gallery/20261006-convention/15-thumb.jpg?v=395791d7",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 15"
+        },
+        {
+          "src": "/gallery/20261006-convention/16.jpg?v=d8ae7e17",
+          "thumb": "/gallery/20261006-convention/16-thumb.jpg?v=afe1c0e0",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 16"
+        },
+        {
+          "src": "/gallery/20261006-convention/17.jpg?v=0ef36594",
+          "thumb": "/gallery/20261006-convention/17-thumb.jpg?v=e480a8fc",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 17"
+        },
+        {
+          "src": "/gallery/20261006-convention/18.jpg?v=1f2d0af7",
+          "thumb": "/gallery/20261006-convention/18-thumb.jpg?v=e3628248",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 18"
+        },
+        {
+          "src": "/gallery/20261006-convention/19.jpg?v=842cda3b",
+          "thumb": "/gallery/20261006-convention/19-thumb.jpg?v=efe44571",
+          "width": 1600,
+          "height": 900,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 19"
+        },
+        {
+          "src": "/gallery/20261006-convention/20.jpg?v=733befb3",
+          "thumb": "/gallery/20261006-convention/20-thumb.jpg?v=8e287e38",
+          "width": 1600,
+          "height": 1200,
+          "alt": "2026.10.06. 컨벤션고등학교 측정 현장 사진 20"
         }
       ]
     }
