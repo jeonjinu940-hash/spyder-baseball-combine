@@ -122,7 +122,8 @@ function stats_(days) {
   var count = function (m, k, vid) { if (!k) k = '(알 수 없음)'; (m[k] = m[k] || { pv: 0, v: {} }).pv++; if (vid) m[k].v[vid] = 1; };
 
   rows.forEach(function (r) {
-    var date = String(r[1]), vid = String(r[2]), sid = String(r[3]), first = r[4] === 'Y';
+    r[0] = dt_(r[0], 'yyyy-MM-dd HH:mm:ss'); r[1] = dt_(r[1], 'yyyy-MM-dd');
+    var date = r[1], vid = String(r[2]), sid = String(r[3]), first = r[4] === 'Y';
     var path = String(r[5]), ref = String(r[7]);
     if (date >= prevSince && date < since) { prevPv++; if (vid) prevVis[vid] = 1; return; }
     if (date < since || date > today) return;
@@ -155,7 +156,8 @@ function stats_(days) {
   var prod = {}, clicks = 0, clickers = {}, prevClicks = 0, dwell = {}, dwellSec = 0, dwellSess = {};
   var lookups = {}, searches = 0, searchVis = {}, filters = {};
   erows.forEach(function (r) {
-    var date = String(r[1]), vid = String(r[2]), sid = String(r[3]), ev = String(r[4]), tg = String(r[5]), val = String(r[6]);
+    r[1] = dt_(r[1], 'yyyy-MM-dd');
+    var date = r[1], vid = String(r[2]), sid = String(r[3]), ev = String(r[4]), tg = String(r[5]), val = String(r[6]);
     if (date >= prevSince && date < since) { if (ev === 'shop_click') prevClicks++; return; }
     if (date < since || date > today) return;
     if (ev === 'shop_click') {
@@ -227,6 +229,12 @@ function sheet_(ss, name, head, hidden) {
     if (hidden) sh.hideSheet();
   }
   return sh;
+}
+
+// 시트가 날짜·시간 칸을 날짜 형식으로 바꿔 둔 경우(초기 기록)도 'yyyy-MM-dd' 글자로 맞춤
+function dt_(v, fmt) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, TZ, fmt);
+  return String(v == null ? '' : v);
 }
 
 // 입력값 길이 제한 + 수식으로 해석되지 않게 처리
