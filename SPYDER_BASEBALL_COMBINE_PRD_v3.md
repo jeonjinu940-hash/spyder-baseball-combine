@@ -653,6 +653,7 @@ portal\
 
 | 날짜 | 구분 | 내용 | 관련 섹션 |
 |---|---|---|---|
+| 2026-12-11 | 방문자 분석 | 유입 경로를 '인스타그램 · 스토리'·'카카오톡'·'네이버 검색'처럼 기록(배포 링크 `?utm_source=instagram&utm_medium=bio/story/post` 지원), 대시보드 그래프 꺾은선 변경·최근 방문 30건 삭제. 상세는 SHOP & VISITOR ANALYTICS PRD Change Log. | 방문자 분석 |
 | 2026-12-11 | 방문자 분석 | 대시보드 '메뉴별 조회'에 `/x`·`/설` 같은 오타 주소(없는 페이지)가 뜨던 문제: 사이트는 실제 메뉴 주소(홈·참가 학교·선수 기록·선수 상세·실시간 순위·나의 기록 보기·SHOP)만 방문 시트·GA4 에 기록(`App.jsx` VisitTracker), 워크스페이스 대시보드(`AI 자동화/combine/visitors.js`)는 이미 쌓인 없는 주소를 메뉴별 조회·체류 시간·최근 방문에서 제외하고 비율도 실제 메뉴 합계 기준으로 계산. 노트북 세팅(Git·GitHub CLI 설치·로그인) 완료. | 방문자 분석 |
 | 2026-12-11 | 작업 환경 | 주말 노트북 작업 → 평일 회사 PC 연속 작업 세팅. `scripts/setup-windows.ps1` 을 기기 세팅·점검 스크립트로 개편(도구·GitHub 로그인, OneDrive '항상 이 기기에 유지', 충돌 사본·미커밋·미push 점검, pull·빌드 / 구글 드라이브 자료 폴더 자동 지정·저장소 git 작성자 변경 제거). `CLAUDE.md` '기기 전환' 규칙(인수인계 노트·작업 시작/끝 체크) 추가. 사이트 화면 변경 없음. | — |
 | 2026-12-11 | GA4 연결 | Google Analytics 4 측정 ID `G-14QRMR8W8Y` 연결 — 탭 이동마다 page_view, SHOP select_item·mall_redirect, my_record_lookup, search, filter_record. 구글 신호·광고 개인화 끔. 푸터 안내에 'Google Analytics·Microsoft Clarity 사용' 표시. | 4.5-1 |
