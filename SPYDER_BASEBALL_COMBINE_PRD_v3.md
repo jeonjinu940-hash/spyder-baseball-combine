@@ -653,6 +653,7 @@ portal\
 
 | 날짜 | 구분 | 내용 | 관련 섹션 |
 |---|---|---|---|
+| 2026-12-11 | 작업 환경 | 주말 노트북 작업 → 평일 회사 PC 연속 작업 세팅. `scripts/setup-windows.ps1` 을 기기 세팅·점검 스크립트로 개편(도구·GitHub 로그인, OneDrive '항상 이 기기에 유지', 충돌 사본·미커밋·미push 점검, pull·빌드 / 구글 드라이브 자료 폴더 자동 지정·저장소 git 작성자 변경 제거). `CLAUDE.md` '기기 전환' 규칙(인수인계 노트·작업 시작/끝 체크) 추가. 사이트 화면 변경 없음. | — |
 | 2026-12-11 | GA4 연결 | Google Analytics 4 측정 ID `G-14QRMR8W8Y` 연결 — 탭 이동마다 page_view, SHOP select_item·mall_redirect, my_record_lookup, search, filter_record. 구글 신호·광고 개인화 끔. 푸터 안내에 'Google Analytics·Microsoft Clarity 사용' 표시. | 4.5-1 |
 | 2026-12-11 | Clarity 연결 | Microsoft Clarity 프로젝트 `SPYDER COMBINE`(ID `zr68ac7ksw`) 연결 — 히트맵·세션 녹화. `src/config/analytics.json`. 푸터 개인정보 안내에 'Microsoft Clarity 사용' 자동 표시. GA4 는 측정 ID 대기. | 4.5-1 |
 | 2026-12-11 | 행동 분석 · GA4/Clarity | "상품 클릭·체류시간·히트맵 알아서 해줘" — 시트 `이벤트 기록`(SHOP 상품 클릭·체류 시간·나의 기록 조회 결과·검색 횟수·필터) 수집 + 워크스페이스 Visitors '행동 분석' 표시. GA4·Clarity 코드 준비(ID 입력 대기). 페이지뷰는 경로만 기록(검색 입력마다 페이지뷰·검색어 기록되던 문제 수정). Code.gs '신규 방문자' 열 누락 오류 수정. 시트 스크립트 새 버전 배포 필요. | 4.5-1 |

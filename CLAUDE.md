@@ -24,6 +24,17 @@
 - 도구 경로(새 셸 PATH 에 없을 수 있음): `%LOCALAPPDATA%\Programs\node`, `…\Programs\git\cmd`, `…\Programs\gh\bin` 을 `$env:Path` 앞에 추가.
 - 2026-11-30 Claude 계정 변경. GitHub 계정(`jeonjinu940-hash`)·Render 배포는 그대로.
 
+## 기기 전환 (회사 PC ↔ 노트북, 2026-12-11 사용자 요청: 주말 노트북 작업이 평일 PC에 그대로 이어지게)
+- **이 파일이 기기 간 인수인계 노트다.** Claude 대화 기록·자동 메모리(`~/.claude/…/memory`)는 기기마다 따로라 다른 기기로 넘어가지 않는다.
+  → 작업이 끝날 때마다 아래 '현재 상태'를 최신으로 고치고 PRD Change Log 에 남긴다(진행 중인 일·사용자에게 받을 것 포함).
+- **새 기기·오랜만에 켠 기기:** 사용자가 "이 PC 세팅해줘"/"노트북 세팅해줘"라고 하면 `scripts/setup-windows.ps1` 실행
+  (도구 설치, GitHub 로그인 — 일회용 코드는 사용자에게 보여주고 브라우저 승인 안내, OneDrive '항상 이 기기에 유지', 충돌 사본·미커밋 변경 점검, pull·빌드). 여러 번 실행해도 안전.
+- **작업 시작:** OneDrive 동기화가 끝났는지(사용자에게 작업 표시줄 구름 아이콘 '최신 상태' 확인) → `git status`(다른 기기의 미커밋 변경이 보이면 내용 확인 후 커밋) → `git pull --rebase`.
+- **작업 끝(기기를 덮기 전):** 커밋·push 까지 반드시 끝낸다. 사용자에게 "OneDrive 동기화 완료 후 덮으세요"라고 알린다.
+- 두 기기를 동시에 켜 두고 같은 파일을 고치지 않는다. OneDrive 충돌 사본(`이름-LAPTOP-xxxx.확장자`, `이름 (1).확장자`)이 보이면 지우기 전에 내용 비교 후 합친다.
+- `.git/config`(저장소 설정)는 OneDrive 로 두 기기가 같이 쓴다 — 기기별 설정은 `git config --global` 에만.
+- 방문자 시트 `STATS_KEY` 는 `AI 자동화\combine\visitors-config.js`(OneDrive 동기화)에서 읽는다 — 두 기기 모두 같은 키.
+
 ## 현재 상태 · 남은 일
 - 사이트: https://spyder-baseball-combine.onrender.com (GitHub `jeonjinu940-hash/spyder-baseball-combine`, `main` push → 자동 배포)
 - 최근 반영 기록 파일: `(SPYDER) 베이스볼컴바인 기록 (12.01).xlsx` (프로젝트 폴더). 사용자는 날짜별 새 엑셀을 넣고 "기록 반영해줘"라고 요청한다.

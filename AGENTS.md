@@ -16,11 +16,12 @@
 - 운영 자료(기록 엑셀·현장 갤러리 원본)는 GitHub에 없고 **프로젝트 폴더(OneDrive)에 그대로** 둔다.
   다른 위치를 쓰려면 `local.config.json`의 `dataDir`(PC별, git 제외)로 지정 — `scripts/paths.mjs` 참고. 없으면 프로젝트 폴더를 사용.
 
-## 새 PC 첫 설정 (사용자가 "이 PC 세팅해줘"라고 하면)
-1. PowerShell에서 `scripts/setup-windows.ps1` 실행 (아직 저장소가 없으면 아래로 받아서 실행):
-   `Invoke-WebRequest https://github.com/jeonjinu940-hash/spyder-baseball-combine/raw/main/scripts/setup-windows.ps1 -OutFile $env:TEMP\combine-setup.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\combine-setup.ps1`
-2. GitHub 로그인 단계에서 터미널에 나오는 **일회용 코드**를 사용자에게 보여주고, 브라우저에서 승인하도록 안내한다 (PC당 1회).
-3. 완료 후 사용자에게 Antigravity에서 `OneDrive - BrandsUniverse\컴바인 웹사이트` 폴더를 열도록 안내한다.
+## 기기 세팅·점검 (사용자가 "이 PC 세팅해줘"/"노트북 세팅해줘"라고 하면)
+1. PowerShell에서 `powershell -ExecutionPolicy Bypass -File "$env:OneDriveCommercial\컴바인 웹사이트\scripts\setup-windows.ps1"` 실행.
+   OneDrive 로 프로젝트 폴더가 내려와 있어야 한다(저장소를 OneDrive 안에 따로 clone 하지 않는다 — 동기화 충돌).
+2. GitHub 로그인 단계에서 터미널에 나오는 **일회용 코드**를 사용자에게 보여주고, 브라우저에서 승인하도록 안내한다 (기기당 1회).
+3. 마지막 '확인 필요' 항목(충돌 사본·커밋 안 된 변경·push 안 된 커밋)이 있으면 처리한 뒤 작업을 시작한다.
+4. 기기 전환 규칙(작업 시작·끝 체크)은 `CLAUDE.md` 의 '기기 전환' 참고.
 
 ## 모든 수정 요청 처리 순서 (필수)
 0. `git pull --rebase`로 최신 상태 받기
