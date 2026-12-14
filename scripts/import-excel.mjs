@@ -360,6 +360,19 @@ function main() {
   if (idsFile && existsSync(idsFile)) {
     const my = buildMyRecords({ measured, schools, rankOnly, schedule, measuredSchools, updatedAt, idsFile, confirm });
     console.log(`\n나의 기록 보기: 아이디 파일 ${my.idsFile} · ${my.idsCount}건 중 ${my.matchedCount}명 연결 (아이디 없는 측정 선수 ${my.noIdCount}명)`);
+    {
+      const s = my.reportSummary;
+      const t = (k) => (s.top10[k] ? `${s.top10[k].speed.toFixed(2)}m/s` : '—');
+      const rs = [...my.reports.values()];
+      console.log(`  AI 분석 리포트: 전체 측정 선수 ${rs.length}명 생성 (스프린트 분석 ${rs.filter((r) => r.sprint.available).length}명 · 악력 분석 ${rs.filter((r) => r.grip.available).length}명) · 55M TOP 10 구간 평균 속도 0–5M ${t('s1')} / 5–27M ${t('s2')} / 27–55M ${t('s3')}`);
+      const bad = rs.flatMap((r) => r.sprint.segments.filter((x) => x.reason && x.reason !== '구간 기록 없음')).length;
+      if (bad) console.log(`  ⚠ 구간 기록 이상으로 계산에서 뺀 구간 ${bad}개 (0 이하·측정 범위 밖)`);
+      // 문장 점검용: REPORT_DUMP=<파일> 이면 리포트 전체를 로컬 파일로 저장 (선수 이름 포함 — 저장소 밖 경로에만)
+      if (process.env.REPORT_DUMP) {
+        writeFileSync(process.env.REPORT_DUMP, JSON.stringify([...my.reports].map(([p, r]) => ({ name: p.name, school: p.schoolId, grade: p.grade, position: p.position, report: r })), null, 1));
+        console.log(`  리포트 점검 파일: ${process.env.REPORT_DUMP}`);
+      }
+    }
     my.warnings.slice(0, 50).forEach((w) => console.log(`  ⚠ ${w}`));
     if (my.warnings.length > 50) console.log(`  ... 외 ${my.warnings.length - 50}건`);
   } else {

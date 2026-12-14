@@ -697,6 +697,432 @@ main:focus {
   font-variant-numeric: tabular-nums;
 }
 
+/* ===== AI 분석 리포트 (나의 기록 보기 아래) — 선수 = 레드 실선, 전체 TOP 10 평균 = 회색 점선 ===== */
+.air {
+  margin-top: 32px;
+  padding: clamp(22px, 3.4vw, 40px);
+  border-color: rgba(255, 90, 90, 0.14);
+  background:
+    radial-gradient(80% 60% at 0% 0%, rgba(150, 16, 24, 0.16), transparent 70%),
+    var(--glass);
+}
+.air-top {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--divider);
+}
+.air-top h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+}
+.air-top b {
+  color: var(--text);
+}
+.air-sec {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--divider);
+}
+.air-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.air-no {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 77, 87, 0.45);
+  background: rgba(74, 8, 13, 0.5);
+  font-weight: 800;
+  font-size: 15px;
+}
+.air-head h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+.air-empty {
+  padding: 20px;
+  border: 1px dashed var(--divider-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+}
+.air-notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+.air-notes li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.air-notes li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff4d57;
+}
+
+/* 01 꺾은선 그래프 */
+.air-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.air-legend span,
+.air-tip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-player,
+.lg-top {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid #ff4d57;
+}
+.lg-top {
+  border-top: 2px dashed #b8bcc6;
+}
+.air-chart-box {
+  position: relative;
+  max-width: 760px; /* 넓은 화면에서 그래프·글자가 지나치게 커지지 않게 */
+}
+.air-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.air-grid {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+.air-cross {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1;
+}
+.air-tick,
+.air-xlab {
+  fill: var(--text-3);
+  font-size: 12px;
+}
+.air-xlab {
+  fill: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+.air-line-player,
+.air-line-top {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.air-line-player {
+  stroke: #ff4d57;
+}
+.air-line-top {
+  stroke: #b8bcc6;
+  stroke-dasharray: 6 5;
+}
+.air-dot-player {
+  fill: #ff4d57;
+  stroke: #111;
+  stroke-width: 2;
+}
+.air-dot-top {
+  fill: #b8bcc6;
+  stroke: #111;
+  stroke-width: 2;
+}
+.air-end {
+  fill: var(--text-2);
+  font-size: 13px;
+}
+.air-end-player {
+  fill: var(--text);
+  font-weight: 700;
+}
+.air-tip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 4px;
+  min-width: 168px;
+  padding: 10px 12px;
+  border: 1px solid var(--divider-strong);
+  border-radius: 10px;
+  background: rgba(14, 14, 14, 0.96);
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.air-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.air-table th,
+.air-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--divider);
+  text-align: right;
+  white-space: nowrap;
+}
+.air-table thead th {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+.air-table th:first-child {
+  text-align: left;
+}
+.air-table .up,
+.air-stats .up {
+  color: var(--text);
+  font-weight: 700;
+}
+.air-table .down,
+.air-stats .down {
+  color: var(--text-2);
+}
+
+/* 02 악력 비교 집단 */
+.air-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.air-group {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 14px;
+}
+.air-group.is-limited {
+  opacity: 0.78;
+}
+.air-group-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.air-group-label {
+  font-weight: 800;
+  font-size: 15px;
+}
+.air-n {
+  color: var(--text-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.air-pct {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 44px;
+}
+.air-pct small {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.air-pct b {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+}
+.air-scale {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.air-scale i {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff4d57;
+  border: 2px solid #111;
+  transform: translate(-50%, -50%);
+}
+.air-scale-mid,
+.air-scale-top {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 12px;
+  background: var(--text-3);
+}
+.air-scale-mid {
+  left: 50%;
+}
+.air-scale-top {
+  left: 90%;
+}
+.air-stats {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+}
+.air-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.air-stats dt {
+  color: var(--text-2);
+}
+.air-stats dd {
+  margin: 0;
+  text-align: right;
+}
+.air-stats em {
+  font-style: normal;
+  margin-left: 4px;
+}
+.air-badge {
+  justify-self: start;
+  padding: 2px 8px;
+  border: 1px solid var(--divider-strong);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.air-legend-note {
+  margin-top: 12px;
+}
+
+/* 03 지표별 백분위 */
+.air-metrics {
+  display: grid;
+  gap: 14px;
+}
+.air-metric-t {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.air-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.air-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #8a8a8a;
+}
+.air-bar i.strong {
+  background: #ff4d57;
+}
+.air-bar i.gap {
+  background: #5a5a5a;
+}
+.air-bar-mid {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 1px;
+  height: 14px;
+  background: var(--text-2);
+}
+
+/* 04 우선순위 */
+.air-priority {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.air-priority > li {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 14px;
+}
+.air-rank {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ff4d57;
+  color: #fff;
+  font-weight: 800;
+}
+.air-priority h4 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.air-priority p {
+  line-height: 1.6;
+}
+.air-priority ul {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.air-target {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 77, 87, 0.12);
+  border: 1px solid rgba(255, 77, 87, 0.35);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 05 종합 평가 */
+.air-verdict {
+  margin: 0;
+  padding: 20px 24px;
+  border-left: 3px solid #ff4d57;
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 17px;
+  line-height: 1.75;
+}
+.air-foot {
+  padding-top: 20px;
+}
+
 /* ===== SHOP (/shop) — 품목별 상품 카드, 누르면 온라인몰로 이동 ===== */
 .shop-section + .shop-section {
   margin-top: 56px;
@@ -2980,6 +3406,65 @@ body:has(dialog[open]) {
     width: 44px;
     height: 44px;
   }
+  /* AI 분석 리포트: 악력 집단 2열, 표·그래프 글자 축소 */
+  .air {
+    padding: 20px 16px;
+    margin-top: 24px;
+  }
+  .air-sec {
+    padding: 26px 0;
+  }
+  .air-head {
+    gap: 12px;
+  }
+  .air-no {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+  .air-head h3 {
+    font-size: 18px;
+  }
+  .air-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 429px) {
+    .air-groups {
+      grid-template-columns: minmax(0, 1fr); /* 좁은 폰: 수치 줄바꿈 방지 */
+    }
+  }
+  .air-group {
+    padding: 14px 12px;
+  }
+  .air-pct b {
+    font-size: 28px;
+  }
+  .air-table {
+    font-size: 13px;
+  }
+  .air-table th,
+  .air-table td {
+    padding: 9px 4px;
+  }
+  .air-table th:last-child,
+  .air-table td:last-child {
+    display: none; /* 늦어진 시간은 본문 문장에 있음 — 좁은 화면에서 표 넘침 방지 */
+  }
+  .air-priority > li {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+  .air-verdict {
+    padding: 16px 18px;
+    font-size: 16px;
+  }
+  .air-tick,
+  .air-xlab,
+  .air-end {
+    font-size: 15px; /* SVG 가 화면 폭에 맞춰 줄어들므로 원래 크기를 키워 둠 */
+  }
+
   /* 헤더 TODAY: 로고·메뉴 버튼과 한 줄에 들어가도록 작게 */
   .header-right {
     gap: 8px;

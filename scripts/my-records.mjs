@@ -10,6 +10,7 @@ import { basename, extname, join } from 'node:path';
 import { pbkdf2Sync, randomBytes, createCipheriv } from 'node:crypto';
 import * as XLSX from 'xlsx';
 import { ROOT, DATA_DIR } from './paths.mjs';
+import { buildPerformanceReports } from './performance-report.mjs';
 
 export const MY_SALT = 'spyder-combine-my-records-v1';
 export const MY_ITERATIONS = 150000;
@@ -102,6 +103,8 @@ export function buildMyRecords({ measured, schools, rankOnly = [], schedule, mea
     overall.set(p, p.m55 === prev?.m55 ? overall.get(prev) : i + 1);
     prev = p;
   });
+  // AI PERFORMANCE REPORT: 전체 측정 선수 기준 통계로 선수별 분석 (본인 파일에만 저장)
+  const { reports, summary: reportSummary } = buildPerformanceReports(measured, { order });
   const schoolRank = new Map();
   for (const s of schools) {
     ranked.filter((p) => p.schoolId === s.id).forEach((p, i) => schoolRank.set(p, i + 1));
@@ -164,6 +167,7 @@ export function buildMyRecords({ measured, schools, rankOnly = [], schedule, mea
         overallRank: overall.get(p) ?? null,
         overallCount: ranked.length,
         updatedAt,
+        report: reports.get(p) ?? null,
       };
       writeFileSync(join(OUT, `${file}.json`), JSON.stringify(encrypt(key, data)));
      }
@@ -172,5 +176,5 @@ export function buildMyRecords({ measured, schools, rankOnly = [], schedule, mea
     writeFileSync(join(OUT, 'index.json'), JSON.stringify({ updatedAt, count: written, iterations: MY_ITERATIONS }));
   }
 
-  return { idsCount: ids.length, matchedCount: matched.size, noIdCount: noId.length, warnings, idsFile: basename(idsFile) };
+  return { idsCount: ids.length, matchedCount: matched.size, noIdCount: noId.length, warnings, idsFile: basename(idsFile), reports, reportSummary };
 }

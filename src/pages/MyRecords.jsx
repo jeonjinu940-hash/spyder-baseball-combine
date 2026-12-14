@@ -4,6 +4,7 @@ import { lookupMyRecord } from '../lib/myRecords.js';
 import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
 import PageBanner from '../components/PageBanner.jsx';
 import { trackLookup } from '../lib/analytics.js';
+import PerformanceReport from '../components/PerformanceReport.jsx';
 
 // 나의 기록 보기: 이름 + 스파이더 온라인몰 아이디가 일치하는 본인 기록만 표시 (전체 측정 선수 대상)
 export default function MyRecords() {
@@ -28,6 +29,7 @@ export default function MyRecords() {
       trackLookup('error');
     }
   };
+
 
   const reset = () => {
     setRecord(null);
@@ -142,6 +144,9 @@ function MyRecordCard({ r, onReset }) {
           교내·전체 순위는 55M 직선 스프린트 기준입니다.
         </span>
       </div>
+      {/* AI 분석 리포트 (기록 반영 때 함께 생성 — 예전 파일에는 없을 수 있음) */}
+      <PerformanceReport report={r.report} name={r.name} />
+
       <div className="pager" style={{ justifyContent: 'center' }}>
         <button type="button" className="btn btn-ghost" onClick={onReset}>다른 기록 조회 / 나가기</button>
       </div>
