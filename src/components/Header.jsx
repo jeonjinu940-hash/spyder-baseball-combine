@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import TodayCount from './TodayCount.jsx';
 
 // 측정 종목·갤러리는 홈 안의 섹션이므로 홈에 있을 때 홈과 함께 밝게 표시
 const NAV = [
@@ -45,16 +46,6 @@ export default function Header() {
           <span className="divider" aria-hidden="true" />
           <img className="spyder" src="/logos/spyder-logo-white.png" alt="SPYDER" width="72" height="13" />
         </Link>
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-        </button>
         <nav id="site-nav" className={`nav${open ? ' open' : ''}`} aria-label="주요 메뉴">
           {NAV.map((n) => {
             const active = isActive(n, pathname);
@@ -79,6 +70,20 @@ export default function Header() {
             );
           })}
         </nav>
+        {/* 우측 상단: TODAY (PC는 탭 오른쪽, 좁은 화면은 메뉴 버튼 왼쪽) */}
+        <div className="header-right">
+          <TodayCount />
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+          </button>
+        </div>
       </div>
     </header>
   );

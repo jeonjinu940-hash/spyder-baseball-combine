@@ -1,18 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useToday } from '../lib/visits.js';
 import { analyticsTools } from '../lib/analytics.js';
-
-// 오늘 방문자 수 — 방문 기록 시트 응답이 오기 전·연결 전에는 표시하지 않음
-function TodayCount() {
-  const today = useToday();
-  if (today == null) return null;
-  return (
-    <span className="today-count" aria-label={`오늘 방문자 ${today}명`}>
-      <b>TODAY</b>
-      <span className="num">{today.toLocaleString('ko-KR')}</span>
-    </span>
-  );
-}
 
 export default function Footer() {
   return (
@@ -52,7 +39,6 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} SPYDER Korea. All rights reserved.</span>
-          <TodayCount />
           <span>NEXT UP BASEBALL</span>
         </div>
       </div>
