@@ -96,6 +96,32 @@ function schoolSheetPositions(wb, ...sheetNames) {
   return out;
 }
 
+// 학교 시트의 악력 (이름 → kg). '전체 측정표' 악력 칸이 비어 있거나 0인 학교(성남고·경기상고·서울고·휘문고 등)는
+// 학교 시트에만 악력이 적혀 있어 여기서 보충한다. 같은 이름이 두 번 나오면(동명이인) 보충하지 않는다.
+const sheetGripCache = new Map();
+function schoolSheetGrips(wb, ...sheetNames) {
+  const sheet = sheetNames.find((n) => wb.Sheets[n]);
+  if (!sheet) return {};
+  if (sheetGripCache.has(sheet)) return sheetGripCache.get(sheet);
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheet], { header: 1, defval: null, raw: true });
+  const out = {};
+  const dup = new Set();
+  const h = rows.findIndex((r) => r.map(clean).includes('이름') && r.map(clean).includes('악력'));
+  if (h >= 0) {
+    const ni = rows[h].map(clean).indexOf('이름');
+    const gi = rows[h].map(clean).indexOf('악력');
+    for (const r of rows.slice(h + 1)) {
+      const n = normKey(r[ni]);
+      if (!n) continue;
+      if (n in out || dup.has(n)) { dup.add(n); delete out[n]; continue; }
+      const v = typeof r[gi] === 'number' ? r[gi] : Number(clean(r[gi]));
+      if (Number.isFinite(v) && v > 0) out[n] = Math.round(v * 1000) / 1000;
+    }
+  }
+  sheetGripCache.set(sheet, out);
+  return out;
+}
+
 // 파일 이름의 (10.28) → 2026-10-28 (시즌 연도 기준)
 function dateFromFilename(file, season) {
   const m = basename(file).match(/\((\d{1,2})\.(\d{1,2})\)/);
@@ -138,6 +164,8 @@ function main() {
   const rankOnlyByName = Object.fromEntries(rankOnly.map((s) => [s.name, s]));
   const rankOnlyCount = {};
   const positionFixes = [];
+  const gripFills = {}; // 학교 시트에서 보충한 악력 수
+  const gripDiffs = [];
   const byName = Object.fromEntries(schools.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => [n, s])));
   const wb = XLSX.read(readFileSync(file), { type: 'buffer' });
   const ws = wb.Sheets[RECORD_SHEET];
@@ -200,6 +228,14 @@ function main() {
         p.position = detail;
       }
     }
+    // 악력: '전체 측정표'가 비어 있으면 학교 시트 값으로 보충, 둘 다 있는데 다르면 알림(전체 측정표 우선)
+    const sheetGrip = schoolSheetGrips(wb, school.name, schoolName)[normKey(name)];
+    if (p.grip == null && sheetGrip != null) {
+      p.grip = sheetGrip;
+      gripFills[school.name] = (gripFills[school.name] ?? 0) + 1;
+    } else if (p.grip != null && sheetGrip != null && Math.abs(p.grip - sheetGrip) > 0.05) {
+      gripDiffs.push(`${school.name} ${line}행: 전체 측정표 ${p.grip} ≠ 학교 시트 ${sheetGrip}`);
+    }
     if (ro) {
       // 순위 전용 학교: 참가 학교 집계(seq)에 넣지 않음. gripOnly면 악력만 사용
       rankOnlyCount[ro.name] = (rankOnlyCount[ro.name] ?? 0) + 1;
@@ -218,6 +254,8 @@ function main() {
     const gripOnly = rankOnly.find((x) => x.name === s)?.gripOnly;
     console.log(`  순위 전용 학교: ${s} ${n}명 — 참가 학교·선수 기록 제외, 실시간 순위·나의 기록에${gripOnly ? ' 악력만' : ''} 반영`);
   }
+  if (Object.keys(gripFills).length) console.log(`  악력 보충 (전체 측정표 비어 있음 → 학교 시트): ${Object.entries(gripFills).map(([s, n]) => `${s} ${n}명`).join(' · ')}`);
+  if (gripDiffs.length) console.log(`  ⚠ 악력 불일치 ${gripDiffs.length}건 (전체 측정표 값 사용): ${gripDiffs.join(' / ')}`);
   if (positionFixes.length) console.log(`  포지션 보정 ${positionFixes.length}명 (학교 시트 기준): ${positionFixes.join(', ')}`);
 
   if (errors.length) {

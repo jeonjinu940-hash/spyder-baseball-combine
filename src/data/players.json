@@ -15,14 +15,14 @@
       "measuredAt": "2026-10-13",
       "measuredWeekday": "화",
       "measuredCount": 21,
-      "gripMeasured": false
+      "gripMeasured": true
     },
     {
       "schoolId": "kyunggi-commercial",
       "measuredAt": "2026-10-14",
       "measuredWeekday": "수",
       "measuredCount": 18,
-      "gripMeasured": false
+      "gripMeasured": true
     },
     {
       "schoolId": "yushin",
@@ -43,14 +43,14 @@
       "measuredAt": "2026-10-22",
       "measuredWeekday": "목",
       "measuredCount": 24,
-      "gripMeasured": false
+      "gripMeasured": true
     },
     {
       "schoolId": "whimoon",
       "measuredAt": "2026-10-23",
       "measuredWeekday": "금",
       "measuredCount": 24,
-      "gripMeasured": false
+      "gripMeasured": true
     },
     {
       "schoolId": "jeonju",
@@ -245,7 +245,7 @@
         "split5": 0.981,
         "split27": 3.808,
         "sprint": 7.094,
-        "grip": null
+        "grip": 57.1
       }
     },
     {
@@ -261,7 +261,7 @@
         "split5": 0.951,
         "split27": 3.766,
         "sprint": 7.097,
-        "grip": null
+        "grip": 54.1
       }
     },
     {
@@ -277,7 +277,7 @@
         "split5": 0.961,
         "split27": 3.784,
         "sprint": 7.1,
-        "grip": null
+        "grip": 53.5
       }
     },
     {
@@ -293,7 +293,7 @@
         "split5": 0.976,
         "split27": 3.851,
         "sprint": 7.175,
-        "grip": null
+        "grip": 59
       }
     },
     {
@@ -309,7 +309,7 @@
         "split5": 0.966,
         "split27": 3.877,
         "sprint": 7.23,
-        "grip": null
+        "grip": 51.9
       }
     },
     {
@@ -325,7 +325,7 @@
         "split5": 0.928,
         "split27": 3.613,
         "sprint": 6.738,
-        "grip": null
+        "grip": 55.6
       }
     },
     {
@@ -341,7 +341,7 @@
         "split5": 0.943,
         "split27": 3.685,
         "sprint": 6.979,
-        "grip": null
+        "grip": 54.7
       }
     },
     {
@@ -357,7 +357,7 @@
         "split5": 1.176,
         "split27": 3.912,
         "sprint": 7.005,
-        "grip": null
+        "grip": 75.9
       }
     },
     {
@@ -373,7 +373,7 @@
         "split5": 1.056,
         "split27": 3.932,
         "sprint": 7.25,
-        "grip": null
+        "grip": 61.6
       }
     },
     {
@@ -581,7 +581,7 @@
         "split5": 0.938,
         "split27": 3.708,
         "sprint": 6.912,
-        "grip": null
+        "grip": 63.7
       }
     },
     {
@@ -613,7 +613,7 @@
         "split5": 1.038,
         "split27": 3.784,
         "sprint": 6.963,
-        "grip": null
+        "grip": 67.9
       }
     },
     {
@@ -629,7 +629,7 @@
         "split5": 1.011,
         "split27": 3.833,
         "sprint": 7.018,
-        "grip": null
+        "grip": 58.5
       }
     },
     {
@@ -645,7 +645,7 @@
         "split5": 0.984,
         "split27": 3.681,
         "sprint": 6.734,
-        "grip": null
+        "grip": 67.6
       }
     },
     {
@@ -693,7 +693,7 @@
         "split5": 1.043,
         "split27": 3.872,
         "sprint": 7.183,
-        "grip": null
+        "grip": 52.9
       }
     },
     {
@@ -709,7 +709,7 @@
         "split5": 1.115,
         "split27": 3.961,
         "sprint": 7.213,
-        "grip": null
+        "grip": 46.5
       }
     },
     {
@@ -2275,6 +2275,24 @@
       },
       {
         "rank": 2,
+        "value": 77.5,
+        "name": "서찬빈",
+        "schoolId": "whimoon",
+        "grade": "2",
+        "position": "내야수",
+        "playerId": null
+      },
+      {
+        "rank": 3,
+        "value": 75.9,
+        "name": "이준우",
+        "schoolId": "kyunggi-commercial",
+        "grade": "2",
+        "position": "내야수",
+        "playerId": "kyunggi-commercial-1"
+      },
+      {
+        "rank": 4,
         "value": 75.8,
         "name": "진준혁",
         "schoolId": "deoksu",
@@ -2283,7 +2301,7 @@
         "playerId": null
       },
       {
-        "rank": 2,
+        "rank": 4,
         "value": 75.8,
         "name": "한태원",
         "schoolId": "deoksu",
@@ -2292,7 +2310,7 @@
         "playerId": null
       },
       {
-        "rank": 4,
+        "rank": 6,
         "value": 75.7,
         "name": "정도건",
         "schoolId": "gwangju-first",
@@ -2301,7 +2319,7 @@
         "playerId": null
       },
       {
-        "rank": 5,
+        "rank": 7,
         "value": 75.4,
         "name": "이승수",
         "schoolId": "masan-yongma",
@@ -2311,7 +2329,7 @@
         "playerId": null
       },
       {
-        "rank": 6,
+        "rank": 8,
         "value": 75.1,
         "name": "권혁준",
         "schoolId": "deoksu",
@@ -2320,7 +2338,7 @@
         "playerId": "deoksu-2"
       },
       {
-        "rank": 6,
+        "rank": 8,
         "value": 75.1,
         "name": "이홍석",
         "schoolId": "deoksu",
@@ -2329,7 +2347,7 @@
         "playerId": "deoksu-4"
       },
       {
-        "rank": 8,
+        "rank": 10,
         "value": 74.2,
         "name": "정주원",
         "schoolId": "busan",
@@ -2338,7 +2356,7 @@
         "playerId": null
       },
       {
-        "rank": 9,
+        "rank": 11,
         "value": 74.1,
         "name": "이성곤",
         "schoolId": "choongam",
@@ -2347,7 +2365,7 @@
         "playerId": "choongam-7"
       },
       {
-        "rank": 10,
+        "rank": 12,
         "value": 73.6,
         "name": "이동윤",
         "schoolId": "daejeon",
@@ -2356,7 +2374,16 @@
         "playerId": null
       },
       {
-        "rank": 11,
+        "rank": 13,
+        "value": 73.5,
+        "name": "엄백호",
+        "schoolId": "seoul",
+        "grade": "1",
+        "position": "투수",
+        "playerId": null
+      },
+      {
+        "rank": 13,
         "value": 73.5,
         "name": "이승진",
         "schoolId": "bugil",
@@ -2365,38 +2392,11 @@
         "playerId": null
       },
       {
-        "rank": 12,
+        "rank": 15,
         "value": 72.9,
         "name": "김재혁",
         "schoolId": "choongam",
         "grade": "2",
-        "position": "투수",
-        "playerId": null
-      },
-      {
-        "rank": 13,
-        "value": 72.8,
-        "name": "전영훈",
-        "schoolId": "sekwang",
-        "grade": "2",
-        "position": "포수",
-        "playerId": "sekwang-6"
-      },
-      {
-        "rank": 14,
-        "value": 72.6,
-        "name": "김도윤",
-        "schoolId": "gaesung",
-        "grade": "2",
-        "position": "외야수",
-        "playerId": "gaesung-2"
-      },
-      {
-        "rank": 14,
-        "value": 72.6,
-        "name": "송준혁",
-        "schoolId": "yatap",
-        "grade": "1",
         "position": "투수",
         "playerId": null
       }
