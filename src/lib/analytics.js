@@ -84,6 +84,12 @@ export function trackLookup(result) {
   ga('event', 'my_record_lookup', { result });
 }
 
+// AI 분석 리포트 PDF 다운로드 (선수 정보는 보내지 않고 결과만)
+export function trackReportPdf(result) {
+  sendEvent('report_pdf', result);
+  ga('event', 'report_pdf_download', { result });
+}
+
 // 선수 검색 (검색어는 선수 이름일 수 있어 보내지 않고 횟수만)
 export function trackSearch(where) {
   sendEvent('search', where);

@@ -42,6 +42,9 @@ const COLUMNS = {
   '5m': 'm5',
   '27m': 'm27',
   '55m(fin)': 'm55',
+  // 55M 베이스러닝(홈→1루→2루, 누적 시간): 공개 페이지에는 싣지 않고 나의 기록·AI 분석 리포트에만 사용
+  '1루': 'b1',
+  '2루(fin)': 'b2',
   악력: 'grip',
 };
 const REQUIRED = ['school', 'name', 'm55'];
@@ -196,6 +199,7 @@ function main() {
   const errors = [];
   const seq = {}; // 학교별 측정 순번
   const measured = []; // 전체 측정 선수 (메모리에서만 사용, 저장하지 않음)
+  const baseWarn = []; // 베이스러닝 1루 ≥ 2루 (기록 확인 필요)
 
   rows.slice(headerIdx + 1).forEach((r, k) => {
     const line = headerIdx + k + 2; // 엑셀 행 번호
@@ -219,7 +223,10 @@ function main() {
       m27: col.m27 != null ? parseNumber(r[col.m27], '27m', err) : null,
       m55: parseNumber(r[col.m55], '55m', err),
       grip: col.grip != null ? parseNumber(r[col.grip], '악력', err) : null,
+      b1: col.b1 != null ? parseNumber(r[col.b1], '1루', err) : null,
+      b2: col.b2 != null ? parseNumber(r[col.b2], '2루', err) : null,
     };
+    if (p.b1 != null && p.b2 != null && p.b1 >= p.b2) baseWarn.push(`${schoolName} ${name} ${line}행: 1루 ${p.b1} ≥ 2루 ${p.b2}`);
     // '전체 측정표'에 '야수'로만 적힌 선수는 학교 시트의 세부 포지션(내야수·외야수·포수)을 사용
     if (p.position === '야수') {
       const detail = schoolSheetPositions(wb, school.name, schoolName)[normKey(name)];
@@ -241,7 +248,7 @@ function main() {
       rankOnlyCount[ro.name] = (rankOnlyCount[ro.name] ?? 0) + 1;
       p.seq = rankOnlyCount[ro.name];
       p.rankOnly = true;
-      if (ro.gripOnly) p.m5 = p.m27 = p.m55 = null;
+      if (ro.gripOnly) p.m5 = p.m27 = p.m55 = p.b1 = p.b2 = null;
     } else {
       seq[school.id] = (seq[school.id] ?? 0) + 1;
       p.seq = seq[school.id];
@@ -250,6 +257,8 @@ function main() {
   });
 
   console.log(`\n파일: ${basename(file)}  ·  측정 선수 ${measured.length}명 · 학교 ${Object.keys(seq).length}곳`);
+  console.log(`  베이스러닝(1루·2루) 기록: ${measured.filter((p) => p.b2 != null).length}명 — 나의 기록·AI 분석 리포트에만 사용`);
+  if (baseWarn.length) console.log(`  ⚠ 베이스러닝 기록 확인 필요 ${baseWarn.length}건 (분석에서 제외): ${baseWarn.join(' / ')}`);
   for (const [s, n] of Object.entries(rankOnlyCount)) {
     const gripOnly = rankOnly.find((x) => x.name === s)?.gripOnly;
     console.log(`  순위 전용 학교: ${s} ${n}명 — 참가 학교·선수 기록 제외, 실시간 순위·나의 기록에${gripOnly ? ' 악력만' : ''} 반영`);
@@ -364,7 +373,7 @@ function main() {
       const s = my.reportSummary;
       const t = (k) => (s.top10[k] ? `${s.top10[k].speed.toFixed(2)}m/s` : '—');
       const rs = [...my.reports.values()];
-      console.log(`  AI 분석 리포트: 전체 측정 선수 ${rs.length}명 생성 (스프린트 분석 ${rs.filter((r) => r.sprint.available).length}명 · 악력 분석 ${rs.filter((r) => r.grip.available).length}명) · 55M TOP 10 구간 평균 속도 0–5M ${t('s1')} / 5–27M ${t('s2')} / 27–55M ${t('s3')}`);
+      console.log(`  AI 분석 리포트: 전체 측정 선수 ${rs.length}명 생성 (스프린트 분석 ${rs.filter((r) => r.sprint.available).length}명 · 베이스러닝 분석 ${rs.filter((r) => r.baserun.available).length}명 · 악력 분석 ${rs.filter((r) => r.grip.available).length}명) · 55M TOP 10 구간 평균 속도 0–5M ${t('s1')} / 5–27M ${t('s2')} / 27–55M ${t('s3')}`);
       const bad = rs.flatMap((r) => r.sprint.segments.filter((x) => x.reason && x.reason !== '구간 기록 없음')).length;
       if (bad) console.log(`  ⚠ 구간 기록 이상으로 계산에서 뺀 구간 ${bad}개 (0 이하·측정 범위 밖)`);
       // 문장 점검용: REPORT_DUMP=<파일> 이면 리포트 전체를 로컬 파일로 저장 (선수 이름 포함 — 저장소 밖 경로에만)

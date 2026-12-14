@@ -161,7 +161,10 @@ export function buildMyRecords({ measured, schools, rankOnly = [], schedule, mea
         position: p.position,
         measuredAt: schedule[p.schoolId]?.date ?? null,
         measuredWeekday: schedule[p.schoolId]?.weekday ?? null,
-        records: { split5: p.m5, split27: p.m27, sprint: p.m55, grip: ms?.gripMeasured || p.rankOnly ? p.grip : null },
+        records: { split5: p.m5, split27: p.m27, sprint: p.m55, grip: ms?.gripMeasured || p.rankOnly ? p.grip : null, base1: p.b1 ?? null, base2: p.b2 ?? null },
+        // 베이스러닝 전체 순위(2루 기록, 리포트와 같은 모집단)
+        baseRank: reports.get(p)?.baserun?.total?.rank ?? null,
+        baseCount: reports.get(p)?.baserun?.population ?? null,
         schoolRank: schoolRank.get(p) ?? null,
         schoolCount: ms?.measuredCount ?? measured.filter((q) => q.schoolId === p.schoolId).length,
         overallRank: overall.get(p) ?? null,

@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { SPRINT_COLUMNS, formatGrip, formatMeasured, formatTime, formatDate } from '../lib/records.js';
 import { lookupMyRecord } from '../lib/myRecords.js';
 import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
 import PageBanner from '../components/PageBanner.jsx';
-import { trackLookup } from '../lib/analytics.js';
+import { trackLookup, trackReportPdf } from '../lib/analytics.js';
 import PerformanceReport from '../components/PerformanceReport.jsx';
 
 // 나의 기록 보기: 이름 + 스파이더 온라인몰 아이디가 일치하는 본인 기록만 표시 (전체 측정 선수 대상)
@@ -70,16 +70,31 @@ export default function MyRecords() {
 
 function MyRecordCard({ r, onReset }) {
   const grip = typeof r.records.grip === 'number' ? r.records.grip : null;
+  const base2 = typeof r.records.base2 === 'number' ? r.records.base2 : null;
+  const rootRef = useRef(null);
+  const [pdfState, setPdfState] = useState('idle'); // idle | busy | error
+  const downloadPdf = async () => {
+    setPdfState('busy');
+    try {
+      const { downloadReportPdf } = await import('../lib/reportPdf.js');
+      await downloadReportPdf(rootRef.current, `SPYDER_COMBINE_AI_REPORT_${r.name}.pdf`);
+      setPdfState('idle');
+      trackReportPdf('ok');
+    } catch {
+      setPdfState('error');
+      trackReportPdf('error');
+    }
+  };
   return (
-    <>
+    <div ref={rootRef} data-pdf-root>
       {/* 기록 업데이트: 실시간 순위 탭처럼 우측 상단 */}
-      <div className="player-updated">
+      <div className="player-updated" data-pdf-block>
         <span className="updated">
           <span className="dot" aria-hidden="true" />
           기록 업데이트 {formatDate(r.updatedAt)}
         </span>
       </div>
-      <header className="page-banner player-banner">
+      <header className="page-banner player-banner" data-pdf-block>
         <p className="eyebrow">My Record</p>
         <h1>{r.name}</h1>
         <div className="player-tags">
@@ -102,7 +117,7 @@ function MyRecordCard({ r, onReset }) {
         </div>
       </header>
 
-      <div className={`event-grid player-records mt-24${grip != null ? ' with-grip' : ''}`}>
+      <div className={`event-grid player-records mt-24${grip != null ? ' with-grip' : ''}`} data-pdf-block>
         <section className="glass card glass-hover record-card-detail">
           <p className="eyebrow">홈 → 1루 → 외야 (직선 거리 55M)</p>
           <h2 className="card-title" style={{ fontSize: 24, marginTop: 8 }}>55M 직선 스프린트</h2>
@@ -136,20 +151,47 @@ function MyRecordCard({ r, onReset }) {
             </div>
           </section>
         )}
+        {base2 != null && (
+          <section className="glass card glass-hover record-card-detail">
+            <p className="eyebrow">홈 → 1루 → 2루 (베이스러닝 거리 55M)</p>
+            <h2 className="card-title" style={{ fontSize: 24, marginTop: 8 }}>55M 베이스러닝</h2>
+            <div className="trial-grid split-grid base-grid">
+              <div>
+                <small>1루 구간</small>
+                <div className={`v${typeof r.records.base1 !== 'number' ? ' empty' : ''}`}>
+                  {formatTime(r.records.base1)}
+                  {typeof r.records.base1 === 'number' && <span className="u">{RECORD_UNIT}</span>}
+                </div>
+              </div>
+              <div className="final">
+                <small>2루 기록</small>
+                <div className="v">
+                  {formatTime(base2)}
+                  <span className="u">{RECORD_UNIT}</span>
+                </div>
+              </div>
+            </div>
+            {r.baseRank && (
+              <p className="muted small base-rank num">
+                베이스러닝 전체 <b>{r.baseRank}위</b> / {r.baseCount}명
+              </p>
+            )}
+          </section>
+        )}
       </div>
 
-      <div className="notice notice-compact mt-24">
+      <div className="notice notice-compact mt-24" data-pdf-block>
         <span className="i" aria-hidden="true">i</span>
         <span>
-          교내·전체 순위는 55M 직선 스프린트 기준입니다.
+          교내·전체 순위는 55M 직선 스프린트 기준입니다.{base2 != null ? ' 베이스러닝 순위는 2루 기록 기준입니다.' : ''}
         </span>
       </div>
       {/* AI 분석 리포트 (기록 반영 때 함께 생성 — 예전 파일에는 없을 수 있음) */}
-      <PerformanceReport report={r.report} name={r.name} />
+      <PerformanceReport report={r.report} name={r.name} onDownload={downloadPdf} pdfState={pdfState} />
 
-      <div className="pager" style={{ justifyContent: 'center' }}>
+      <div className="pager air-pdf-hide" style={{ justifyContent: 'center' }}>
         <button type="button" className="btn btn-ghost" onClick={onReset}>다른 기록 조회 / 나가기</button>
       </div>
-    </>
+    </div>
   );
 }

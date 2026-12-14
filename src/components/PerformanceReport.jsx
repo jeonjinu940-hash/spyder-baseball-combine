@@ -139,7 +139,68 @@ function SprintChart({ segments, name }) {
   );
 }
 
-/* ───── 02 악력 비교 집단 카드 ───── */
+/* ───── 02 베이스러닝: 전체 분포 위 내 위치 (오른쪽 = 빠름) ───── */
+function RunStrip({ row, name, unit = '초', sign = false }) {
+  const span = row.max - row.min || 1;
+  const pos = (v) => `${Math.min(100, Math.max(0, ((row.max - v) / span) * 100))}%`;
+  const val = (v) => (sign ? signed(v, 2) : fmt(v, 2));
+  return (
+    <div className="air-run">
+      <div className="air-run-t">
+        <span>{row.label}</span>
+        <b className="num">{val(row.player)}{unit}</b>
+      </div>
+      <div className="air-run-scale" role="img" aria-label={`${row.label}: ${name} ${val(row.player)}${unit}, TOP 10 평균 ${val(row.top10)}${unit}, 중앙값 ${val(row.median)}${unit}`}>
+        <span className="air-run-med" style={{ left: pos(row.median) }} title={`중앙값 ${val(row.median)}${unit}`} />
+        {row.top10 != null && <span className="air-run-top" style={{ left: pos(row.top10) }} title={`TOP 10 평균 ${val(row.top10)}${unit}`} />}
+        <i style={{ left: pos(row.player) }} title={`${name} ${val(row.player)}${unit}`} />
+      </div>
+      <div className="air-run-foot num">
+        <span>느림 {val(row.max)}</span>
+        <span className="air-run-pct">{row.pct != null ? `백분위 ${Math.round(row.pct)} · ${row.n}명 중 ${row.rank}위` : ''}</span>
+        <span>빠름 {val(row.min)}</span>
+      </div>
+    </div>
+  );
+}
+
+function Baserun({ b, name }) {
+  const rows = [b.total, ...b.segments];
+  return (
+    <div className="air-chart">
+      <div className="air-legend" aria-hidden="true">
+        <span><i className="lg-dot" />{name}</span>
+        <span><i className="lg-tick" />베이스러닝 TOP 10 평균</span>
+        <span><i className="lg-med" />중앙값</span>
+      </div>
+      <div className="air-runs">
+        {rows.map((r) => (
+          <RunStrip key={r.key} row={r} name={name} />
+        ))}
+        {b.turn && <RunStrip row={{ ...b.turn, label: '1루 회전 손실 (2루 기록 − 직선 55M)' }} name={name} sign />}
+      </div>
+      <table className="air-table num">
+        <caption className="sr-only">베이스러닝 구간 비교표</caption>
+        <thead>
+          <tr><th scope="col">구간</th><th scope="col">{name}</th><th scope="col">TOP 10 평균</th><th scope="col">차이</th><th scope="col">늦어진 비중</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((s) => (
+            <tr key={s.key}>
+              <th scope="row">{s.label}</th>
+              <td>{fmt(s.player)}초</td>
+              <td>{fmt(s.top10)}초</td>
+              <td className={s.diff < 0 ? 'up' : s.diff > 0 ? 'down' : undefined}>{s.diff != null ? signed(s.diff, 2) : '—'}</td>
+              <td>{s.key === 'total' ? '—' : s.diff > 0.005 ? `${s.share}%` : '없음'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/* ───── 03 악력 비교 집단 카드 ───── */
 function GripGroup({ g }) {
   const badge = LEVEL[g.level];
   return (
@@ -201,24 +262,38 @@ function MetricBars({ metrics }) {
   );
 }
 
-export default function PerformanceReport({ report, name }) {
+export default function PerformanceReport({ report, name, onDownload, pdfState }) {
   if (!report) return null;
-  const { sprint, grip, strength, priority, verdict } = report;
+  const { sprint, baserun, grip, strength, priority, verdict } = report;
+  // 베이스러닝이 들어간 리포트(v2)부터 섹션 번호를 한 칸씩 밀어 씀
+  const nos = baserun ? ['01', '02', '03', '04', '05', '06'] : ['01', null, '02', '03', '04', '05'];
   return (
     <section className="air glass" aria-labelledby="air-title">
+      {/* PDF: 제목은 블록으로 표시하지 않아 01 섹션과 같은 페이지에 붙는다 */}
       <header className="air-top">
-        <p className="eyebrow">AI Player Performance Report</p>
-        <h2 id="air-title">AI 분석 리포트</h2>
+        <div className="air-top-row">
+          <div>
+            <p className="eyebrow">AI Player Performance Report</p>
+            <h2 id="air-title">AI 분석 리포트</h2>
+          </div>
+          {onDownload && (
+            <button type="button" className="btn btn-ghost air-pdf-btn air-pdf-hide" onClick={onDownload} disabled={pdfState === 'busy'}>
+              {pdfState === 'busy' ? 'PDF 만드는 중…' : 'PDF 다운로드'}
+            </button>
+          )}
+        </div>
         <p className="muted small">
           모든 비교는 <b>전체 측정 선수</b> 기준입니다
           {sprint.population ? ` · 스프린트 ${sprint.population}명` : ''}
+          {baserun?.population ? ` · 베이스러닝 ${baserun.population}명` : ''}
           {grip.population ? ` · 악력 ${grip.population}명` : ''}
         </p>
+        {pdfState === 'error' && <p className="my-error air-pdf-hide" role="alert">PDF를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.</p>}
       </header>
 
       {/* 01 */}
-      <div className="air-sec">
-        <SectionHead no="01" en="Sprint Performance Analysis" ko="구간별 속도 분석" />
+      <div className="air-sec" data-pdf-block>
+        <SectionHead no={nos[0]} en="Sprint Performance Analysis" ko="구간별 속도 분석" />
         {sprint.available ? (
           <>
             <SprintChart segments={sprint.segments} name={name} />
@@ -229,9 +304,24 @@ export default function PerformanceReport({ report, name }) {
         )}
       </div>
 
-      {/* 02 */}
-      <div className="air-sec">
-        <SectionHead no="02" en="Grip Strength Analysis" ko="악력 경쟁력 분석" />
+      {/* 02 베이스러닝 */}
+      {baserun && (
+        <div className="air-sec" data-pdf-block>
+          <SectionHead no={nos[1]} en="Baserunning Analysis" ko="베이스러닝 분석" />
+          {baserun.available ? (
+            <>
+              <Baserun b={baserun} name={name} />
+              <Notes lines={baserun.text} />
+            </>
+          ) : (
+            <p className="air-empty">{baserun.reason}</p>
+          )}
+        </div>
+      )}
+
+      {/* 03 */}
+      <div className="air-sec" data-pdf-block>
+        <SectionHead no={nos[2]} en="Grip Strength Analysis" ko="악력 경쟁력 분석" />
         {grip.available ? (
           <>
             <div className="air-groups">
@@ -247,16 +337,16 @@ export default function PerformanceReport({ report, name }) {
         )}
       </div>
 
-      {/* 03 */}
-      <div className="air-sec">
-        <SectionHead no="03" en="Performance Strength & Gap" ko="강점과 개선 여지" />
+      {/* 04 */}
+      <div className="air-sec" data-pdf-block>
+        <SectionHead no={nos[3]} en="Performance Strength & Gap" ko="강점과 개선 여지" />
         <MetricBars metrics={strength.metrics} />
         <Notes lines={strength.text} />
       </div>
 
-      {/* 04 */}
-      <div className="air-sec">
-        <SectionHead no="04" en="Development Priority" ko="개선 우선순위" />
+      {/* 05 */}
+      <div className="air-sec" data-pdf-block>
+        <SectionHead no={nos[4]} en="Development Priority" ko="개선 우선순위" />
         {priority.items.length ? (
           <ol className="air-priority">
             {priority.items.map((it, i) => (
@@ -281,13 +371,13 @@ export default function PerformanceReport({ report, name }) {
         <p className="muted small">{priority.note}</p>
       </div>
 
-      {/* 05 */}
-      <div className="air-sec">
-        <SectionHead no="05" en="AI Scouting Verdict" ko="종합 평가" />
+      {/* 06 */}
+      <div className="air-sec" data-pdf-block>
+        <SectionHead no={nos[5]} en="AI Scouting Verdict" ko="종합 평가" />
         <blockquote className="air-verdict">{verdict.join(' ')}</blockquote>
       </div>
 
-      <p className="air-foot muted small">
+      <p className="air-foot muted small" data-pdf-block>
         이 리포트는 컴바인 측정 데이터와 전체 참가 선수 통계를 바탕으로 자동 작성되었습니다. 측정 당일 컨디션·환경에 따라 달라질 수 있는 참고 자료입니다.
       </p>
     </section>

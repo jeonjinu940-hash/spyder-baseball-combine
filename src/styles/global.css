@@ -1019,6 +1019,133 @@ main:focus {
   margin-top: 12px;
 }
 
+/* 02 베이스러닝: 전체 분포 위 내 위치 (오른쪽 = 빠름) */
+.lg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff4d57;
+}
+.lg-tick,
+.lg-med {
+  display: inline-block;
+  width: 0;
+  height: 14px;
+  border-left: 2px dashed #b8bcc6;
+}
+.lg-med {
+  border-left: 1px solid var(--text-3);
+}
+.air-runs {
+  display: grid;
+  gap: 22px;
+  max-width: 760px;
+  margin: 18px 0 8px;
+}
+.air-run-t {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 12px;
+}
+.air-run-t b {
+  color: var(--text);
+  font-weight: 700;
+}
+.air-run-scale {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.air-run-scale i {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff4d57;
+  border: 2px solid #111;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.air-run-med,
+.air-run-top {
+  position: absolute;
+  top: -6px;
+  width: 0;
+  height: 18px;
+  border-left: 1px solid var(--text-3);
+  transform: translateX(-50%);
+}
+.air-run-top {
+  border-left: 2px dashed #b8bcc6;
+  z-index: 1;
+}
+.air-run-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.air-run-pct {
+  color: var(--text-2);
+  text-align: center;
+}
+/* 나의 기록: 베이스러닝 카드 (1루 구간 · 2루 기록) */
+.trial-grid.split-grid.base-grid {
+  grid-template-columns: 1fr 1.3fr;
+}
+.base-rank {
+  margin-top: 14px;
+}
+.base-rank b {
+  color: var(--text);
+}
+/* AI 리포트 상단: 제목 + PDF 다운로드 */
+.air-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.air-top-row > div {
+  display: grid;
+  gap: 8px;
+}
+.air-pdf-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+/* PDF 만들 때(복제 화면에만 적용): 버튼 숨김, 반투명 효과 대신 단색 */
+.pdf-export .air-pdf-hide {
+  display: none !important;
+}
+.pdf-export *,
+.pdf-export *::before,
+.pdf-export *::after {
+  animation: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.pdf-export body {
+  background: #0b0b0c !important;
+}
+/* 캡처 라이브러리가 겹친 반사광·노이즈 무늬를 경계선처럼 그려서 PDF에서는 뺀다 */
+.pdf-export .page-banner::before,
+.pdf-export .glass-hover::before {
+  display: none !important;
+}
+.pdf-export .air {
+  background: #141416 !important;
+}
+
 /* 03 지표별 백분위 */
 .air-metrics {
   display: grid;
@@ -3428,6 +3555,19 @@ body:has(dialog[open]) {
   .air-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  .air-top-row {
+    flex-wrap: wrap;
+  }
+  .air-pdf-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .air-runs {
+    gap: 18px;
+  }
+  .air-run-t {
+    font-size: 13px;
   }
   @media (max-width: 429px) {
     .air-groups {
