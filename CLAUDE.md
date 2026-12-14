@@ -37,7 +37,8 @@
 
 ## 현재 상태 · 남은 일
 - 사이트: https://spyder-baseball-combine.onrender.com (GitHub `jeonjinu940-hash/spyder-baseball-combine`, `main` push → 자동 배포)
-- 최근 반영 기록 파일: `(SPYDER) 베이스볼컴바인 기록 (12.01).xlsx` (프로젝트 폴더). 사용자는 날짜별 새 엑셀을 넣고 "기록 반영해줘"라고 요청한다.
+- 최근 반영 기록 파일: `(SPYDER) 베이스볼컴바인 기록 (12.12).xlsx` (2026-12-14 반영). 사용자는 날짜별 새 엑셀을 넣고 "기록 반영해줘"라고 요청한다.
+  기록 엑셀 원본은 `AI 자동화` 폴더에서도 수정된다(워크스페이스 컴바인 탭이 사용) — 사용자가 거기서 고치고 파일명 날짜를 바꾸기도 하므로, 반영 요청 시 `AI 자동화` 폴더의 최신 기록 엑셀과 프로젝트 폴더 사본을 비교해 최신본을 복사해 쓴다.
 - 참가 학교 21개. 마산용마고는 참가 학교·지도·선수 기록에서 빼고 실시간 순위·나의 기록에만 악력 반영(`schools.json` `rankOnly`·`gripOnly`).
 - 방문자 수(TODAY)·관리자 방문 기록 시트: 연결 완료(2026-12-07). 시트 https://docs.google.com/spreadsheets/d/1BV6TRMhG8HMMdYrTxk2vImvidMKIQd1C-aVkOOE7wVA , 웹 앱 URL 은 `src/config/visits.json`. Apps Script 매개변수 `sid`·`c` 는 구글 예약어(요청 막힘).- SHOP 탭(2026-12-10): 패딩 3·야구화 2. 기획서 `SPYDER_BASEBALL_COMBINE_SHOP_VISITOR_ANALYTICS_PRD.md` 의 나머지(전용 할인 혜택, 관리자 상품 관리)는 미구현 — 쿠폰 정보 필요.
 - 방문자 분석(2026-12-11): 대시보드는 AI 워크스페이스 `combine/visitors.js`(04 Visitors). 시트 `이벤트 기록`으로 상품 클릭·체류 시간·조회·검색·필터 수집. GA4(`G-14QRMR8W8Y`)·Clarity(`zr68ac7ksw`) 연결 완료(2026-12-11, `src/config/analytics.json`). 시트에 새 `Code.gs`(STATS_KEY 넣은 사본) 배포 완료(2026-12-11, 버전 5) — Code.gs 를 고치면 키를 넣은 사본을 클립보드로 주고 사용자가 '배포 관리 → ✏️ → 새 버전'으로 재배포(사용자가 중간에 다른 걸 복사하면 클립보드가 지워지니 주의). 시트의 기존 날짜 칸은 날짜 형식이라 `dt_()`로 맞춰 읽음. 12-11 이전 기록은 세션 ID 없음.

@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-01",
-  "source": "(SPYDER) 베이스볼컴바인 기록 (12.01).xlsx",
+  "updatedAt": "2026-12-12",
+  "source": "(SPYDER) 베이스볼컴바인 기록 (12.12).xlsx",
   "topN": 5,
   "measuredSchools": [
     {
       "schoolId": "convention",
       "measuredAt": "2026-10-06",
       "measuredWeekday": "화",
-      "measuredCount": 21,
-      "gripMeasured": false
+      "measuredCount": 24,
+      "gripMeasured": true
     },
     {
       "schoolId": "seongnam",
@@ -165,7 +165,7 @@
         "split5": 0.887,
         "split27": 3.578,
         "sprint": 6.598,
-        "grip": null
+        "grip": 55.1
       }
     },
     {
@@ -181,7 +181,7 @@
         "split5": 0.964,
         "split27": 3.683,
         "sprint": 6.829,
-        "grip": null
+        "grip": 55.6
       }
     },
     {
@@ -197,7 +197,7 @@
         "split5": 0.955,
         "split27": 3.739,
         "sprint": 6.885,
-        "grip": null
+        "grip": 67.9
       }
     },
     {
@@ -229,7 +229,7 @@
         "split5": 0.97,
         "split27": 3.801,
         "sprint": 7.121,
-        "grip": null
+        "grip": 59.9
       }
     },
     {
