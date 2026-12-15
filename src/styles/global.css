@@ -1019,6 +1019,13 @@ main:focus {
   margin-top: 12px;
 }
 
+/* 악력 카드 '상위 N%'의 % 기호 */
+.air-pct-u {
+  margin-left: 2px;
+  font-size: 0.55em;
+  font-weight: 700;
+}
+
 /* 01 표: 속도 아래 구간 시간(초) */
 .air-sub {
   display: block;

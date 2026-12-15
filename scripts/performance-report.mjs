@@ -96,6 +96,8 @@ function baseSplits(p) {
   t.turn = turn != null && turn >= TURN_MIN && turn <= TURN_MAX ? turn : null;
   return t;
 }
+// 화면·문장 표기용 '상위 N%' (2026-12-15: 백분위 대신). 순위 ÷ 인원을 올림, 최소 1%
+const topPct = (x) => `상위 ${Math.max(1, Math.ceil((x.rank / x.n) * 100))}%`;
 // 시간 기록(낮을수록 좋음)의 백분위·순위
 const standingLow = (v, values) => standing(-v, values.map((x) => -x));
 
@@ -229,10 +231,10 @@ export function buildPerformanceReports(measured, { order }) {
 
     /* ─────────── 03 STRENGTH & GAP ─────────── */
     const metrics = [
-      ...valid.filter((s) => s.pct != null).map((s) => ({ key: s.key, label: `${SEGMENTS.find((x) => x.key === s.key).name} 속도`, pct: s.pct, n: s.n })),
-      ...(baserun.available && baserun.total.pct != null ? [{ key: 'baserun', label: '베이스러닝(2루 기록)', pct: baserun.total.pct, n: baserun.total.n }] : []),
-      ...(baserun.available && baserun.turn?.pct != null ? [{ key: 'turn', label: '1루 회전 효율(직선 대비)', pct: baserun.turn.pct, n: baserun.turn.n }] : []),
-      ...(groups[0]?.pct != null ? [{ key: 'grip', label: '악력', pct: groups[0].pct, n: groups[0].n }] : []),
+      ...valid.filter((s) => s.pct != null).map((s) => ({ key: s.key, label: `${SEGMENTS.find((x) => x.key === s.key).name} 속도`, pct: s.pct, n: s.n, rank: s.rank })),
+      ...(baserun.available && baserun.total.pct != null ? [{ key: 'baserun', label: '베이스러닝(2루 기록)', pct: baserun.total.pct, n: baserun.total.n, rank: baserun.total.rank }] : []),
+      ...(baserun.available && baserun.turn?.pct != null ? [{ key: 'turn', label: '1루 회전 효율(직선 대비)', pct: baserun.turn.pct, n: baserun.turn.n, rank: baserun.turn.rank }] : []),
+      ...(groups[0]?.pct != null ? [{ key: 'grip', label: '악력', pct: groups[0].pct, n: groups[0].n, rank: groups[0].rank }] : []),
     ].sort((a, b) => b.pct - a.pct);
     const strengths = metrics.filter((m) => m.pct >= 60);
     const gaps = [...metrics].reverse().filter((m) => m.pct < 50);
@@ -291,7 +293,7 @@ export function buildPerformanceReports(measured, { order }) {
     const band = (pct) => (pct >= 90 ? '최상위권' : pct >= 75 ? '상위권' : pct >= 50 ? '중상위권' : pct >= 25 ? '중하위권' : '하위권');
     const t = b.total;
     const [s1, s2] = b.segments;
-    if (t.pct != null) out.push(`2루 기록은 베이스러닝 측정 선수 ${t.n}명 중 ${t.rank}위(백분위 ${Math.round(t.pct)})로 ${band(t.pct)}에 해당합니다.`);
+    if (t.pct != null) out.push(`2루 기록은 베이스러닝 측정 선수 ${t.n}명 중 ${t.rank}위(${topPct(t)})로 ${band(t.pct)}에 해당합니다.`);
     if (b.inTop10) out.push('2루 기록 기준 베이스러닝 TOP 10에 포함된 선수로, TOP 10 평균은 본인 기록도 포함된 값입니다.');
     if (t.diff != null && t.diff > 0.005) {
       const parts = b.segments.map((s) => `${s.label} ${s.diff > 0 ? `+${s.diff.toFixed(2)}` : signed(s.diff, 2)}초`).join(' · ');
@@ -307,13 +309,13 @@ export function buildPerformanceReports(measured, { order }) {
     if (s1.pct != null && s2.pct != null) {
       const gap = s2.pct - s1.pct;
       const rel = Math.abs(gap) < 15 ? '두 구간이 비슷한 수준입니다' : gap < 0 ? '1루를 돈 뒤 구간이 상대적으로 약합니다' : '1루를 돈 뒤 구간이 상대적으로 강합니다';
-      out.push(`구간 백분위는 홈→1루 ${Math.round(s1.pct)}, 1루→2루 ${Math.round(s2.pct)}로 ${rel}. 1루→2루 구간에는 1루 베이스를 도는 동작이 포함됩니다.`);
+      out.push(`구간별로는 홈→1루 ${topPct(s1)}, 1루→2루 ${topPct(s2)}로 ${rel}. 1루→2루 구간에는 1루 베이스를 도는 동작이 포함됩니다.`);
     }
     const tr = b.turn;
     if (tr) {
       const how = tr.player >= 0 ? `${tr.player.toFixed(2)}초 더 걸렸습니다` : `${Math.abs(tr.player).toFixed(2)}초 덜 걸렸습니다`;
       const judge = tr.pct >= 60 ? '1루를 도는 동작에서 잃는 시간이 적은 편입니다' : tr.pct < 40 ? '1루를 도는 동작에서 잃는 시간이 큰 편입니다' : '1루를 돌며 잃는 시간은 중간 수준입니다';
-      out.push(`같은 55M라도 직선 스프린트보다 ${how}(전체 중앙값 ${tr.median.toFixed(2)}초). ${judge}(백분위 ${Math.round(tr.pct)}).`);
+      out.push(`같은 55M라도 직선 스프린트보다 ${how}(전체 중앙값 ${tr.median.toFixed(2)}초). ${judge}(${topPct(tr)}).`);
     } else out.push('직선 55M 기록이 없어 1루 회전 효율(직선 대비 시간 차이)은 비교하지 않았습니다.');
     return out;
   }
@@ -322,18 +324,18 @@ export function buildPerformanceReports(measured, { order }) {
     const out = [];
     const all = groups[0];
     const band = (pct) => (pct >= 90 ? '최상위권' : pct >= 75 ? '상위권' : pct >= 50 ? '중상위권' : pct >= 25 ? '중하위권' : '하위권');
-    if (all.pct != null) out.push(`전체 측정 선수 ${all.n}명 중 ${all.rank}위(백분위 ${Math.round(all.pct)})로 ${band(all.pct)}에 해당합니다. 전체 중앙값과의 차이는 ${signed(all.diffMedian, 1, 'kg')}입니다.`);
+    if (all.pct != null) out.push(`전체 측정 선수 ${all.n}명 중 ${all.rank}위(${topPct(all)})로 ${band(all.pct)}에 해당합니다. 전체 중앙값과의 차이는 ${signed(all.diffMedian, 1, 'kg')}입니다.`);
     if (all.diffTop10pct >= 0) out.push('전체 상위 10% 기준값 이상으로, 악력은 전체 참가자 중 확실한 강점입니다.');
     else out.push(`전체 상위 10% 기준값까지는 ${Math.abs(all.diffTop10pct).toFixed(1)}kg 차이가 있습니다.`);
     for (const k of ['grade', 'position', 'gradePos']) {
       const gr = groups.find((x) => x.key === k);
       if (!gr || gr.reason) continue;
       if (gr.level === 'limited') {
-        out.push(`${gr.label} 그룹은 비교 가능한 선수가 ${gr.n}명뿐이라 순위·백분위는 표시하지 않고 참고 정보로만 봅니다.`);
+        out.push(`${gr.label} 그룹은 비교 가능한 선수가 ${gr.n}명뿐이라 순위·상위 %는 표시하지 않고 참고 정보로만 봅니다.`);
         continue;
       }
       const rel = Math.abs(gr.diffMedian) < 0.05 ? '중앙값과 같은 수준이고' : gr.diffMedian > 0 ? `중앙값보다 ${gr.diffMedian.toFixed(1)}kg 높고` : `중앙값보다 ${Math.abs(gr.diffMedian).toFixed(1)}kg 낮고`;
-      out.push(`${gr.label} ${gr.n}명 기준으로는 ${rel} 백분위 ${Math.round(gr.pct)}${gr.level === 'ref' ? '(표본이 적어 참고용)' : ''}입니다.`);
+      out.push(`${gr.label} ${gr.n}명 기준으로는 ${rel} ${topPct(gr)}${gr.level === 'ref' ? '(표본이 적어 참고용)' : ''}입니다.`);
     }
     out.push('악력은 상체·손의 근력 지표일 뿐, 타격 파워나 송구 능력을 직접 판단하는 기준은 아닙니다.');
     return out;
@@ -342,12 +344,12 @@ export function buildPerformanceReports(measured, { order }) {
   function strengthText(metrics, strengths, gaps, groups) {
     if (!metrics.length) return ['비교할 수 있는 측정 지표가 없어 강점·개선 여지를 판단하지 않습니다.'];
     const out = [];
-    if (strengths.length) out.push(`전체 측정 선수 대비 가장 두드러지는 지표는 ${strengths[0].label}(백분위 ${Math.round(strengths[0].pct)})입니다.${strengths[1] ? ` ${strengths[1].label}(백분위 ${Math.round(strengths[1].pct)})도 평균 이상입니다.` : ''}`);
-    else out.push(`모든 지표가 전체 중간값 부근이거나 그보다 낮아, 뚜렷한 강점보다는 고르게 끌어올릴 여지가 있는 상태입니다. 그중 상대적으로 가장 나은 지표는 ${metrics[0].label}(백분위 ${Math.round(metrics[0].pct)})입니다.`);
-    if (gaps.length) out.push(`개선 여지가 가장 큰 지표는 ${gaps[0].label}(백분위 ${Math.round(gaps[0].pct)})입니다.`);
+    if (strengths.length) out.push(`전체 측정 선수 대비 가장 두드러지는 지표는 ${strengths[0].label}(${topPct(strengths[0])})입니다.${strengths[1] ? ` ${strengths[1].label}(${topPct(strengths[1])})도 평균 이상입니다.` : ''}`);
+    else out.push(`모든 지표가 전체 중간값 부근이거나 그보다 낮아, 뚜렷한 강점보다는 고르게 끌어올릴 여지가 있는 상태입니다. 그중 상대적으로 가장 나은 지표는 ${metrics[0].label}(${topPct(metrics[0])})입니다.`);
+    if (gaps.length) out.push(`개선 여지가 가장 큰 지표는 ${gaps[0].label}(${topPct(gaps[0])})입니다.`);
     else out.push('전체 중간값보다 낮은 지표가 없습니다.');
     const gp = groups.find((x) => x.key === 'gradePos');
-    if (gp && gp.pct != null) out.push(`같은 학년·포지션(${gp.label}) 안에서 악력은 백분위 ${Math.round(gp.pct)}입니다.`);
+    if (gp && gp.pct != null) out.push(`같은 학년·포지션(${gp.label}) 안에서 악력은 ${topPct(gp)}입니다.`);
     out.push(metrics.some((m) => m.key === 'baserun') ? '스프린트·베이스러닝·악력은 서로 다른 능력이라 하나의 점수로 합치지 않고 각각 비교했습니다.' : '스프린트와 악력은 서로 다른 능력이라 하나의 점수로 합치지 않고 각각 비교했습니다.');
     return out;
   }
@@ -383,7 +385,7 @@ export function buildPerformanceReports(measured, { order }) {
     if (all && all.pct != null) {
       const ref = groups.find((x) => x.key === 'grade' && x.pct != null) ?? all;
       if (all.pct >= 75) {
-        items.push({ score: 100 + all.pct, area: 'grip', title: '악력 강점 유지', text: '전체 상위권 악력입니다. 시즌 중에도 떨어지지 않도록 주 1~2회 유지 훈련을 권장합니다.', tips: ['데드 행(철봉 매달리기)·파머스 워크로 유지', '손목·전완 스트레칭으로 과사용 관리'], target: '다음 측정 목표: 현재 백분위 유지' });
+        items.push({ score: 100 + all.pct, area: 'grip', title: '악력 강점 유지', text: '전체 상위권 악력입니다. 시즌 중에도 떨어지지 않도록 주 1~2회 유지 훈련을 권장합니다.', tips: ['데드 행(철봉 매달리기)·파머스 워크로 유지', '손목·전완 스트레칭으로 과사용 관리'], target: '다음 측정 목표: 현재 순위권 유지' });
       } else {
         const gapKg = ref.diffMedian < 0 ? Math.abs(ref.diffMedian) : Math.max(0.1, Math.abs(ref.diffTop10pct));
         const goal = ref.diffMedian < 0 ? `${ref.label} 중앙값까지 +${gapKg.toFixed(1)}kg` : `${ref.label} 상위 10% 기준까지 +${gapKg.toFixed(1)}kg`;
@@ -409,9 +411,9 @@ export function buildPerformanceReports(measured, { order }) {
           score: 100 + t.pct,
           area: 'baserun',
           title: '베이스러닝 강점 유지',
-          text: `2루 기록이 베이스러닝 측정 선수 중 상위권입니다(백분위 ${Math.round(t.pct)}). 1루 라운딩 동작을 꾸준히 반복해 기록 편차를 줄입니다.`,
+          text: `2루 기록이 베이스러닝 측정 선수 중 상위권입니다(${topPct(t)}). 1루 라운딩 동작을 꾸준히 반복해 기록 편차를 줄입니다.`,
           tips: TIPS.b2.slice(0, 2),
-          target: '다음 측정 목표: 2루 기록 현재 백분위 유지',
+          target: '다음 측정 목표: 2루 기록 현재 순위권 유지',
         });
       }
     }
@@ -433,12 +435,12 @@ export function buildPerformanceReports(measured, { order }) {
     } else out.push('스프린트 구간 기록이 없어 스프린트 특성은 판단을 유보합니다.');
     if (baserun?.available && baserun.total.pct != null) {
       const worse = baserun.segments.filter((s) => s.diff > 0.005).sort((a, b) => b.diff - a.diff)[0];
-      const head = `베이스러닝은 2루 기록 백분위 ${Math.round(baserun.total.pct)}${baserun.inTop10 ? '(베이스러닝 TOP 10)' : ''}`;
+      const head = `베이스러닝은 2루 기록 ${topPct(baserun.total)}${baserun.inTop10 ? '(베이스러닝 TOP 10)' : ''}`;
       if (baserun.total.diff <= 0.005) out.push(`${head}이며, TOP 10 평균과 같거나 더 빠른 기록입니다.`);
       else out.push(`${head}이며, ${worse.label} 구간에서 TOP 10과의 차이가 가장 큽니다.`);
     }
     if (hasGrip) {
-      const parts = groups.filter((x) => x.pct != null).map((x) => `${x.label} 백분위 ${Math.round(x.pct)}`);
+      const parts = groups.filter((x) => x.pct != null).map((x) => `${x.label} ${topPct(x)}`);
       if (parts.length) out.push(`악력은 ${parts.join(', ')}입니다.`);
       if (groups.some((x) => x.level === 'limited' && !x.reason)) out.push('비교 인원이 적은 그룹은 판단을 유보했습니다.');
     } else out.push('악력 기록이 없어 근력 특성은 판단을 유보합니다.');

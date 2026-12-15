@@ -6,6 +6,8 @@ import { useState } from 'react';
 
 const fmt = (n, d = 2) => (typeof n === 'number' ? n.toFixed(d) : '—');
 const signed = (n, d = 1, u = '') => (typeof n === 'number' ? `${n > 0 ? '+' : n < 0 ? '−' : '±'}${Math.abs(n).toFixed(d)}${u}` : '—');
+// '상위 N%' = 순위 ÷ 인원 올림(최소 1%) — scripts/performance-report.mjs 의 topPct 와 같은 계산
+const topN = (x) => Math.max(1, Math.ceil((x.rank / x.n) * 100));
 const LEVEL = { ok: null, ref: '표본 적음 · 참고', limited: '분석 제한' };
 
 function SectionHead({ no, en, ko }) {
@@ -169,7 +171,7 @@ function RunStrip({ row, name, unit = '초', sign = false }) {
       </div>
       <div className="air-run-foot num">
         <span>느림 {val(row.max)}</span>
-        <span className="air-run-pct">{row.pct != null ? `백분위 ${Math.round(row.pct)} · ${row.n}명 중 ${row.rank}위` : ''}</span>
+        <span className="air-run-pct">{row.pct != null ? `상위 ${topN(row)}% · ${row.n}명 중 ${row.rank}위` : ''}</span>
         <span>빠름 {val(row.min)}</span>
       </div>
     </div>
@@ -228,12 +230,12 @@ function GripGroup({ g }) {
           <div className="air-pct">
             {g.pct != null ? (
               <>
-                <small>백분위</small>
-                <b className="num">{Math.round(g.pct)}</b>
+                <small>상위</small>
+                <b className="num">{topN(g)}<span className="air-pct-u">%</span></b>
                 <span className="muted small num">{g.n}명 중 {g.rank}위</span>
               </>
             ) : (
-              <span className="muted small">비교 인원이 적어 백분위를 표시하지 않습니다</span>
+              <span className="muted small">비교 인원이 적어 상위 %를 표시하지 않습니다</span>
             )}
           </div>
           {g.pct != null && (
@@ -264,12 +266,12 @@ function MetricBars({ metrics }) {
         <div key={m.key} className="air-metric">
           <div className="air-metric-t">
             <span>{m.label}</span>
-            <b className="num">백분위 {Math.round(m.pct)}</b>
+            <b className="num">{m.rank != null ? `상위 ${topN(m)}%` : `백분위 ${Math.round(m.pct)}`}</b>
           </div>
           <div className="air-bar"><i style={{ width: `${Math.max(2, m.pct)}%` }} className={m.pct >= 60 ? 'strong' : m.pct < 50 ? 'gap' : undefined} /><span className="air-bar-mid" /></div>
         </div>
       ))}
-      <p className="air-axis muted small">전체 측정 선수 기준 백분위 · 가운데 선 = 중간(50)</p>
+      <p className="air-axis muted small">전체 측정 선수 기준 · 막대가 길수록 상위 · 가운데 선 = 중간(상위 50%)</p>
     </div>
   );
 }
