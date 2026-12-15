@@ -312,7 +312,7 @@ main:focus {
   text-decoration: none;
 }
 .brand img.wordmark {
-  height: 38px;
+  height: 24px; /* 투명 배경 로고(combine logo.ai 누끼) */
   width: auto;
 }
 .brand .divider {
@@ -3945,7 +3945,7 @@ body:has(dialog[open]) {
 
   /* 헤더·전체 화면 메뉴 */
   .brand img.wordmark {
-    height: 32px;
+    height: 21px;
   }
   .brand img.spyder {
     height: 11px;
@@ -4454,7 +4454,7 @@ body:has(dialog[open]) {
     gap: 8px;
   }
   .brand img.wordmark {
-    height: 28px;
+    height: 18px;
   }
   .brand img.spyder {
     height: 10px;

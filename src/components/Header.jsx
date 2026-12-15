@@ -42,7 +42,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container">
         <Link to="/" className="brand" aria-label="SPYDER BASEBALL COMBINE 홈">
-          <img className="wordmark" src="/logos/combine-wordmark.jpg" alt="" width="90" height="38" />
+          <img className="wordmark" src="/logos/combine-logo-white.png" alt="BASEBALL COMBINE" width="96" height="24" />
           <span className="divider" aria-hidden="true" />
           <img className="spyder" src="/logos/spyder-logo-white.png" alt="SPYDER" width="72" height="13" />
         </Link>

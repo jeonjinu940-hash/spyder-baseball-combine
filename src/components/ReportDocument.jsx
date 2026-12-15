@@ -33,7 +33,7 @@ export default function ReportDocument({ r, rootRef, runheadRef }) {
         <header className="pdf-cover" data-pdf-block>
           <div className="pdf-cover-top">
             <div className="pdf-brand">
-              <img src="/logos/combine-wordmark.jpg" alt="" width="90" height="38" />
+              <img src="/logos/combine-logo-white.png" alt="BASEBALL COMBINE" width="120" height="30" />
               <span className="pdf-brand-div" />
               <img src="/logos/spyder-logo-white.png" alt="SPYDER" width="72" height="13" />
             </div>
