@@ -1,5 +1,6 @@
 import map from '../data/korea-map.json';
 import { provinceLabel } from '../lib/regions.js';
+import useMobile from '../lib/useMobile.js';
 
 // 수도권은 영역이 겹쳐 배지를 바깥으로 빼고 연결선을 그린다
 const BADGE_OFFSET = {
@@ -8,7 +9,11 @@ const BADGE_OFFSET = {
   gyeonggi: [52, -46],
 };
 
+// 모바일: 서해 섬·울릉도 상자 때문에 본토가 오른쪽으로 치우쳐 보이던 것을 한반도 본토 기준 가운데로 (왼쪽 섬은 패널 여백으로 살짝 넘침)
+const MOBILE_VIEWBOX = '40 0 630 745';
+
 export default function KoreaMap({ counts, selected, onSelect, compact = false }) {
+  const mobile = useMobile();
   const keyHandler = (key) => (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -19,10 +24,10 @@ export default function KoreaMap({ counts, selected, onSelect, compact = false }
   return (
     <svg
       className="korea-map"
-      viewBox={`0 0 ${map.width} ${map.height}`}
+      viewBox={mobile && map.width === 560 && map.height === 745 ? MOBILE_VIEWBOX : `0 0 ${map.width} ${map.height}`}
       role="group"
       aria-label="대한민국 참가 학교 지도. 숫자는 지역별 참가 학교 수입니다."
-      style={compact ? { maxHeight: 420 } : undefined}
+      style={{ ...(compact ? { maxHeight: 420 } : null), ...(mobile ? { overflow: 'visible' } : null) }}
     >
       <defs>
         <pattern id="sel-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">

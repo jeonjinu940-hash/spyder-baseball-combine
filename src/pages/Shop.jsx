@@ -69,7 +69,7 @@ export default function Shop() {
 
   return (
     <>
-      <PageBanner title="SHOP">SPYDER BASEBALL COLLECTION | 상품을 누르면 온라인몰 상품 페이지로 이동합니다.</PageBanner>
+      <PageBanner title="SHOP" short="SPYDER BASEBALL COLLECTION">SPYDER BASEBALL COLLECTION | 상품을 누르면 온라인몰 상품 페이지로 이동합니다.</PageBanner>
 
       <section className="container shop">
         {sections.map((c) => (

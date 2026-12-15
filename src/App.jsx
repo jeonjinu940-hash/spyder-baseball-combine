@@ -11,6 +11,7 @@ import Rankings from './pages/Rankings.jsx';
 import MyRecords from './pages/MyRecords.jsx';
 import Shop from './pages/Shop.jsx';
 import NotFound from './pages/NotFound.jsx';
+import ScrollReveal from './components/ScrollReveal.jsx';
 import { recordVisit } from './lib/visits.js';
 import { initAnalytics, pageView } from './lib/analytics.js';
 
@@ -72,6 +73,7 @@ export default function App() {
     <DataProvider>
       <ScrollManager />
       <VisitTracker />
+      <ScrollReveal />
       <a className="skip-link" href="#main">본문 바로가기</a>
       <DemoBanner />
       <Header />

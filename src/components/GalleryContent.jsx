@@ -160,7 +160,7 @@ export default function GalleryContent() {
 
   return (
     <section className="home-section" id="gallery" aria-labelledby="gallery-title">
-      <PageBanner as="h2" id="gallery-title" title="현장 갤러리">
+      <PageBanner as="h2" id="gallery-title" title="현장 갤러리" short="측정 현장의 분위기와 운영 모습">
         SPYDER BASEBALL COMBINE 측정 현장의 분위기와 운영 모습을 전합니다.
       </PageBanner>
       <div className="container">

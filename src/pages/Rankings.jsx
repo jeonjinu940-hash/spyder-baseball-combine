@@ -50,7 +50,7 @@ export default function Rankings() {
 
   return (
     <>
-      <PageBanner title="실시간 순위">전체 측정 선수 기준 종목별 TOP {LIMIT} | 새 기록이 반영될 때마다 순위가 갱신됩니다.</PageBanner>
+      <PageBanner title="실시간 순위" short={`전체 측정 선수 기준 종목별 TOP ${LIMIT}`}>전체 측정 선수 기준 종목별 TOP {LIMIT} | 새 기록이 반영될 때마다 순위가 갱신됩니다.</PageBanner>
 
       <section className="container">
         <div className="rank-toolbar">

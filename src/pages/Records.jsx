@@ -78,12 +78,12 @@ export default function Records() {
 
   return (
     <>
-      <PageBanner title="선수 기록">55M 직선 스프린트 기록 | 이름 검색과 지역·학교·포지션 필터를 함께 사용할 수 있습니다.</PageBanner>
+      <PageBanner title="선수 기록" short="55M 직선 스프린트 기록 검색">55M 직선 스프린트 기록 | 이름 검색과 지역·학교·포지션 필터를 함께 사용할 수 있습니다.</PageBanner>
       <section className="container records-top">
         <UpdatedAt />
       </section>
 
-      <section className="container" aria-label="전체 선수 기록">
+      <section className={`container records-main${activeFilters ? '' : ' is-idle'}`} aria-label="전체 선수 기록">
         <SearchBar
           id="records-search"
           value={q}
@@ -92,8 +92,33 @@ export default function Records() {
           placeholder="선수명으로 검색"
         />
 
-        <div className="filters glass mt-16" role="group" aria-label="기록 필터">
-          <div className="filter-row">
+        {/* 모바일: 지역·학교·포지션 선택 카드 (휴대폰 기본 선택창) — PC 는 아래 칩 필터 */}
+        <div className="pick" role="group" aria-label="기록 필터">
+          {[
+            { k: 'region', label: '지역', value: province, all: '전체', opts: provinces.map((v) => [v, provinceLabel(v)]) },
+            { k: 'school', label: '학교', value: school, all: '전체 학교', opts: schoolOptions.map((s) => [s.id, s.name]) },
+            { k: 'position', label: '포지션', value: position, all: '전체', opts: positions.map((v) => [v, v]) },
+          ].map((row) => {
+            const cur = row.opts.find(([v]) => v === row.value);
+            return (
+              <label key={row.k} className={`pick-row${cur ? ' on' : ''}`}>
+                <span className="pick-label">{row.label}</span>
+                <span className="pick-val" aria-hidden="true">
+                  <b>{cur ? cur[1] : row.all}</b>
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                </span>
+                <select value={row.value} onChange={(e) => update(row.k, e.target.value)} aria-label={`${row.label} 선택`}>
+                  <option value="">{row.all}</option>
+                  {row.opts.map(([v, t]) => (
+                    <option key={v} value={v}>{t}</option>
+                  ))}
+                </select>
+              </label>
+            );
+          })}
+        </div>
+
+        <div className="filters glass mt-16" role="group" aria-label="기록 필터">          <div className="filter-row">
             <span className="filter-label" id="f-region">지역</span>
             <div className="chips scroll-x" role="group" aria-labelledby="f-region">
               <Chip pressed={!province} onClick={() => update('region', '')}>전체</Chip>
@@ -157,7 +182,7 @@ export default function Records() {
           </span>
         </div>
 
-        <div className="notice notice-strong notice-compact" role="note" style={{ marginBottom: 16 }}>
+        <div className="notice notice-strong notice-compact grip-note" role="note" style={{ marginBottom: 16 }}>
           <span className="i" aria-hidden="true">i</span>
           <span>악력은 덕수고 측정부터 실시해 해당 학교만 표시됩니다. 측정되지 않은 기록은 —로 표시합니다.</span>
         </div>

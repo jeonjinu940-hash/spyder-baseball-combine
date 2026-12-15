@@ -42,7 +42,7 @@ export default function MyRecords() {
 
   return (
     <>
-      <PageBanner title="나의 기록 보기">이름과 스파이더 온라인몰 아이디로 본인의 측정 기록을 확인할 수 있습니다.</PageBanner>
+      <PageBanner title="나의 기록 보기" short="이름·온라인몰 아이디로 본인 기록 확인">이름과 스파이더 온라인몰 아이디로 본인의 측정 기록을 확인할 수 있습니다.</PageBanner>
 
       {/* data-clarity-mask: Clarity 세션 녹화·히트맵에서 이름·아이디·개인 기록을 가림 */}
       <section className="container" data-clarity-mask="True">

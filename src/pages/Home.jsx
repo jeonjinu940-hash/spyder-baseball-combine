@@ -1,5 +1,6 @@
 import AboutContent from '../components/AboutContent.jsx';
 import GalleryContent from '../components/GalleryContent.jsx';
+import QuickMenu from '../components/QuickMenu.jsx';
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         {/* 가장자리 붉은 비네트 + 하단을 어두운 레드로 녹여 페이지와 자연스럽게 연결 */}
         <div className="hero-tint" aria-hidden="true" />
       </section>
+      <QuickMenu />
       <AboutContent />
       <GalleryContent />
     </>

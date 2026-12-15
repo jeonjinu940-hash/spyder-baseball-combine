@@ -20,6 +20,8 @@ export default function PlayerDetail() {
   const school = schoolsById[player.schoolId];
   const schoolInfo = measuredSchools.find((m) => m.schoolId === player.schoolId);
   const grip = recordValue(player, 'grip');
+  const measured = player.measuredAt ? formatMeasured(player.measuredAt, player.measuredWeekday) : '';
+  const measuredYear = measured.match(/^\d{4}\.\s*/)?.[0] ?? '';
   // 이전/다음 선수: 학교순 → 교내 순위순
   const ordered = sortPlayers(players, 'school', [], schoolsById);
   const idx = ordered.findIndex((p) => p.id === player.id);
@@ -38,7 +40,7 @@ export default function PlayerDetail() {
       <header className="page-banner player-banner">
         <p className="eyebrow">Player Profile{demo && <span className="demo-tag">DEMO</span>}</p>
         <h1>{player.name}</h1>
-        <div className="player-tags">
+        <div className="player-tags tags-pc">
             <span className="tag">학교<b>{school.name}</b></span>
             <span className="tag">지역<b>{schoolRegionLabel(school)}</b></span>
             {player.grade && <span className="tag">학년<b>{player.grade}학년</b></span>}
@@ -55,6 +57,41 @@ export default function PlayerDetail() {
             {player.measuredAt && (
               <span className="tag">측정일<b className="num">{formatMeasured(player.measuredAt, player.measuredWeekday)}</b></span>
             )}
+        </div>
+        {/* 모바일: 정보 2줄 (학교·지역·학년·포지션 / 교내 순위·측정일) */}
+        <div className="player-info-m">
+          <span className="info-line">
+            {[school.name, schoolRegionLabel(school), player.grade && `${player.grade}학년`, player.position || '—']
+              .filter(Boolean)
+              .map((v, i) => (
+                <span key={i} className="info-item">
+                  {i > 0 && <span className="sep" aria-hidden="true" />}
+                  <b>{v}</b>
+                </span>
+              ))}
+          </span>
+          {(player.schoolRank || player.measuredAt) && (
+            <span className="info-line">
+              {player.schoolRank && (
+                <span className="info-item">
+                  <em>교내 순위</em>
+                  <b className="num">{player.schoolRank}위</b>
+                  {schoolInfo?.measuredCount ? <span>&nbsp;/ {schoolInfo.measuredCount}명</span> : null}
+                </span>
+              )}
+              {player.measuredAt && (
+                <span className="info-item">
+                  {player.schoolRank && <span className="sep" aria-hidden="true" />}
+                  <em>측정일</em>
+                  <b className="num">
+                    {/* 좁은 폰(400px 미만)에서는 연도를 숨겨 한 줄 유지 */}
+                    <span className="yr">{measuredYear}</span>
+                    {measured.slice(measuredYear.length)}
+                  </b>
+                </span>
+              )}
+            </span>
+          )}
         </div>
       </header>
       <div className="player-updated">
