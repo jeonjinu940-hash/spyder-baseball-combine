@@ -111,24 +111,36 @@ function SprintChart({ segments, name }) {
         {h && (
           <div className="air-tip" style={{ left: `${(x(hover) / W) * 100}%` }} role="status">
             <b>{h.label}</b>
-            <span><i className="lg-player" />{name} {fmt(h.player)}m/s</span>
-            <span><i className="lg-top" />TOP 10 평균 {fmt(h.top10)}m/s</span>
+            <span><i className="lg-player" />{name} {fmt(h.player)}m/s{h.time != null ? ` · ${fmt(h.time, 3)}초` : ''}</span>
+            <span><i className="lg-top" />TOP 10 평균 {fmt(h.top10)}m/s{h.top10Time != null ? ` · ${fmt(h.top10Time, 3)}초` : ''}</span>
             <span className="muted">차이 {typeof h.diff === 'number' ? signed(h.diff, 2, 'm/s') : h.reason ?? '—'}</span>
           </div>
         )}
       </div>
       {/* 표로 보기 (그래프를 읽기 어려운 경우) */}
       <table className="air-table num">
-        <caption className="sr-only">구간별 평균 속도 비교표</caption>
+        <caption className="sr-only">구간별 평균 속도·구간 시간 비교표</caption>
         <thead>
-          <tr><th scope="col">구간</th><th scope="col">{name}</th><th scope="col">TOP 10 평균</th><th scope="col">차이</th><th scope="col">늦어진 시간</th></tr>
+          <tr><th scope="col">구간</th><th scope="col">{name}<small className="air-sub">속도 · 구간 시간</small></th><th scope="col">TOP 10 평균<small className="air-sub">속도 · 구간 시간</small></th><th scope="col">속도 차이</th><th scope="col">늦어진 시간</th></tr>
         </thead>
         <tbody>
           {segments.map((s) => (
             <tr key={s.key}>
               <th scope="row">{s.label}</th>
-              <td>{s.player != null ? `${fmt(s.player)} m/s` : <span className="muted">제외</span>}</td>
-              <td>{fmt(s.top10)} m/s</td>
+              <td>
+                {s.player != null ? (
+                  <>
+                    {fmt(s.player)} m/s
+                    {s.time != null && <small className="air-sub">{fmt(s.time, 3)}초</small>}
+                  </>
+                ) : (
+                  <span className="muted">제외</span>
+                )}
+              </td>
+              <td>
+                {fmt(s.top10)} m/s
+                {s.top10Time != null && <small className="air-sub">{fmt(s.top10Time, 3)}초</small>}
+              </td>
               <td className={s.diff > 0 ? 'up' : s.diff < 0 ? 'down' : undefined}>{s.diff != null ? signed(s.diff, 2) : '—'}</td>
               <td>{s.timeGap != null ? (s.timeGap > 0.005 ? `${fmt(s.timeGap)}초${s.share ? ` · ${s.share}%` : ''}` : '없음') : '—'}</td>
             </tr>

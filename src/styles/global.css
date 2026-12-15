@@ -1019,6 +1019,15 @@ main:focus {
   margin-top: 12px;
 }
 
+/* 01 표: 속도 아래 구간 시간(초) */
+.air-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
 /* 02 베이스러닝: 전체 분포 위 내 위치 (오른쪽 = 빠름) */
 .lg-dot {
   display: inline-block;

@@ -107,8 +107,9 @@ export function buildPerformanceReports(measured, { order }) {
   const top = sprinters.slice(0, TOP_N);
   const topAvg = {};
   for (const s of SEGMENTS) {
-    const v = top.map((p) => seg.get(p)[s.key].speed).filter((x) => x != null);
-    topAvg[s.key] = v.length ? { speed: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null;
+    const ok = top.map((p) => seg.get(p)[s.key]).filter((x) => x.speed != null);
+    // 평균 속도 = 각 선수 구간 속도의 평균, 평균 시간 = 각 선수 구간 시간의 평균 (표에 둘 다 표시)
+    topAvg[s.key] = ok.length ? { speed: ok.reduce((a, x) => a + x.speed, 0) / ok.length, time: ok.reduce((a, x) => a + x.time, 0) / ok.length, n: ok.length } : null;
   }
   const segAll = Object.fromEntries(SEGMENTS.map((s) => [s.key, measured.map((p) => seg.get(p)[s.key].speed).filter((x) => x != null)]));
 
@@ -137,17 +138,18 @@ export function buildPerformanceReports(measured, { order }) {
     const segs = SEGMENTS.map((s) => {
       const me = ps[s.key];
       const t10 = topAvg[s.key];
-      const row = { key: s.key, label: s.label, dist: s.dist, top10: t10 ? r3(t10.speed) : null, top10N: t10?.n ?? 0 };
+      const row = { key: s.key, label: s.label, dist: s.dist, top10: t10 ? r3(t10.speed) : null, top10Time: t10 ? r3(t10.time) : null, top10N: t10?.n ?? 0 };
       if (me.speed == null) return { ...row, player: null, reason: me.reason };
       const st = standing(me.speed, segAll[s.key]);
       row.player = r3(me.speed);
+      row.time = r3(me.time); // 구간 시간(초)
       row.pct = st.pct;
       row.rank = st.rank;
       row.n = st.n;
       if (t10) {
         row.diff = r3(me.speed - t10.speed); // m/s (+ = TOP10보다 빠름)
         row.diffPct = r1(((me.speed - t10.speed) / t10.speed) * 100);
-        row.timeGap = r3(me.time - s.dist / t10.speed); // 초 (+ = TOP10보다 늦음)
+        row.timeGap = r3(me.time - t10.time); // 초 (+ = TOP10 평균 구간 시간보다 늦음)
       }
       return row;
     });
