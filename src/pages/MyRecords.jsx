@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { SPRINT_COLUMNS, formatGrip, formatMeasured, formatTime, formatDate } from '../lib/records.js';
 import { lookupMyRecord } from '../lib/myRecords.js';
 import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
 import PageBanner from '../components/PageBanner.jsx';
 import { trackLookup, trackReportPdf } from '../lib/analytics.js';
 import PerformanceReport from '../components/PerformanceReport.jsx';
+import ReportDocument from '../components/ReportDocument.jsx';
 
 // 나의 기록 보기: 이름 + 스파이더 온라인몰 아이디가 일치하는 본인 기록만 표시 (전체 측정 선수 대상)
 export default function MyRecords() {
@@ -71,30 +73,41 @@ export default function MyRecords() {
 function MyRecordCard({ r, onReset }) {
   const grip = typeof r.records.grip === 'number' ? r.records.grip : null;
   const base2 = typeof r.records.base2 === 'number' ? r.records.base2 : null;
-  const rootRef = useRef(null);
+  // PDF: 누르면 A4 리포트 문서(ReportDocument)를 화면 밖에 잠깐 그려 캡처한 뒤 지운다
+  const docRef = useRef(null);
+  const runheadRef = useRef(null);
   const [pdfState, setPdfState] = useState('idle'); // idle | busy | error
-  const downloadPdf = async () => {
-    setPdfState('busy');
-    try {
-      const { downloadReportPdf } = await import('../lib/reportPdf.js');
-      await downloadReportPdf(rootRef.current, `SPYDER_COMBINE_AI_REPORT_${r.name}.pdf`);
-      setPdfState('idle');
-      trackReportPdf('ok');
-    } catch {
-      setPdfState('error');
-      trackReportPdf('error');
-    }
-  };
+  useEffect(() => {
+    if (pdfState !== 'busy') return;
+    let alive = true;
+    (async () => {
+      try {
+        await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+        const { downloadReportPdf } = await import('../lib/reportPdf.js');
+        await downloadReportPdf(docRef.current, runheadRef.current, `SPYDER_COMBINE_AI_REPORT_${r.name}.pdf`);
+        if (alive) setPdfState('idle');
+        trackReportPdf('ok');
+      } catch {
+        if (alive) setPdfState('error');
+        trackReportPdf('error');
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [pdfState, r.name]);
+  const downloadPdf = () => setPdfState('busy');
   return (
-    <div ref={rootRef} data-pdf-root>
+    <div>
+      {pdfState === 'busy' && createPortal(<ReportDocument r={r} rootRef={docRef} runheadRef={runheadRef} />, document.body)}
       {/* 기록 업데이트: 실시간 순위 탭처럼 우측 상단 */}
-      <div className="player-updated" data-pdf-block>
+      <div className="player-updated">
         <span className="updated">
           <span className="dot" aria-hidden="true" />
           기록 업데이트 {formatDate(r.updatedAt)}
         </span>
       </div>
-      <header className="page-banner player-banner" data-pdf-block>
+      <header className="page-banner player-banner">
         <p className="eyebrow">My Record</p>
         <h1>{r.name}</h1>
         <div className="player-tags">
@@ -117,7 +130,7 @@ function MyRecordCard({ r, onReset }) {
         </div>
       </header>
 
-      <div className={`event-grid player-records mt-24${grip != null ? ' with-grip' : ''}`} data-pdf-block>
+      <div className={`event-grid player-records mt-24${grip != null ? ' with-grip' : ''}`}>
         <section className="glass card glass-hover record-card-detail">
           <p className="eyebrow">홈 → 1루 → 외야 (직선 거리 55M)</p>
           <h2 className="card-title" style={{ fontSize: 24, marginTop: 8 }}>55M 직선 스프린트</h2>
@@ -180,7 +193,7 @@ function MyRecordCard({ r, onReset }) {
         )}
       </div>
 
-      <div className="notice notice-compact mt-24" data-pdf-block>
+      <div className="notice notice-compact mt-24">
         <span className="i" aria-hidden="true">i</span>
         <span>
           교내·전체 순위는 55M 직선 스프린트 기준입니다.{base2 != null ? ' 베이스러닝 순위는 2루 기록 기준입니다.' : ''}

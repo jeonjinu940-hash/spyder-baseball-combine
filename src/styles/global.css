@@ -1158,8 +1158,413 @@ main:focus {
 .pdf-export .glass-hover::before {
   display: none !important;
 }
-.pdf-export .air {
-  background: #141416 !important;
+
+/* ===== PDF 리포트 문서 (ReportDocument) — A4 폭 794px, 흰 바탕 인쇄용. 화면 밖에 잠깐 그려 캡처 ===== */
+.pdf-stage {
+  position: absolute;
+  top: 0;
+  left: -20000px;
+  width: 794px;
+  pointer-events: none;
+}
+.pdf-doc {
+  --text: #121212;
+  --text-2: #4d4d4d;
+  --text-3: #7c7c7c;
+  --divider: #e6e6e6;
+  --divider-strong: #cfcfcf;
+  --glass: #f6f6f7;
+  width: 794px;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color-scheme: light;
+}
+.pdf-doc > section,
+.pdf-doc > .air {
+  padding-left: 48px;
+  padding-right: 48px;
+}
+/* 표지 */
+.pdf-cover {
+  padding: 36px 48px 34px;
+  color: #fff;
+  background:
+    radial-gradient(70% 120% at 15% 0%, rgba(160, 18, 28, 0.55), transparent 70%),
+    linear-gradient(135deg, #0b0b0c 0%, #1a0508 100%);
+}
+.pdf-cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.pdf-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pdf-brand img {
+  display: block;
+  height: auto;
+}
+.pdf-brand-div {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.pdf-cover-date {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+}
+.pdf-cover-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ff6b73;
+}
+.pdf-cover h1 {
+  margin: 10px 0 6px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.pdf-cover-who {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.pdf-cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.pdf-cover-meta dt {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.pdf-cover-meta dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+/* 측정 기록 요약 */
+.pdf-summary {
+  padding-top: 28px;
+  padding-bottom: 6px;
+}
+.pdf-h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.pdf-sum-grid {
+  display: flex;
+  gap: 10px;
+}
+.pdf-sum-card {
+  flex: 1.4 1 0;
+}
+.pdf-sum-card:nth-child(2) {
+  flex-grow: 1.1;
+}
+.pdf-sum-card:nth-child(3) {
+  flex-grow: 0.7;
+}
+.pdf-u {
+  margin-left: 2px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+.pdf-sum-rank {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--divider);
+  font-size: 11px;
+  color: var(--text-2);
+}
+/* 캡처 라이브러리가 고정폭 숫자에서 간격을 벌려 그려 PDF에서는 끔 */
+.pdf-doc .num {
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+}
+.pdf-sum-card {
+  padding: 14px 16px;
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  background: #fafafa;
+}
+.pdf-sum-title {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.pdf-sum-title span {
+  margin-left: 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.pdf-stats {
+  display: flex;
+  gap: 16px;
+}
+.pdf-stat small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+.pdf-stat b {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pdf-stat.strong b {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+}
+.pdf-basis {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: var(--text-3);
+}
+/* 2쪽부터 머리글 */
+.pdf-runhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 48px 10px;
+  border-bottom: 2px solid #c8102e;
+  font-size: 10.5px;
+}
+.pdf-runhead span {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+.pdf-runhead b {
+  font-size: 12px;
+}
+.pdf-runhead em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--text-2);
+}
+/* 리포트 섹션을 인쇄용으로 */
+.pdf-doc .air-doc {
+  margin: 0;
+  padding-top: 6px;
+  padding-bottom: 18px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+.pdf-doc .air-sec {
+  padding: 22px 0;
+}
+.pdf-doc .air-sec:last-of-type {
+  border-bottom: 0;
+}
+.pdf-doc .air-head {
+  margin-bottom: 14px;
+  gap: 12px;
+}
+.pdf-doc .air-no {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border-color: #c8102e;
+  background: #c8102e;
+  color: #fff;
+  font-size: 13px;
+}
+.pdf-doc .eyebrow {
+  font-size: 10.5px;
+  color: #c8102e;
+}
+.pdf-doc .air-head h3 {
+  font-size: 17px;
+}
+.pdf-doc .small {
+  font-size: 11.5px;
+}
+.pdf-doc .air-notes {
+  gap: 6px;
+  margin-top: 14px;
+}
+.pdf-doc .air-notes li {
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.pdf-doc .air-notes li::before,
+.pdf-doc .air-line-player,
+.pdf-doc .lg-player {
+  border-color: #d7262f;
+}
+.pdf-doc .air-notes li::before {
+  background: #d7262f;
+}
+.pdf-doc .air-legend {
+  font-size: 11.5px;
+}
+.pdf-doc .air-grid {
+  stroke: #ececec;
+}
+.pdf-doc .air-line-player {
+  stroke: #d7262f;
+}
+.pdf-doc .air-line-top {
+  stroke: #8b9099;
+}
+.pdf-doc .lg-top {
+  border-top-color: #8b9099;
+}
+.pdf-doc .air-dot-player {
+  fill: #d7262f;
+  stroke: #fff;
+}
+.pdf-doc .air-dot-top {
+  fill: #8b9099;
+  stroke: #fff;
+}
+.pdf-doc .air-chart-box {
+  max-width: 600px;
+}
+.pdf-doc .air-table {
+  font-size: 12px;
+}
+.pdf-doc .air-table th,
+.pdf-doc .air-table td {
+  padding: 7px 8px;
+}
+.pdf-doc .glass {
+  background: #f7f7f8;
+  border: 1px solid var(--divider);
+  backdrop-filter: none;
+}
+.pdf-doc .air-groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pdf-doc .air-group {
+  padding: 12px;
+  gap: 8px;
+  border-radius: 10px;
+}
+.pdf-doc .air-group-label {
+  font-size: 12.5px;
+}
+.pdf-doc .air-pct {
+  min-height: 0;
+}
+.pdf-doc .air-pct b {
+  font-size: 24px;
+}
+.pdf-doc .air-stats {
+  font-size: 11px;
+}
+.pdf-doc .air-scale,
+.pdf-doc .air-run-scale,
+.pdf-doc .air-bar {
+  background: #ececec;
+}
+.pdf-doc .air-scale i,
+.pdf-doc .air-run-scale i {
+  background: #d7262f;
+  border-color: #fff;
+}
+.pdf-doc .lg-dot {
+  background: #d7262f;
+}
+.pdf-doc .air-run-top,
+.pdf-doc .lg-tick {
+  border-left-color: #8b9099;
+}
+.pdf-doc .air-runs {
+  gap: 14px;
+  margin: 12px 0 4px;
+  max-width: 600px;
+}
+.pdf-doc .air-run-t {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.pdf-doc .air-run-foot {
+  font-size: 10.5px;
+  margin-top: 6px;
+}
+.pdf-doc .air-metrics {
+  gap: 9px;
+}
+.pdf-doc .air-metric-t {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.pdf-doc .air-bar i {
+  background: #a8a8a8;
+}
+.pdf-doc .air-bar i.strong {
+  background: #d7262f;
+}
+.pdf-doc .air-bar i.gap {
+  background: #cfcfcf;
+}
+.pdf-doc .air-priority {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pdf-doc .air-priority > li {
+  padding: 14px 16px;
+  gap: 12px;
+  border-radius: 10px;
+}
+.pdf-doc .air-rank {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  background: #d7262f;
+}
+.pdf-doc .air-priority h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.pdf-doc .air-priority p {
+  font-size: 12.5px;
+}
+.pdf-doc .air-priority ul {
+  margin: 8px 0;
+  gap: 3px;
+  font-size: 11.5px;
+}
+.pdf-doc .air-target {
+  padding: 4px 10px;
+  font-size: 11.5px;
+  color: #a10f19;
+  background: #fff1f2;
+  border-color: #f5b5ba;
+}
+.pdf-doc .air-verdict {
+  padding: 16px 20px;
+  border-left-color: #d7262f;
+  background: #f7f7f8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.pdf-doc .air-empty {
+  padding: 14px;
+  font-size: 12.5px;
+}
+.pdf-doc .air-foot {
+  padding-top: 14px;
+  font-size: 11px;
+  border-top: 1px solid var(--divider);
 }
 
 /* 03 지표별 백분위 */

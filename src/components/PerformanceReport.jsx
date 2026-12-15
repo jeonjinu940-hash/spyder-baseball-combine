@@ -12,7 +12,7 @@ const LEVEL = { ok: null, ref: '표본 적음 · 참고', limited: '분석 제�
 
 function SectionHead({ no, en, ko }) {
   return (
-    <header className="air-head">
+    <header className="air-head" data-pdf-block data-pdf-keep>
       <span className="air-no num">{no}</span>
       <div>
         <p className="eyebrow">{en}</p>
@@ -27,7 +27,7 @@ function Notes({ lines }) {
   return (
     <ul className="air-notes">
       {lines.map((t) => (
-        <li key={t}>{t}</li>
+        <li key={t} data-pdf-block>{t}</li>
       ))}
     </ul>
   );
@@ -68,6 +68,7 @@ function SprintChart({ segments, name }) {
 
   return (
     <div className="air-chart">
+      <div data-pdf-block>
       <div className="air-legend" aria-hidden="true">
         <span><i className="lg-player" />{name}</span>
         <span><i className="lg-top" />전체 55M TOP 10 평균</span>
@@ -119,8 +120,9 @@ function SprintChart({ segments, name }) {
           </div>
         )}
       </div>
+      </div>
       {/* 표로 보기 (그래프를 읽기 어려운 경우) */}
-      <table className="air-table num">
+      <table className="air-table num" data-pdf-block>
         <caption className="sr-only">구간별 평균 속도·구간 시간 비교표</caption>
         <thead>
           <tr><th scope="col">구간</th><th scope="col">{name}<small className="air-sub">속도 · 구간 시간</small></th><th scope="col">TOP 10 평균<small className="air-sub">속도 · 구간 시간</small></th><th scope="col">속도 차이</th><th scope="col">늦어진 시간</th></tr>
@@ -182,6 +184,7 @@ function Baserun({ b, name }) {
   const rows = [b.total, ...b.segments];
   return (
     <div className="air-chart">
+      <div data-pdf-block>
       <div className="air-legend" aria-hidden="true">
         <span><i className="lg-dot" />{name}</span>
         <span><i className="lg-tick" />베이스러닝 TOP 10 평균</span>
@@ -193,7 +196,8 @@ function Baserun({ b, name }) {
         ))}
         {b.turn && <RunStrip row={{ ...b.turn, label: '1루 회전 손실 (2루 기록 − 직선 55M)' }} name={name} sign />}
       </div>
-      <table className="air-table num">
+      </div>
+      <table className="air-table num" data-pdf-block>
         <caption className="sr-only">베이스러닝 구간 비교표</caption>
         <thead>
           <tr><th scope="col">구간</th><th scope="col">{name}</th><th scope="col">TOP 10 평균</th><th scope="col">차이</th><th scope="col">늦어진 비중</th></tr>
@@ -263,7 +267,7 @@ function MetricBars({ metrics }) {
   return (
     <div className="air-metrics">
       {metrics.map((m) => (
-        <div key={m.key} className="air-metric">
+        <div key={m.key} className="air-metric" data-pdf-block>
           <div className="air-metric-t">
             <span>{m.label}</span>
             <b className="num">{m.rank != null ? `상위 ${topN(m)}%` : `백분위 ${Math.round(m.pct)}`}</b>
@@ -271,19 +275,21 @@ function MetricBars({ metrics }) {
           <div className="air-bar"><i style={{ width: `${Math.max(2, m.pct)}%` }} className={m.pct >= 60 ? 'strong' : m.pct < 50 ? 'gap' : undefined} /><span className="air-bar-mid" /></div>
         </div>
       ))}
-      <p className="air-axis muted small">전체 측정 선수 기준 · 막대가 길수록 상위 · 가운데 선 = 중간(상위 50%)</p>
+      <p className="air-axis muted small" data-pdf-block>전체 측정 선수 기준 · 막대가 길수록 상위 · 가운데 선 = 중간(상위 50%)</p>
     </div>
   );
 }
 
-export default function PerformanceReport({ report, name, onDownload, pdfState }) {
+// doc: PDF용 리포트 문서(ReportDocument) 안에서 쓸 때 — 상단 제목·버튼 없이 섹션만
+// data-pdf-block = PDF 페이지를 나눌 수 있는 단위, data-pdf-keep = 다음 블록과 같은 페이지에 둠(섹션 제목)
+export default function PerformanceReport({ report, name, onDownload, pdfState, doc = false }) {
   if (!report) return null;
   const { sprint, baserun, grip, strength, priority, verdict } = report;
   // 베이스러닝이 들어간 리포트(v2)부터 섹션 번호를 한 칸씩 밀어 씀
   const nos = baserun ? ['01', '02', '03', '04', '05', '06'] : ['01', null, '02', '03', '04', '05'];
   return (
-    <section className="air glass" aria-labelledby="air-title">
-      {/* PDF: 제목은 블록으로 표시하지 않아 01 섹션과 같은 페이지에 붙는다 */}
+    <section className={doc ? 'air air-doc' : 'air glass'} aria-labelledby={doc ? undefined : 'air-title'}>
+      {!doc && (
       <header className="air-top">
         <div className="air-top-row">
           <div>
@@ -304,9 +310,10 @@ export default function PerformanceReport({ report, name, onDownload, pdfState }
         </p>
         {pdfState === 'error' && <p className="my-error air-pdf-hide" role="alert">PDF를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.</p>}
       </header>
+      )}
 
       {/* 01 */}
-      <div className="air-sec" data-pdf-block>
+      <div className="air-sec">
         <SectionHead no={nos[0]} en="Sprint Performance Analysis" ko="구간별 속도 분석" />
         {sprint.available ? (
           <>
@@ -314,13 +321,13 @@ export default function PerformanceReport({ report, name, onDownload, pdfState }
             <Notes lines={sprint.text} />
           </>
         ) : (
-          <p className="air-empty">{sprint.reason}</p>
+          <p className="air-empty" data-pdf-block>{sprint.reason}</p>
         )}
       </div>
 
       {/* 02 베이스러닝 */}
       {baserun && (
-        <div className="air-sec" data-pdf-block>
+        <div className="air-sec">
           <SectionHead no={nos[1]} en="Baserunning Analysis" ko="베이스러닝 분석" />
           {baserun.available ? (
             <>
@@ -328,43 +335,43 @@ export default function PerformanceReport({ report, name, onDownload, pdfState }
               <Notes lines={baserun.text} />
             </>
           ) : (
-            <p className="air-empty">{baserun.reason}</p>
+            <p className="air-empty" data-pdf-block>{baserun.reason}</p>
           )}
         </div>
       )}
 
       {/* 03 */}
-      <div className="air-sec" data-pdf-block>
+      <div className="air-sec">
         <SectionHead no={nos[2]} en="Grip Strength Analysis" ko="악력 경쟁력 분석" />
         {grip.available ? (
           <>
-            <div className="air-groups">
+            <div className="air-groups" data-pdf-block>
               {grip.groups.map((g) => (
                 <GripGroup key={g.key} g={g} />
               ))}
             </div>
-            <p className="muted small air-legend-note">± 는 내 기록과의 차이 (예: 중앙값 +2.0 = 중앙값보다 2.0kg 높음). 비교 인원 20명 미만은 참고, 10명 미만은 분석 제한.</p>
+            <p className="muted small air-legend-note" data-pdf-block>± 는 내 기록과의 차이 (예: 중앙값 +2.0 = 중앙값보다 2.0kg 높음). 비교 인원 20명 미만은 참고, 10명 미만은 분석 제한.</p>
             <Notes lines={grip.text} />
           </>
         ) : (
-          <p className="air-empty">{grip.reason}</p>
+          <p className="air-empty" data-pdf-block>{grip.reason}</p>
         )}
       </div>
 
       {/* 04 */}
-      <div className="air-sec" data-pdf-block>
+      <div className="air-sec">
         <SectionHead no={nos[3]} en="Performance Strength & Gap" ko="강점과 개선 여지" />
         <MetricBars metrics={strength.metrics} />
         <Notes lines={strength.text} />
       </div>
 
       {/* 05 */}
-      <div className="air-sec" data-pdf-block>
+      <div className="air-sec">
         <SectionHead no={nos[4]} en="Development Priority" ko="개선 우선순위" />
         {priority.items.length ? (
           <ol className="air-priority">
             {priority.items.map((it, i) => (
-              <li key={it.title} className="glass">
+              <li key={it.title} className="glass" data-pdf-block>
                 <span className="air-rank num">{i + 1}</span>
                 <div>
                   <h4>{it.title}</h4>
@@ -380,15 +387,15 @@ export default function PerformanceReport({ report, name, onDownload, pdfState }
             ))}
           </ol>
         ) : (
-          <p className="air-empty">비교할 수 있는 측정 지표가 없어 우선순위를 제시하지 않습니다.</p>
+          <p className="air-empty" data-pdf-block>비교할 수 있는 측정 지표가 없어 우선순위를 제시하지 않습니다.</p>
         )}
-        <p className="muted small">{priority.note}</p>
+        <p className="muted small" data-pdf-block>{priority.note}</p>
       </div>
 
       {/* 06 */}
-      <div className="air-sec" data-pdf-block>
+      <div className="air-sec">
         <SectionHead no={nos[5]} en="AI Scouting Verdict" ko="종합 평가" />
-        <blockquote className="air-verdict">{verdict.join(' ')}</blockquote>
+        <blockquote className="air-verdict" data-pdf-block>{verdict.join(' ')}</blockquote>
       </div>
 
       <p className="air-foot muted small" data-pdf-block>
