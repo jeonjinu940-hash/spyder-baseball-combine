@@ -4,6 +4,7 @@ import { RECORD_EVENTS, SPRINT_COLUMNS, formatMeasured, formatGrip, formatTime, 
 import { schoolRegionLabel } from '../lib/regions.js';
 import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
 import BaseDiagram from '../components/BaseDiagram.jsx';
+import BaserunCard from '../components/BaserunCard.jsx';
 import UpdatedAt from '../components/UpdatedAt.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -20,6 +21,7 @@ export default function PlayerDetail() {
   const school = schoolsById[player.schoolId];
   const schoolInfo = measuredSchools.find((m) => m.schoolId === player.schoolId);
   const grip = recordValue(player, 'grip');
+  const base2 = recordValue(player, 'base2');
   const measured = player.measuredAt ? formatMeasured(player.measuredAt, player.measuredWeekday) : '';
   const measuredYear = measured.match(/^\d{4}\.\s*/)?.[0] ?? '';
   // 이전/다음 선수: 학교순 → 교내 순위순
@@ -141,12 +143,14 @@ export default function PlayerDetail() {
             </div>
           </section>
         )}
+        {/* 55M 베이스러닝 (2026-12-17 공개) */}
+        {base2 != null && <BaserunCard base1={recordValue(player, 'base1')} base2={base2} rank={player.baseRank} count={player.baseCount} />}
       </div>
 
       <div className="notice mt-24">
         <span className="i" aria-hidden="true">i</span>
         <span>
-          종목별 1인 1회 측정 기록입니다. 교내 순위는 55M 직선 스프린트 기록 기준이며, 학교별 상위 5명만 공개됩니다.
+          종목별 1인 1회 측정 기록입니다. 교내 순위는 55M 직선 스프린트 기록 기준이며, 학교별 상위 5명만 공개됩니다.{base2 != null ? ' 베이스러닝 순위는 2루 기록 기준입니다.' : ''}
           기록 정정이 필요한 경우 운영팀에 문의해 주세요.
         </span>
       </div>

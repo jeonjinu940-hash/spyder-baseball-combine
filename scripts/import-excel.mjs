@@ -26,12 +26,15 @@ const TOP_N = 5; // 학교별 공개 인원 (선수 기록 탭·상세)
 const RANK_LIMIT = 15; // 실시간 순위 보드별 인원
 
 // 실시간 순위: 전체 측정 선수 기준. 상위 5명 밖 선수는 순위에만 노출되고 상세 페이지 링크(playerId)는 없음
+// (2026-12-17) 27M·5M 구간 보드 제외, 55M 베이스러닝(2루 도착 기록) 보드 추가
 const RANK_BOARDS = [
   { key: 'sprint', field: 'm55', lower: true },
-  { key: 'split27', field: 'm27', lower: true },
-  { key: 'split5', field: 'm5', lower: true },
+  { key: 'baserun', field: 'b2', lower: true },
   { key: 'grip', field: 'grip', lower: false },
 ];
+
+// 베이스러닝 기록으로 쓸 수 있는지 (1루 ≥ 2루 같은 확인 필요 기록은 제외)
+const validBase = (p) => p.b2 != null && (p.b1 == null || p.b1 < p.b2);
 
 // 헤더 이름 → 키 (공백 무시)
 const COLUMNS = {
@@ -42,7 +45,7 @@ const COLUMNS = {
   '5m': 'm5',
   '27m': 'm27',
   '55m(fin)': 'm55',
-  // 55M 베이스러닝(홈→1루→2루, 누적 시간): 공개 페이지에는 싣지 않고 나의 기록·AI 분석 리포트에만 사용
+  // 55M 베이스러닝(홈→1루→2루, 누적 시간): (2026-12-17부터) 실시간 순위·선수 상세에도 공개
   '1루': 'b1',
   '2루(fin)': 'b2',
   악력: 'grip',
@@ -257,7 +260,7 @@ function main() {
   });
 
   console.log(`\n파일: ${basename(file)}  ·  측정 선수 ${measured.length}명 · 학교 ${Object.keys(seq).length}곳`);
-  console.log(`  베이스러닝(1루·2루) 기록: ${measured.filter((p) => p.b2 != null).length}명 — 나의 기록·AI 분석 리포트에만 사용`);
+  console.log(`  베이스러닝(1루·2루) 기록: ${measured.filter(validBase).length}명 — 실시간 순위·선수 상세·나의 기록·AI 분석 리포트`);
   if (baseWarn.length) console.log(`  ⚠ 베이스러닝 기록 확인 필요 ${baseWarn.length}건 (분석에서 제외): ${baseWarn.join(' / ')}`);
   for (const [s, n] of Object.entries(rankOnlyCount)) {
     const gripOnly = rankOnly.find((x) => x.name === s)?.gripOnly;
@@ -272,6 +275,15 @@ function main() {
     errors.slice(0, 200).forEach((e) => console.error(`  - ${e}`));
     process.exit(1);
   }
+
+  // 베이스러닝 전체 순위 (2루 기록, 동기록 = 같은 순위) — 공개 선수 상세에 표시
+  const baseRankOf = new Map();
+  const runners = measured.filter(validBase).sort((a, c) => a.b2 - c.b2);
+  const baseCount = runners.length;
+  runners.forEach((p, i) => {
+    const prev = runners[i - 1];
+    baseRankOf.set(p, prev && prev.b2 === p.b2 ? baseRankOf.get(prev) : i + 1);
+  });
 
   // 학교별 55M 상위 5명 (동기록 시 27m → 5m → 측정 순번 순)
   const schedule = readSchedule(wb, [...schools, ...rankOnly], season);
@@ -308,7 +320,16 @@ function main() {
         measuredWeekday: schedule[school.id]?.weekday ?? null,
         schoolRank: i + 1,
         // 직선 스프린트 구간 기록(5m·27m)과 55m 최종 기록, 악력
-        records: { split5: p.m5, split27: p.m27, sprint: p.m55, grip: gripMeasured ? p.grip : null },
+        records: {
+          split5: p.m5,
+          split27: p.m27,
+          sprint: p.m55,
+          grip: gripMeasured ? p.grip : null,
+          // 55M 베이스러닝: 1루 누적·2루 도착 기록
+          base1: validBase(p) ? p.b1 : null,
+          base2: validBase(p) ? p.b2 : null,
+        },
+        ...(validBase(p) ? { baseRank: baseRankOf.get(p), baseCount } : {}),
       }),
     );
   }
@@ -318,7 +339,7 @@ function main() {
   const rankings = {};
   for (const b of RANK_BOARDS) {
     const list = measured
-      .filter((p) => p[b.field] != null)
+      .filter((p) => p[b.field] != null && (b.key !== 'baserun' || validBase(p)))
       .sort((a, c) => (a[b.field] - c[b.field]) * (b.lower ? 1 : -1) || a.name.localeCompare(c.name, 'ko'));
     let prevValue = null;
     let rank = 0;

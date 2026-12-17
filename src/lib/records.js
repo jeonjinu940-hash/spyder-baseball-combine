@@ -41,11 +41,10 @@ export const SPRINT_COLUMNS = [
   { key: 'sprint', label: '55M', title: '55M 기록' },
 ];
 
-// 실시간 순위 보드 — lower: 작을수록 좋음(시간), 클수록 좋음(악력)
+// 실시간 순위 보드 — lower: 작을수록 좋음(시간), 클수록 좋음(악력). (2026-12-17) 27M·5M 구간 → 55M 베이스러닝(2루 기록)
 export const RANK_BOARDS = [
   { key: 'sprint', label: '55M 직선 스프린트', short: '55M', unit: '초', lower: true },
-  { key: 'split27', label: '27M 구간', short: '27M', unit: '초', lower: true },
-  { key: 'split5', label: '5M 구간', short: '5M', unit: '초', lower: true },
+  { key: 'baserun', label: '55M 베이스러닝', short: '베이스러닝', unit: '초', lower: true },
   { key: 'grip', label: '악력', short: '악력', unit: 'kg', lower: false },
 ];
 

@@ -6,6 +6,7 @@ import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
 import PageBanner from '../components/PageBanner.jsx';
 import { trackLookup, trackReportPdf } from '../lib/analytics.js';
 import PerformanceReport from '../components/PerformanceReport.jsx';
+import BaserunCard from '../components/BaserunCard.jsx';
 import ReportDocument from '../components/ReportDocument.jsx';
 
 // 나의 기록 보기: 이름 + 스파이더 온라인몰 아이디가 일치하는 본인 기록만 표시 (전체 측정 선수 대상)
@@ -164,33 +165,8 @@ function MyRecordCard({ r, onReset }) {
             </div>
           </section>
         )}
-        {base2 != null && (
-          <section className="glass card glass-hover record-card-detail">
-            <p className="eyebrow">홈 → 1루 → 2루 (베이스러닝 거리 55M)</p>
-            <h2 className="card-title" style={{ fontSize: 24, marginTop: 8 }}>55M 베이스러닝</h2>
-            <div className="trial-grid split-grid base-grid">
-              <div>
-                <small>1루 구간</small>
-                <div className={`v${typeof r.records.base1 !== 'number' ? ' empty' : ''}`}>
-                  {formatTime(r.records.base1)}
-                  {typeof r.records.base1 === 'number' && <span className="u">{RECORD_UNIT}</span>}
-                </div>
-              </div>
-              <div className="final">
-                <small>2루 기록</small>
-                <div className="v">
-                  {formatTime(base2)}
-                  <span className="u">{RECORD_UNIT}</span>
-                </div>
-              </div>
-            </div>
-            {r.baseRank && (
-              <p className="muted small base-rank num">
-                베이스러닝 전체 <b>{r.baseRank}위</b> / {r.baseCount}명
-              </p>
-            )}
-          </section>
-        )}
+        {base2 != null && <BaserunCard base1={r.records.base1} base2={base2} rank={r.baseRank} count={r.baseCount} />}
+
       </div>
 
       <div className="notice notice-compact mt-24">

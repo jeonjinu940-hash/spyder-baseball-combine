@@ -119,7 +119,7 @@ export default function Rankings() {
           <span>
             순위는 전체 측정 선수 기준이며, 같은 기록은 같은 순위로 표시합니다. 학교별 상위 5명(55M 기준) 선수만 이름을 누르면 상세 기록을 볼 수 있습니다.
             {board.key === 'grip' ? ' 악력은 덕수고 측정부터 실시해 측정한 학교 선수만 포함됩니다.' : ''}
-            {board.key !== 'sprint' && board.key !== 'grip' ? ` ${board.short}는 55M 직선 스프린트 중 해당 지점 통과 기록입니다.` : ''}
+            {board.key === 'baserun' ? ' 베이스러닝은 홈 → 1루 → 2루(55M) 2루 도착 기록 기준입니다.' : ''}
           </span>
         </div>
       </section>
