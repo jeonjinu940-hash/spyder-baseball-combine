@@ -74,6 +74,7 @@ export default function MyRecords() {
 function MyRecordCard({ r, onReset }) {
   const grip = typeof r.records.grip === 'number' ? r.records.grip : null;
   const base2 = typeof r.records.base2 === 'number' ? r.records.base2 : null;
+  const hasSprint = SPRINT_COLUMNS.some((c) => typeof r.records[c.key] === 'number');
   // PDF: 누르면 A4 리포트 문서(ReportDocument)를 화면 밖에 잠깐 그려 캡처한 뒤 지운다
   const docRef = useRef(null);
   const runheadRef = useRef(null);
@@ -131,7 +132,8 @@ function MyRecordCard({ r, onReset }) {
         </div>
       </header>
 
-      <div className={`event-grid player-records mt-24${grip != null ? ' with-grip' : ''}`}>
+      <div className={`event-grid player-records mt-24${grip != null && hasSprint ? ' with-grip' : ''}`}>
+        {hasSprint && (
         <section className="glass card glass-hover record-card-detail">
           <p className="eyebrow">홈 → 1루 → 외야 (직선 거리 55M)</p>
           <h2 className="card-title" style={{ fontSize: 24, marginTop: 8 }}>55M 직선 스프린트</h2>
@@ -150,6 +152,7 @@ function MyRecordCard({ r, onReset }) {
             })}
           </div>
         </section>
+        )}
         {grip != null && (
           <section className="glass card glass-hover record-card-detail">
             <p className="eyebrow">Grip Strength</p>

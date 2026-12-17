@@ -2527,7 +2527,8 @@ a.shop-card:focus-visible .shop-go {
 }
 
 /* 선수 상세: 55M 카드 안 구간 기록 3칸 */
-.player-records {
+/* (2026-12-17) 종목 조합과 무관하게 정렬: 한 장이면 전체 폭, 스프린트+악력은 2:1, 베이스러닝은 항상 다음 줄 전체 폭 */
+.event-grid.player-records {
   grid-template-columns: 1fr;
 }
 .player-records.with-grip {
