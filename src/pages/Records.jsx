@@ -35,6 +35,7 @@ export default function Records() {
   const province = params.get('region') ?? '';
   const position = params.get('position') ?? '';
   const school = params.get('school') ?? '';
+  const grade = params.get('grade') ?? '';
   const sort = SORTS.some((s) => s.key === params.get('sort')) ? params.get('sort') : 'fastest';
 
   const update = (key, value) => {
@@ -46,7 +47,7 @@ export default function Records() {
     if (key !== 'q' && value) trackFilter(key, value);
   };
 
-  useEffect(() => setLimit(PAGE), [q, province, position, school, sort]);
+  useEffect(() => setLimit(PAGE), [q, province, position, school, grade, sort]);
 
   // 검색 1회 = 입력을 1.5초 멈춘 시점. 검색어 원문은 기록하지 않고,
   // 2글자 이상이고 공개된 선수 1~3명과 이름이 맞을 때만 그 선수(이름 · 학교, 사이트에 공개된 정보)를 '선수 검색'으로 기록
@@ -64,21 +65,23 @@ export default function Records() {
 
   const provinces = useMemo(() => [...new Set(schools.map((s) => s.province))], [schools]);
   const positions = useMemo(() => [...new Set(players.map((p) => p.position).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')), [players]);
+  // (2026-12-17) 학년 필터 — 공개 선수에 있는 학년만
+  const grades = useMemo(() => [...new Set(players.map((p) => String(p.grade ?? '')).filter((g) => /^[1-3]$/.test(g)))].sort(), [players]);
   const schoolOptions = useMemo(
     () => schools.filter((s) => !province || s.province === province).sort((a, b) => a.name.localeCompare(b.name, 'ko')),
     [schools, province],
   );
 
   const results = useMemo(() => {
-    const filtered = filterPlayers(players, { q, province, position, school }, schoolsById);
+    const filtered = filterPlayers(players, { q, province, position, school, grade }, schoolsById);
     return sortPlayers(filtered, sort, RECORD_EVENTS.map((e) => e.key), schoolsById);
-  }, [players, q, province, position, school, sort, schoolsById]);
+  }, [players, q, province, position, school, grade, sort, schoolsById]);
 
-  const activeFilters = Boolean(q || province || position || school);
+  const activeFilters = Boolean(q || province || position || school || grade);
 
   return (
     <>
-      <PageBanner title="선수 기록" short="55M 직선 스프린트 기록 검색">55M 직선 스프린트 기록 | 이름 검색과 지역·학교·포지션 필터를 함께 사용할 수 있습니다.</PageBanner>
+      <PageBanner title="선수 기록" short="55M 직선 스프린트 기록 검색">55M 직선 스프린트 기록 | 이름 검색과 지역·학교·학년·포지션 필터를 함께 사용할 수 있습니다.</PageBanner>
       <section className="container records-top">
         <UpdatedAt />
       </section>
@@ -92,11 +95,12 @@ export default function Records() {
           placeholder="선수명으로 검색"
         />
 
-        {/* 모바일: 지역·학교·포지션 선택 카드 (휴대폰 기본 선택창) — PC 는 아래 칩 필터 */}
+        {/* 모바일: 지역·학교·학년·포지션 선택 카드 (휴대폰 기본 선택창) — PC 는 아래 칩 필터 */}
         <div className="pick" role="group" aria-label="기록 필터">
           {[
             { k: 'region', label: '지역', value: province, all: '전체', opts: provinces.map((v) => [v, provinceLabel(v)]) },
             { k: 'school', label: '학교', value: school, all: '전체 학교', opts: schoolOptions.map((s) => [s.id, s.name]) },
+            { k: 'grade', label: '학년', value: grade, all: '전체', opts: grades.map((v) => [v, `${v}학년`]) },
             { k: 'position', label: '포지션', value: position, all: '전체', opts: positions.map((v) => [v, v]) },
           ].map((row) => {
             const cur = row.opts.find(([v]) => v === row.value);
@@ -138,6 +142,15 @@ export default function Records() {
                   <option key={s.id} value={s.id}>{s.name}</option>
                 ))}
               </select>
+            </div>
+          </div>
+          <div className="filter-row">
+            <span className="filter-label" id="f-grade">학년</span>
+            <div className="chips scroll-x" role="group" aria-labelledby="f-grade">
+              <Chip pressed={!grade} onClick={() => update('grade', '')}>전체</Chip>
+              {grades.map((g) => (
+                <Chip key={g} pressed={grade === g} onClick={() => update('grade', grade === g ? '' : g)}>{g}학년</Chip>
+              ))}
             </div>
           </div>
           <div className="filter-row">
@@ -198,7 +211,7 @@ export default function Records() {
         ) : !activeFilters ? (
           // 검색 전에는 목록을 보여주지 않음 — 선수명 검색 또는 지역·학교·포지션 선택 시 표시
           <EmptyState title="선수명을 검색해 주세요" icon="⌕">
-            선수명을 입력하거나 지역·학교·포지션을 선택하면 기록이 표시됩니다.
+            선수명을 입력하거나 지역·학교·학년·포지션을 선택하면 기록이 표시됩니다.
           </EmptyState>
         ) : !results.length ? (
           <EmptyState

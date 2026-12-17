@@ -11,10 +11,6 @@ const SEGMENTS = [
 ];
 // 55M 베이스러닝 (홈→1루→2루, 엑셀 1루·2루 = 누적 시간). 베이스 간 27.43m
 const BASE_DIST = 27.43;
-const BASE_SEGMENTS = [
-  { key: 'b1', label: '홈→1루', name: '베이스러닝 홈→1루' },
-  { key: 'b2', label: '1루→2루', name: '베이스러닝 1루→2루' },
-];
 const TURN_MIN = -0.5; // 2루 기록 − 55M 직선 기록(초). 범위 밖이면 측정 오류로 보고 제외
 const TURN_MAX = 3;
 const TOP_N = 10;
@@ -70,15 +66,45 @@ const median = (a) => {
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
-// 상위 10% 기준값 = 내림차순으로 ceil(N × 10%)번째 선수의 기록 (경계값)
-const top10pctLine = (a) => [...a].sort((x, y) => y - x)[Math.max(0, Math.ceil(a.length * 0.1) - 1)];
 const level = (n) => (n >= N_OK ? 'ok' : n >= N_REF ? 'ref' : 'limited');
 
+// (2026-12-17) 비교 집단별 위치 — 악력·55M 스프린트·베이스러닝(2루) 공용
+// 전체 측정 선수 / 같은 학년 / 같은 포지션 / 같은 학년·포지션. lower = 작을수록 좋음(시간)
+function compareGroups(p, value, pool, getV, { lower = false, d = 1 } = {}) {
+  if (value == null) return [];
+  const rd = d === 1 ? r1 : r3;
+  const grade = gradeOf(p.grade);
+  const pos = p.position || null;
+  const defs = [
+    { key: 'all', label: '전체 측정 선수', filter: () => true },
+    { key: 'grade', label: grade ? `${grade}학년` : '동일 학년', filter: (q) => grade && gradeOf(q.grade) === grade, missing: !grade && '학년 정보 없음' },
+    { key: 'position', label: pos ?? '동일 포지션', filter: (q) => pos && q.position === pos, missing: !pos && '포지션 정보 없음' },
+    { key: 'gradePos', label: grade && pos ? `${grade}학년 · ${pos}` : '동일 학년·포지션', filter: (q) => grade && pos && gradeOf(q.grade) === grade && q.position === pos, missing: (!grade || !pos) && '학년·포지션 정보 없음' },
+  ];
+  return defs.map((def) => {
+    if (def.missing) return { key: def.key, label: def.label, n: 0, level: 'limited', reason: def.missing };
+    const vals = pool.filter(def.filter).map(getV);
+    const st = lower ? standingLow(value, vals) : standing(value, vals);
+    const med = median(vals);
+    const best = [...vals].sort((a, b) => (lower ? a - b : b - a));
+    const line = best[Math.max(0, Math.ceil(vals.length * 0.1) - 1)]; // 상위 10% 기준값(경계)
+    const lv = level(vals.length);
+    const top10 = best.slice(0, TOP_N);
+    return {
+      key: def.key, label: def.label, n: vals.length, level: lv,
+      median: rd(med), top10pct: rd(line),
+      diffMedian: rd(value - med), diffTop10pct: rd(value - line), // 시간은 − 가 더 빠름
+      pct: lv === 'limited' ? null : st.pct,
+      rank: st.rank,
+      ...(def.key === 'all' && top10.length ? { top10Avg: rd(top10.reduce((a, b) => a + b, 0) / top10.length), diffTop10Avg: rd(value - top10.reduce((a, b) => a + b, 0) / top10.length) } : {}),
+    };
+  });
+}
 const TIPS = {
   s1: ['출발 자세에서 첫 2~3보를 낮고 강하게 밀어내는 스타트 드릴(폴링 스타트, 벽 드릴)', '짧은 거리(5~10m) 반복 스프린트로 반응·초기 가속 연습', '하체 순발력(박스 점프, 메디신볼 던지기) 보강'],
   s2: ['5~30m 가속 구간에서 상체 각도를 점진적으로 세우는 자세 전환 연습', '썰매 끌기·언덕 달리기 같은 저항 가속 훈련', '보폭과 보빈도를 함께 늘리는 마크 러닝(콘 간격 달리기)'],
   s3: ['플라잉 스프린트(20m 가속 후 20~30m 전력)로 최고 속도 구간 감각 익히기', '팔치기·상체 이완을 유지하는 최고 속도 유지 연습', '60~80m 반복 질주로 속도 지구력 보강'],
-  b1: ['타격 자세에서 출발해 첫 3보를 1루 방향으로 곧게 내딛는 스타트 연습', '홈→1루 전력 질주 반복(1루 직전에서 속도를 줄이지 않기)', '1루 3~4m 앞에서 라운딩을 준비하는 진입 각도 연습'],
+  b1: ['타격 자세에서 출발해 첫 3보를 1루 방향으로 곧게 내딛는 스타트 연습', '1루까지 전력 질주 반복(1루 직전에서 속도를 줄이지 않기)', '1루 3~4m 앞에서 라운딩을 준비하는 진입 각도 연습'],
   b2: ['1루 앞에서 바깥으로 살짝 벌렸다가 베이스 안쪽 모서리를 밟는 라운딩 연습', '콘 곡선 달리기로 몸을 안쪽으로 기울이며 속도를 유지하는 감각 익히기', '베이스를 밟은 뒤 첫 3보를 2루 방향으로 곧게 재가속하는 연습'],
 };
 
@@ -118,8 +144,6 @@ export function buildPerformanceReports(measured, { order }) {
   /* ── 악력 모집단 ── */
   const gripPlayers = measured.filter((p) => num(p.grip) != null);
   const gripAll = gripPlayers.map((p) => p.grip);
-  const top10Grip = [...gripAll].sort((a, b) => b - a).slice(0, TOP_N);
-  const top10GripAvg = top10Grip.length ? top10Grip.reduce((a, b) => a + b, 0) / top10Grip.length : null;
 
   /* ── 베이스러닝 모집단 (2루 기록 기준 TOP 10) ── */
   const bs = new Map(measured.map((p) => [p, baseSplits(p)]));
@@ -127,11 +151,15 @@ export function buildPerformanceReports(measured, { order }) {
   const baseTop = runners.slice(0, TOP_N);
   const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
   const baseVals = Object.fromEntries(['b1', 'b2', 'total', 'turn'].map((k) => [k, runners.map((p) => bs.get(p)[k]).filter((x) => x != null)]));
+  // 2루 기록 비교 집단 = 실시간 순위·선수 상세와 같은 기준(2루 기록이 있고 1루 < 2루)
+  const basePool = measured.filter((p) => num(p.b2) != null && (num(p.b1) == null || p.b1 < p.b2));
+  const baseOrder = [...basePool].sort((a, b) => a.b2 - b.b2);
+  const baseTop10 = baseOrder.slice(0, TOP_N);
   const baseTopAvg = Object.fromEntries(['b1', 'b2', 'total', 'turn'].map((k) => [k, avg(baseTop.map((p) => bs.get(p)[k]).filter((x) => x != null))]));
 
   const reports = new Map();
   for (const p of measured) reports.set(p, buildOne(p));
-  return { reports, summary: { sprinters: sprinters.length, gripN: gripAll.length, top10: topAvg, runners: runners.length, baseTop10: baseTopAvg } };
+  return { reports, summary: { sprinters: sprinters.length, gripN: gripAll.length, top10: topAvg, runners: basePool.length, baseTop10: baseTopAvg } };
 
   function buildOne(p) {
     const name = p.name;
@@ -160,8 +188,10 @@ export function buildPerformanceReports(measured, { order }) {
     valid.forEach((s) => (s.share = lossSum > 0 ? Math.round((Math.max(0, s.timeGap) / lossSum) * 100) : 0));
     const sprintOk = valid.length > 0;
     const inTop10 = top.includes(p);
-    const sprint = { available: sprintOk, segments: segs, totalGap: sprintOk ? r3(valid.reduce((a, s) => a + s.timeGap, 0)) : null, inTop10, population: sprinters.length };
+    const sprintGroups = compareGroups(p, num(p.m55), sprinters, (q) => q.m55, { lower: true, d: 3 });
+    const sprint = { available: sprintOk, groups: sprintGroups, segments: segs, totalGap: sprintOk ? r3(valid.reduce((a, s) => a + s.timeGap, 0)) : null, inTop10, population: sprinters.length };
     if (!sprintOk) sprint.reason = num(p.m55) == null ? '스프린트 측정 기록이 없어 구간 분석을 할 수 없습니다.' : '유효한 구간 기록이 없어 구간 분석을 할 수 없습니다.';
+    sprint.groupText = timeGroupText(sprintGroups, '55M 기록');
     sprint.text = sprintOk ? sprintText(segs, valid, inTop10, lossSum) : [];
 
     /* ─────────── BASERUNNING (55M 홈→1루→2루) ─────────── */
@@ -180,52 +210,30 @@ export function buildPerformanceReports(measured, { order }) {
       };
     };
     let baserun;
-    if (!myB) {
+    const inBasePool = basePool.includes(p);
+    if (!inBasePool) {
       baserun = {
-        available: false, population: runners.length,
-        reason: num(p.b2) == null ? '베이스러닝 측정 기록이 없어 베이스러닝 분석을 할 수 없습니다.' : '베이스러닝 구간 기록을 확인할 수 없어 분석에서 제외했습니다.',
+        available: false, population: basePool.length,
+        reason: num(p.b2) == null ? '베이스러닝 측정 기록이 없어 베이스러닝 분석을 할 수 없습니다.' : '베이스러닝 기록을 확인할 수 없어 분석에서 제외했습니다.',
         text: [],
       };
     } else {
-      const bsegs = BASE_SEGMENTS.map((s) => baseRow(s.key, s.label));
-      const loss = bsegs.reduce((a, s) => a + Math.max(0, s.diff ?? 0), 0);
-      bsegs.forEach((s) => (s.share = loss > 0 ? Math.round((Math.max(0, s.diff ?? 0) / loss) * 100) : 0));
+      // (2026-12-17) 홈→1루·1루→2루 구간은 리포트에서 제외 — 2루 기록을 비교 집단별 상위 %로
+      const bGroups = compareGroups(p, p.b2, basePool, (q) => q.b2, { lower: true, d: 3 });
+      const all = bGroups[0];
       baserun = {
-        available: true, population: runners.length, inTop10: baseTop.includes(p),
-        total: baseRow('total', '2루 기록'),
-        segments: bsegs,
-        turn: baseRow('turn', '직선 55M 대비'),
+        available: true, population: basePool.length, inTop10: baseTop10.includes(p),
+        groups: bGroups,
+        total: { key: 'total', label: '2루 기록', pct: all.pct, rank: all.rank, n: all.n, diff: all.diffTop10Avg ?? null },
+        turn: myB ? baseRow('turn', '직선 55M 대비') : null,
       };
+      baserun.groupText = timeGroupText(bGroups, '2루 기록');
       baserun.text = baserunText(baserun);
     }
 
     /* ─────────── 02 GRIP ─────────── */
     const g = num(p.grip);
-    const grade = gradeOf(p.grade);
-    const pos = p.position || null;
-    const groupDefs = [
-      { key: 'all', label: '전체 측정 선수', filter: () => true },
-      { key: 'grade', label: grade ? `${grade}학년` : '동일 학년', filter: (q) => grade && gradeOf(q.grade) === grade, missing: !grade && '학년 정보 없음' },
-      { key: 'position', label: pos ?? '동일 포지션', filter: (q) => pos && q.position === pos, missing: !pos && '포지션 정보 없음' },
-      { key: 'gradePos', label: grade && pos ? `${grade}학년 · ${pos}` : '동일 학년·포지션', filter: (q) => grade && pos && gradeOf(q.grade) === grade && q.position === pos, missing: (!grade || !pos) && '학년·포지션 정보 없음' },
-    ];
-    const groups = g == null ? [] : groupDefs.map((d) => {
-      if (d.missing) return { key: d.key, label: d.label, n: 0, level: 'limited', reason: d.missing };
-      const vals = gripPlayers.filter(d.filter).map((q) => q.grip);
-      const st = standing(g, vals);
-      const med = median(vals);
-      const line = top10pctLine(vals);
-      const lv = level(vals.length);
-      return {
-        key: d.key, label: d.label, n: vals.length, level: lv,
-        median: r1(med), top10pct: r1(line),
-        diffMedian: r1(g - med), diffTop10pct: r1(g - line),
-        pct: lv === 'limited' ? null : st.pct,
-        rank: st.rank,
-        ...(d.key === 'all' && top10GripAvg != null ? { top10Avg: r1(top10GripAvg), diffTop10Avg: r1(g - top10GripAvg) } : {}),
-      };
-    });
-    const grip = { available: g != null, groups, population: gripAll.length };
+    const groups = compareGroups(p, g, gripPlayers, (q) => q.grip, { lower: false, d: 1 });    const grip = { available: g != null, groups, population: gripAll.length };
     if (g == null) grip.reason = '악력 측정 기록이 없어 악력 분석을 할 수 없습니다.';
     grip.text = g != null ? gripText(groups) : [];
 
@@ -244,9 +252,9 @@ export function buildPerformanceReports(measured, { order }) {
     const priority = priorityItems(valid, lossSum, groups, baserun);
 
     /* ─────────── 05 VERDICT ─────────── */
-    const verdict = verdictText({ valid, lossSum, inTop10, groups, metrics, sprintOk, hasGrip: g != null, baserun });
+    const verdict = verdictText({ valid, lossSum, inTop10, groups, metrics, sprintOk, hasGrip: g != null, baserun, sprintGroups });
 
-    return { v: 2, generatedFrom: 'stats', sprint, baserun, grip, strength, priority, verdict };
+    return { v: 3, generatedFrom: 'stats', sprint, baserun, grip, strength, priority, verdict };
   }
 
   /* ───────── 문장 만들기 (계산 결과만 사용) ───────── */
@@ -288,29 +296,32 @@ export function buildPerformanceReports(measured, { order }) {
     return out;
   }
 
-  function baserunText(b) {
+  // 시간 기록(55M·2루) 비교 집단 문장 — 작을수록 좋음
+  function timeGroupText(groups, noun) {
     const out = [];
+    const all = groups[0];
+    if (!all || all.reason) return out;
     const band = (pct) => (pct >= 90 ? '최상위권' : pct >= 75 ? '상위권' : pct >= 50 ? '중상위권' : pct >= 25 ? '중하위권' : '하위권');
-    const t = b.total;
-    const [s1, s2] = b.segments;
-    if (t.pct != null) out.push(`2루 기록은 베이스러닝 측정 선수 ${t.n}명 중 ${t.rank}위(${topPct(t)})로 ${band(t.pct)}에 해당합니다.`);
-    if (b.inTop10) out.push('2루 기록 기준 베이스러닝 TOP 10에 포함된 선수로, TOP 10 평균은 본인 기록도 포함된 값입니다.');
-    if (t.diff != null && t.diff > 0.005) {
-      const parts = b.segments.map((s) => `${s.label} ${s.diff > 0 ? `+${s.diff.toFixed(2)}` : signed(s.diff, 2)}초`).join(' · ');
-      out.push(`TOP 10 평균보다 ${t.diff.toFixed(2)}초 늦었고, 구간별 차이는 ${parts}입니다.`);
-      const worse = [...b.segments].sort((x, y) => y.diff - x.diff)[0];
-      const better = b.segments.filter((s) => s.diff < 0);
-      if (better.length) out.push(`${better.map((s) => s.label).join('·')} 구간은 TOP 10 평균보다 빨라 강점으로 볼 수 있습니다.`);
-      else out.push(`늦어진 시간의 ${worse.share}%가 ${worse.label} 구간에서 생겼습니다.`);
-    } else if (t.diff != null) {
-      const slow = b.segments.filter((s) => s.diff > 0.005);
-      out.push(`TOP 10 평균과 같거나 더 빠른 2루 기록입니다.${slow.length ? ` 다만 ${slow.map((s) => `${s.label} 구간은 TOP 10 평균보다 ${s.diff.toFixed(2)}초 늦었습니다`).join(', ')}.` : ''}`);
+    const vsMed = (d) => (Math.abs(d) < 0.0005 ? '중앙값과 같은 수준' : d < 0 ? `중앙값보다 ${Math.abs(d).toFixed(2)}초 빠르고` : `중앙값보다 ${d.toFixed(2)}초 느리고`);
+    if (all.pct != null) out.push(`${josa(noun, '은', '는')} 전체 측정 선수 ${all.n}명 중 ${all.rank}위(${topPct(all)})로 ${band(all.pct)}에 해당합니다.`);
+    if (all.diffTop10pct <= 0) out.push('전체 상위 10% 기준 안에 드는 기록으로, 확실한 강점입니다.');
+    else out.push(`전체 상위 10% 기준까지는 ${all.diffTop10pct.toFixed(2)}초 차이가 있습니다.`);
+    for (const k of ['grade', 'position', 'gradePos']) {
+      const gr = groups.find((x) => x.key === k);
+      if (!gr || gr.reason) continue;
+      if (gr.level === 'limited') {
+        out.push(`${gr.label} 그룹은 비교 가능한 선수가 ${gr.n}명뿐이라 순위·상위 %는 표시하지 않고 참고 정보로만 봅니다.`);
+        continue;
+      }
+      const rel = vsMed(gr.diffMedian);
+      out.push(`${gr.label} ${gr.n}명 기준으로는 ${rel}${rel.endsWith('수준') ? '이고' : ''} ${topPct(gr)}${gr.level === 'ref' ? '(표본이 적어 참고용)' : ''}입니다.`);
     }
-    if (s1.pct != null && s2.pct != null) {
-      const gap = s2.pct - s1.pct;
-      const rel = Math.abs(gap) < 15 ? '두 구간이 비슷한 수준입니다' : gap < 0 ? '1루를 돈 뒤 구간이 상대적으로 약합니다' : '1루를 돈 뒤 구간이 상대적으로 강합니다';
-      out.push(`구간별로는 홈→1루 ${topPct(s1)}, 1루→2루 ${topPct(s2)}로 ${rel}. 1루→2루 구간에는 1루 베이스를 도는 동작이 포함됩니다.`);
-    }
+    return out;
+  }
+
+  function baserunText(b) {
+    const out = [...b.groupText];
+    if (b.inTop10) out.push('2루 기록 기준 베이스러닝 TOP 10에 포함된 선수입니다.');
     const tr = b.turn;
     if (tr) {
       const how = tr.player >= 0 ? `${tr.player.toFixed(2)}초 더 걸렸습니다` : `${Math.abs(tr.player).toFixed(2)}초 덜 걸렸습니다`;
@@ -319,7 +330,6 @@ export function buildPerformanceReports(measured, { order }) {
     } else out.push('직선 55M 기록이 없어 1루 회전 효율(직선 대비 시간 차이)은 비교하지 않았습니다.');
     return out;
   }
-
   function gripText(groups) {
     const out = [];
     const all = groups[0];
@@ -394,17 +404,18 @@ export function buildPerformanceReports(measured, { order }) {
     }
     if (baserun?.available && baserun.total.pct != null) {
       const t = baserun.total;
-      const behindB = baserun.segments.filter((s) => s.diff > 0.005).sort((a, b) => b.diff - a.diff);
-      if (t.pct < 60 && behindB.length) {
-        const w = behindB[0];
+      const ref = baserun.groups.find((x) => x.key === 'grade' && x.pct != null) ?? baserun.groups[0];
+      if (t.pct < 60) {
         const turnWeak = baserun.turn && baserun.turn.pct < 40;
+        const gap = ref.diffMedian > 0 ? ref.diffMedian : Math.max(0.01, ref.diffTop10pct);
+        const goal = ref.diffMedian > 0 ? `${ref.label} 중앙값까지 약 ${gap.toFixed(2)}초 단축` : `${ref.label} 상위 10% 기준까지 약 ${gap.toFixed(2)}초 단축`;
         items.push({
           score: t.pct,
           area: 'baserun',
-          title: w.key === 'b2' ? '베이스러닝 1루 회전·재가속 개선' : '베이스러닝 홈→1루 가속 개선',
-          text: `2루 기록이 TOP 10 평균보다 ${t.diff.toFixed(2)}초 늦고, 그중 ${w.share}%가 ${w.label} 구간에서 생겼습니다.${turnWeak && w.key === 'b2' ? ' 직선 55M보다 늘어난 시간도 큰 편이라 1루 라운딩 동작을 먼저 점검합니다.' : ''}`,
-          tips: TIPS[w.key],
-          target: `다음 측정 목표: ${w.label} 구간 약 ${Math.max(0.01, w.diff / 2).toFixed(2)}초 단축 (TOP 10 평균과의 격차 절반)`,
+          title: turnWeak ? '베이스러닝 1루 회전·재가속 개선' : '베이스러닝 기록 단축',
+          text: `2루 기록이 ${ref.label} 비교에서 ${ref.diffMedian > 0 ? '중앙값보다 느려' : '중앙값보다는 빠르지만 상위권과 차이가 있어'} 개선 여지가 있습니다.${turnWeak ? ' 직선 55M보다 늘어난 시간이 큰 편이라 1루 라운딩 동작을 먼저 점검합니다.' : ''}`,
+          tips: turnWeak ? TIPS.b2 : [TIPS.b1[0], TIPS.b1[1], TIPS.b2[0]],
+          target: `다음 측정 목표: 2루 기록 ${goal}`,
         });
       } else {
         items.push({
@@ -416,12 +427,11 @@ export function buildPerformanceReports(measured, { order }) {
           target: '다음 측정 목표: 2루 기록 현재 순위권 유지',
         });
       }
-    }
-    items.sort((a, b) => a.score - b.score);
+    }    items.sort((a, b) => a.score - b.score);
     return { items, note: '측정 데이터만으로 부상 위험·기술적 결함·경기력을 진단하지 않습니다. 훈련 방향은 참고용이며 지도자와 상의해 적용하세요.' };
   }
 
-  function verdictText({ valid, lossSum, inTop10, groups, metrics, sprintOk, hasGrip, baserun }) {
+  function verdictText({ valid, lossSum, inTop10, groups, metrics, sprintOk, hasGrip, baserun, sprintGroups }) {
     const out = [];
     const best = metrics[0];
     const behind = valid.filter((s) => s.timeGap > 0.005).sort((a, b) => b.timeGap - a.timeGap);
@@ -429,15 +439,15 @@ export function buildPerformanceReports(measured, { order }) {
     else if (best && best.pct >= 60) out.push(`${josa(best.label, '이', '가')} 전체 평균보다 앞서는 상대적 강점입니다${inTop10 ? '(55M 전체 TOP 10)' : ''}.`);
     else if (inTop10) out.push('55M 기록 전체 TOP 10에 든 스프린트형 선수입니다.');
     else if (best) out.push(`측정 지표 가운데 ${josa(best.label, '이', '가')} 상대적으로 가장 경쟁력 있는 항목입니다.`);
+    const sg = sprintGroups.filter((x) => x.pct != null).map((x) => `${x.label} ${topPct(x)}`);
+    if (sg.length) out.push(`55M 스프린트 기록은 ${sg.join(', ')}입니다.`);
     if (sprintOk) {
       if (behind.length) out.push(`스프린트는 ${behind[0].label} 구간에서 TOP 10과의 격차가 가장 크게 벌어져, 이 구간이 기록 단축의 핵심입니다.`);
       else out.push('스프린트는 전 구간에서 TOP 10 평균 이상의 속도를 보여 구간별 약점이 드러나지 않았습니다.');
     } else out.push('스프린트 구간 기록이 없어 스프린트 특성은 판단을 유보합니다.');
     if (baserun?.available && baserun.total.pct != null) {
-      const worse = baserun.segments.filter((s) => s.diff > 0.005).sort((a, b) => b.diff - a.diff)[0];
-      const head = `베이스러닝은 2루 기록 ${topPct(baserun.total)}${baserun.inTop10 ? '(베이스러닝 TOP 10)' : ''}`;
-      if (baserun.total.diff <= 0.005) out.push(`${head}이며, TOP 10 평균과 같거나 더 빠른 기록입니다.`);
-      else out.push(`${head}이며, ${worse.label} 구간에서 TOP 10과의 차이가 가장 큽니다.`);
+      const parts = baserun.groups.filter((x) => x.pct != null).map((x) => `${x.label} ${topPct(x)}`);
+      out.push(`베이스러닝 2루 기록은 ${parts.join(', ')}입니다${baserun.inTop10 ? '(베이스러닝 TOP 10)' : ''}.`);
     }
     if (hasGrip) {
       const parts = groups.filter((x) => x.pct != null).map((x) => `${x.label} ${topPct(x)}`);

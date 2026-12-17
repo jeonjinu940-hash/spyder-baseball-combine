@@ -180,46 +180,40 @@ function RunStrip({ row, name, unit = '초', sign = false }) {
   );
 }
 
-function Baserun({ b, name }) {
-  const rows = [b.total, ...b.segments];
+// (2026-12-17) 2루 기록은 비교 집단 카드로, 여기서는 1루 회전 손실(2루 기록 − 직선 55M)만 분포로 표시
+function TurnStrip({ turn, name }) {
   return (
-    <div className="air-chart">
-      <div data-pdf-block>
+    <div className="air-chart" data-pdf-block>
       <div className="air-legend" aria-hidden="true">
         <span><i className="lg-dot" />{name}</span>
         <span><i className="lg-tick" />베이스러닝 TOP 10 평균</span>
         <span><i className="lg-med" />중앙값</span>
       </div>
       <div className="air-runs">
-        {rows.map((r) => (
-          <RunStrip key={r.key} row={r} name={name} />
-        ))}
-        {b.turn && <RunStrip row={{ ...b.turn, label: '1루 회전 손실 (2루 기록 − 직선 55M)' }} name={name} sign />}
+        <RunStrip row={{ ...turn, label: '1루 회전 손실 (2루 기록 − 직선 55M)' }} name={name} sign />
       </div>
-      </div>
-      <table className="air-table num" data-pdf-block>
-        <caption className="sr-only">베이스러닝 구간 비교표</caption>
-        <thead>
-          <tr><th scope="col">구간</th><th scope="col">{name}</th><th scope="col">TOP 10 평균</th><th scope="col">차이</th><th scope="col">늦어진 비중</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((s) => (
-            <tr key={s.key}>
-              <th scope="row">{s.label}</th>
-              <td>{fmt(s.player)}초</td>
-              <td>{fmt(s.top10)}초</td>
-              <td className={s.diff < 0 ? 'up' : s.diff > 0 ? 'down' : undefined}>{s.diff != null ? signed(s.diff, 2) : '—'}</td>
-              <td>{s.key === 'total' ? '—' : s.diff > 0.005 ? `${s.share}%` : '없음'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
   );
 }
 
-/* ───── 03 악력 비교 집단 카드 ───── */
-function GripGroup({ g }) {
+function Groups({ groups, unit, d, lower }) {
+  return (
+    <>
+      <div className="air-groups" data-pdf-block>
+        {groups.map((g) => (
+          <GroupCard key={g.key} g={g} unit={unit} d={d} lower={lower} />
+        ))}
+      </div>
+      <p className="muted small air-legend-note" data-pdf-block>
+        ± 는 내 기록과의 차이{lower ? ' (− = 더 빠름, 예: 중앙값 −0.12 = 중앙값보다 0.12초 빠름)' : ' (예: 중앙값 +2.0 = 중앙값보다 2.0kg 높음)'}. 비교 인원 20명 미만은 참고, 10명 미만은 분석 제한.
+      </p>
+    </>
+  );
+}
+/* ───── 비교 집단 카드 (악력·55M 스프린트·베이스러닝 공용) ───── */
+// lower: 작을수록 좋음(시간) — 차이 색은 '좋은 쪽'이 up
+function GroupCard({ g, unit = 'kg', d = 1, lower = false }) {
+  const good = (x) => (lower ? x <= 0 : x >= 0);
   const badge = LEVEL[g.level];
   return (
     <div className={`air-group glass${g.level === 'limited' ? ' is-limited' : ''}`}>
@@ -250,9 +244,9 @@ function GripGroup({ g }) {
             </div>
           )}
           <dl className="air-stats num">
-            <div><dt>중앙값</dt><dd>{fmt(g.median, 1)}kg <em className={g.diffMedian >= 0 ? 'up' : 'down'}>{signed(g.diffMedian, 1)}</em></dd></div>
-            <div><dt>상위 10% 기준</dt><dd>{fmt(g.top10pct, 1)}kg <em className={g.diffTop10pct >= 0 ? 'up' : 'down'}>{signed(g.diffTop10pct, 1)}</em></dd></div>
-            {g.top10Avg != null && <div><dt>상위 10명 평균</dt><dd>{fmt(g.top10Avg, 1)}kg <em className={g.diffTop10Avg >= 0 ? 'up' : 'down'}>{signed(g.diffTop10Avg, 1)}</em></dd></div>}
+            <div><dt>중앙값</dt><dd>{fmt(g.median, d)}{unit} <em className={good(g.diffMedian) ? 'up' : 'down'}>{signed(g.diffMedian, d)}</em></dd></div>
+            <div><dt>상위 10% 기준</dt><dd>{fmt(g.top10pct, d)}{unit} <em className={good(g.diffTop10pct) ? 'up' : 'down'}>{signed(g.diffTop10pct, d)}</em></dd></div>
+            {g.top10Avg != null && <div><dt>상위 10명 평균</dt><dd>{fmt(g.top10Avg, d)}{unit} <em className={good(g.diffTop10Avg) ? 'up' : 'down'}>{signed(g.diffTop10Avg, d)}</em></dd></div>}
           </dl>
           {badge && <span className="air-badge">{badge}</span>}
         </>
@@ -314,14 +308,21 @@ export default function PerformanceReport({ report, name, onDownload, pdfState, 
 
       {/* 01 */}
       <div className="air-sec">
-        <SectionHead no={nos[0]} en="Sprint Performance Analysis" ko="구간별 속도 분석" />
+        <SectionHead no={nos[0]} en="55M Sprint Analysis" ko="55M 스프린트 분석" />
+        {sprint.groups?.length > 0 && (
+          <>
+            <Groups groups={sprint.groups} unit="초" d={3} lower />
+            <Notes lines={sprint.groupText} />
+          </>
+        )}
         {sprint.available ? (
           <>
+            <h4 className="air-subhead" data-pdf-block data-pdf-keep>구간별 속도 · 전체 55M TOP 10 평균 대비</h4>
             <SprintChart segments={sprint.segments} name={name} />
             <Notes lines={sprint.text} />
           </>
         ) : (
-          <p className="air-empty" data-pdf-block>{sprint.reason}</p>
+          !sprint.groups?.length && <p className="air-empty" data-pdf-block>{sprint.reason}</p>
         )}
       </div>
 
@@ -331,7 +332,8 @@ export default function PerformanceReport({ report, name, onDownload, pdfState, 
           <SectionHead no={nos[1]} en="Baserunning Analysis" ko="베이스러닝 분석" />
           {baserun.available ? (
             <>
-              <Baserun b={baserun} name={name} />
+              {baserun.groups && <Groups groups={baserun.groups} unit="초" d={3} lower />}
+              {baserun.turn && <TurnStrip turn={baserun.turn} name={name} />}
               <Notes lines={baserun.text} />
             </>
           ) : (
@@ -345,12 +347,7 @@ export default function PerformanceReport({ report, name, onDownload, pdfState, 
         <SectionHead no={nos[2]} en="Grip Strength Analysis" ko="악력 경쟁력 분석" />
         {grip.available ? (
           <>
-            <div className="air-groups" data-pdf-block>
-              {grip.groups.map((g) => (
-                <GripGroup key={g.key} g={g} />
-              ))}
-            </div>
-            <p className="muted small air-legend-note" data-pdf-block>± 는 내 기록과의 차이 (예: 중앙값 +2.0 = 중앙값보다 2.0kg 높음). 비교 인원 20명 미만은 참고, 10명 미만은 분석 제한.</p>
+            <Groups groups={grip.groups} unit="kg" d={1} />
             <Notes lines={grip.text} />
           </>
         ) : (

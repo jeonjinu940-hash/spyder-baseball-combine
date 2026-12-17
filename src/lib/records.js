@@ -86,7 +86,7 @@ export function hasEvent(player, eventKey) {
 }
 
 // 검색어는 선수명에서만 찾는다 (학교·지역·포지션은 필터로)
-export function filterPlayers(players, { q, province, position, event, school }, schoolsById) {
+export function filterPlayers(players, { q, province, position, event, school, grade }, schoolsById) {
   const needle = (q ?? '').replace(/\s+/g, '').toLowerCase();
   return players.filter((p) => {
     const s = schoolsById[p.schoolId];
@@ -94,6 +94,7 @@ export function filterPlayers(players, { q, province, position, event, school },
     if (province && s.province !== province) return false;
     if (school && p.schoolId !== school) return false;
     if (position && p.position !== position) return false;
+    if (grade && String(p.grade) !== grade) return false;
     if (event && !hasEvent(p, event)) return false;
     return true;
   });
