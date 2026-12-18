@@ -1018,13 +1018,7 @@ main:focus {
 .air-legend-note {
   margin-top: 12px;
 }
-/* (2026-12-17) 55M 스프린트 분석: 비교 집단 카드 아래 '구간별 속도' 소제목, 베이스러닝 1루 회전 손실 줄 간격 */
-.air-subhead {
-  margin: 28px 0 4px;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--text-2);
-}
+/* (2026-12-17) 비교 집단 카드 아래 문장·베이스러닝 1루 회전 손실 줄 간격 */
 .air-sec .air-groups + .air-legend-note + .air-notes,
 .air-sec .air-legend-note + .air-chart {
   margin-top: 16px;

@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 // AI PLAYER PERFORMANCE REPORT — 나의 기록 보기 아래 (명세: SPYDER_BASEBALL_COMBINE_AI_PERFORMANCE_REPORT_PRD.md)
 // 통계·문장은 기록 반영(npm run import) 때 scripts/performance-report.mjs 가 만들어 본인 암호화 파일에 넣는다.
 // 이 화면은 받은 결과만 그린다. 측정 기록 원래 숫자는 위 MY RECORD 영역에만 있고 여기서는 반복하지 않는다.
@@ -30,128 +28,6 @@ function Notes({ lines }) {
         <li key={t} data-pdf-block>{t}</li>
       ))}
     </ul>
-  );
-}
-
-/* ───── 01 구간별 평균 속도 꺾은선 그래프 (선수 vs 전체 55M TOP 10 평균) ───── */
-function SprintChart({ segments, name }) {
-  const [hover, setHover] = useState(null);
-  const W = 640, H = 280, L = 52, R = 112, T = 24, B = 44;
-  const vals = segments.flatMap((s) => [s.player, s.top10]).filter((v) => typeof v === 'number');
-  const lo = Math.floor(Math.min(...vals) - 0.4), hi = Math.ceil(Math.max(...vals) + 0.4);
-  const x = (i) => L + ((W - L - R) * (i + 0.5)) / segments.length;
-  const y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
-  const ticks = [];
-  for (let v = lo; v <= hi; v += hi - lo > 6 ? 2 : 1) ticks.push(v);
-  const path = (key) => {
-    const pts = segments.map((s, i) => (typeof s[key] === 'number' ? [x(i), y(s[key])] : null));
-    let d = '';
-    pts.forEach((p, i) => {
-      if (!p) return;
-      d += `${d && pts[i - 1] ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-    });
-    return d;
-  };
-  const last = (key) => {
-    for (let i = segments.length - 1; i >= 0; i--) if (typeof segments[i][key] === 'number') return [x(i), y(segments[i][key])];
-    return null;
-  };
-  const lp = last('player'), lt = last('top10');
-  // 끝 라벨이 겹치지 않게 위아래로 벌림
-  let ly = { p: lp?.[1], t: lt?.[1] };
-  if (lp && lt && Math.abs(lp[1] - lt[1]) < 18) {
-    const mid = (lp[1] + lt[1]) / 2;
-    const up = lp[1] <= lt[1];
-    ly = { p: mid + (up ? -10 : 10), t: mid + (up ? 10 : -10) };
-  }
-  const h = hover != null ? segments[hover] : null;
-
-  return (
-    <div className="air-chart">
-      <div data-pdf-block>
-      <div className="air-legend" aria-hidden="true">
-        <span><i className="lg-player" />{name}</span>
-        <span><i className="lg-top" />전체 55M TOP 10 평균</span>
-      </div>
-      <div className="air-chart-box">
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`구간별 평균 속도: ${segments.map((s) => `${s.label} ${name} ${fmt(s.player)}m/s, TOP 10 평균 ${fmt(s.top10)}m/s`).join('; ')}`}>
-          {ticks.map((v) => (
-            <g key={v}>
-              <line x1={L} x2={W - R + 24} y1={y(v)} y2={y(v)} className="air-grid" />
-              <text x={L - 10} y={y(v) + 4} className="air-tick" textAnchor="end">{v}</text>
-            </g>
-          ))}
-          <text x={L - 10} y={T - 10} className="air-tick" textAnchor="end">m/s</text>
-          {segments.map((s, i) => (
-            <text key={s.key} x={x(i)} y={H - 16} className="air-xlab" textAnchor="middle">{s.label}</text>
-          ))}
-          {h && <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} className="air-cross" />}
-          <path d={path('top10')} className="air-line-top" />
-          <path d={path('player')} className="air-line-player" />
-          {segments.map((s, i) => (
-            <g key={s.key}>
-              {typeof s.top10 === 'number' && <circle cx={x(i)} cy={y(s.top10)} r={hover === i ? 6 : 4.5} className="air-dot-top" />}
-              {typeof s.player === 'number' && <circle cx={x(i)} cy={y(s.player)} r={hover === i ? 7 : 5.5} className="air-dot-player" />}
-            </g>
-          ))}
-          {lp && <text x={lp[0] + 14} y={ly.p + 4} className="air-end air-end-player">{name}</text>}
-          {lt && <text x={lt[0] + 14} y={ly.t + 4} className="air-end">TOP 10 평균</text>}
-          {/* 마우스·터치 영역 (점보다 넓게) */}
-          {segments.map((s, i) => (
-            <rect
-              key={s.key}
-              x={x(i) - (W - L - R) / segments.length / 2}
-              y={T}
-              width={(W - L - R) / segments.length}
-              height={H - T - B}
-              fill="transparent"
-              onMouseEnter={() => setHover(i)}
-              onMouseLeave={() => setHover(null)}
-              onTouchStart={() => setHover(i)}
-            />
-          ))}
-        </svg>
-        {h && (
-          <div className="air-tip" style={{ left: `${(x(hover) / W) * 100}%` }} role="status">
-            <b>{h.label}</b>
-            <span><i className="lg-player" />{name} {fmt(h.player)}m/s{h.time != null ? ` · ${fmt(h.time, 3)}초` : ''}</span>
-            <span><i className="lg-top" />TOP 10 평균 {fmt(h.top10)}m/s{h.top10Time != null ? ` · ${fmt(h.top10Time, 3)}초` : ''}</span>
-            <span className="muted">차이 {typeof h.diff === 'number' ? signed(h.diff, 2, 'm/s') : h.reason ?? '—'}</span>
-          </div>
-        )}
-      </div>
-      </div>
-      {/* 표로 보기 (그래프를 읽기 어려운 경우) */}
-      <table className="air-table num" data-pdf-block>
-        <caption className="sr-only">구간별 평균 속도·구간 시간 비교표</caption>
-        <thead>
-          <tr><th scope="col">구간</th><th scope="col">{name}<small className="air-sub">속도 · 구간 시간</small></th><th scope="col">TOP 10 평균<small className="air-sub">속도 · 구간 시간</small></th><th scope="col">속도 차이</th><th scope="col">늦어진 시간</th></tr>
-        </thead>
-        <tbody>
-          {segments.map((s) => (
-            <tr key={s.key}>
-              <th scope="row">{s.label}</th>
-              <td>
-                {s.player != null ? (
-                  <>
-                    {fmt(s.player)} m/s
-                    {s.time != null && <small className="air-sub">{fmt(s.time, 3)}초</small>}
-                  </>
-                ) : (
-                  <span className="muted">제외</span>
-                )}
-              </td>
-              <td>
-                {fmt(s.top10)} m/s
-                {s.top10Time != null && <small className="air-sub">{fmt(s.top10Time, 3)}초</small>}
-              </td>
-              <td className={s.diff > 0 ? 'up' : s.diff < 0 ? 'down' : undefined}>{s.diff != null ? signed(s.diff, 2) : '—'}</td>
-              <td>{s.timeGap != null ? (s.timeGap > 0.005 ? `${fmt(s.timeGap)}초${s.share ? ` · ${s.share}%` : ''}` : '없음') : '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 
@@ -315,15 +191,8 @@ export default function PerformanceReport({ report, name, onDownload, pdfState, 
             <Notes lines={sprint.groupText} />
           </>
         )}
-        {sprint.available ? (
-          <>
-            <h4 className="air-subhead" data-pdf-block data-pdf-keep>구간별 속도 · 전체 55M TOP 10 평균 대비</h4>
-            <SprintChart segments={sprint.segments} name={name} />
-            <Notes lines={sprint.text} />
-          </>
-        ) : (
-          !sprint.groups?.length && <p className="air-empty" data-pdf-block>{sprint.reason}</p>
-        )}
+        {/* (2026-12-18) 구간별 속도 그래프·표·문장 삭제 — 비교 집단 카드만 */}
+        {!sprint.groups?.length && <p className="air-empty" data-pdf-block>{sprint.reason}</p>}
       </div>
 
       {/* 02 베이스러닝 */}
