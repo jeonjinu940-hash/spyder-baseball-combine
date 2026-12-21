@@ -781,6 +781,9 @@ main:focus {
   font-weight: 700;
   white-space: nowrap;
 }
+.air-nb {
+  white-space: nowrap;
+}
 .air-verdict p + p {
   margin-top: 8px;
 }
@@ -1481,6 +1484,9 @@ main:focus {
 .air-hl {
   color: var(--text);
   font-weight: 700;
+  white-space: nowrap;
+}
+.air-nb {
   white-space: nowrap;
 }
 .air-verdict p + p {
@@ -4091,36 +4097,42 @@ body:has(dialog[open]) {
   .air-table td:last-child {
     display: none; /* 늦어진 시간은 본문 문장에 있음 — 좁은 화면에서 표 넘침 방지 */
   }
-  /* (2026-12-21) 개선 우선순위: 번호는 제목 줄 왼쪽에만, 본문은 카드 왼쪽 끝부터 전체 폭 — 왼쪽 빈 여백 없애고 세로 길이 축소 */
+  /* (2026-12-21) 개선 우선순위: PC와 같은 구성(번호 왼쪽 · 내용 오른쪽, 왼쪽 정렬)을 작게 — 번호 22px·간격 10px로 왼쪽 여백 최소화 */
   .air-priority {
     gap: 10px;
   }
   .air-priority > li {
-    position: relative;
-    display: block;
-    padding: 14px;
+    padding: 14px 14px 14px 12px;
+    gap: 10px;
   }
   .air-rank {
-    position: absolute;
-    top: 13px;
-    left: 14px;
-    width: 24px;
-    height: 24px;
-    font-size: 12.5px;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    font-size: 12px;
   }
   .air-priority h4 {
-    min-height: 24px;
-    padding-left: 34px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    font-size: 15.5px;
     line-height: 24px;
+  }
+  .air-priority p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
   }
   .air-priority ul {
     gap: 4px;
     margin: 8px 0 10px;
-    padding-left: 16px;
+    padding-left: 14px;
+    font-size: 13px;
+    line-height: 1.5;
   }
   .air-target {
-    padding: 7px 10px;
+    display: inline-block;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.45;
   }
   .air-verdict {
     padding: 16px 18px;
@@ -4145,23 +4157,7 @@ body:has(dialog[open]) {
     font-size: 12px;
     line-height: 1.5;
   }
-  .air-priority h4 {
-    font-size: 16px;
-  }
-  .air-priority p {
-    font-size: 14.5px;
-    color: var(--text-2);
-  }
-  .air-priority ul {
-    font-size: 13.5px;
-    line-height: 1.55;
-    margin: 10px 0;
-  }
-  .air-target {
-    display: block;
-    font-size: 13.5px;
-    line-height: 1.5;
-  }
+
   .air-tick,
   .air-xlab,
   .air-end {

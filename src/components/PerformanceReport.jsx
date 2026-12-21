@@ -21,9 +21,10 @@ function SectionHead({ no, en, ko }) {
 }
 
 // (2026-12-21 가독성) 문장 속 핵심 수치(순위·상위 %·초·kg)는 굵게, 줄이 바뀌어도 숫자가 쪼개지지 않게
-const KEY_NUM = /(\d+명 중 \d+위|상위 \d+%(?! 기준)|[+−-]?\d+(?:\.\d+)?(?:초|kg|m\/s))/g;
+// 구간 이름(5–27M 등)은 굵게 하지 않고 줄바꿈만 막음
+const KEY_NUM = /(\d+–\d+M|\d+명 중 \d+위|상위 \d+%(?! 기준)|[+−-]?\d+(?:\.\d+)?(?:초|kg|m\/s))/g;
 function Hl({ text }) {
-  return text.split(KEY_NUM).map((part, i) => (i % 2 ? <b key={i} className="air-hl">{part}</b> : part));
+  return text.split(KEY_NUM).map((part, i) => (i % 2 ? (/^\d+–\d+M$/.test(part) ? <span key={i} className="air-nb">{part}</span> : <b key={i} className="air-hl">{part}</b>) : part));
 }
 
 function Notes({ lines }) {
