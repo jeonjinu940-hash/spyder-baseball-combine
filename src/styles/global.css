@@ -787,6 +787,31 @@ main:focus {
 .air-verdict p + p {
   margin-top: 8px;
 }
+/* (2026-12-21) 종합 평가: ① ② ③ 번호 + 내어쓰기(둘째 줄도 번호 오른쪽에 맞춤) */
+.air-verdict-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: start;
+}
+.air-verdict-no {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #ff4d57;
+  border-radius: 50%;
+  color: #ff4d57;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  transform: translateY(3px);
+}
+.air-verdict .air-verdict-item + .air-verdict-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--divider);
+}
 .air-notes li::before {
   content: '';
   position: absolute;
@@ -1491,6 +1516,31 @@ main:focus {
 }
 .air-verdict p + p {
   margin-top: 8px;
+}
+/* (2026-12-21) 종합 평가: ① ② ③ 번호 + 내어쓰기(둘째 줄도 번호 오른쪽에 맞춤) */
+.air-verdict-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: start;
+}
+.air-verdict-no {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #ff4d57;
+  border-radius: 50%;
+  color: #ff4d57;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  transform: translateY(3px);
+}
+.air-verdict .air-verdict-item + .air-verdict-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--divider);
 }
 .air-notes li::before {
   background: #d7262f;

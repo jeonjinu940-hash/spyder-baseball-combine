@@ -269,8 +269,12 @@ export default function PerformanceReport({ report, name, onDownload, pdfState, 
       <div className="air-sec">
         <SectionHead no={nos[5]} en="AI Scouting Verdict" ko="종합 평가" />
         <blockquote className="air-verdict" data-pdf-block>
-          {verdict.map((v) => (
-            <p key={v}><Hl text={v} /></p>
+          {/* (2026-12-21) ① ② ③ 번호로 한 문장씩 정리 — 원문자 대신 원+숫자(글꼴·기기마다 크기가 달라지지 않게) */}
+          {verdict.map((v, i) => (
+            <p key={v} className="air-verdict-item">
+              <span className="air-verdict-no num" aria-hidden="true">{i + 1}</span>
+              <span><Hl text={v} /></span>
+            </p>
           ))}
         </blockquote>
       </div>
