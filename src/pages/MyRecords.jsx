@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { SPRINT_COLUMNS, formatGrip, formatMeasured, formatTime, formatDate } from '../lib/records.js';
+import { SPRINT_COLUMNS, formatMeasured, formatDate } from '../lib/records.js';
 import { lookupMyRecord } from '../lib/myRecords.js';
-import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
 import PageBanner from '../components/PageBanner.jsx';
 import { trackLookup, trackReportPdf } from '../lib/analytics.js';
 import PerformanceReport from '../components/PerformanceReport.jsx';
-import BaserunCard from '../components/BaserunCard.jsx';
+import BaserunCard, { SprintCard, GripCard } from '../components/BaserunCard.jsx';
 import ReportDocument from '../components/ReportDocument.jsx';
 
 // 나의 기록 보기: 이름 + 스파이더 온라인몰 아이디가 일치하는 본인 기록만 표시 (전체 측정 선수 대상)
@@ -132,46 +131,12 @@ function MyRecordCard({ r, onReset }) {
         </div>
       </header>
 
+      {/* 기록 카드: 스프린트·악력·베이스러닝 같은 크기·구성, 각 전체 순위 (2026-12-21) */}
       <div className={`event-grid player-records mt-24${grip != null && hasSprint ? ' with-grip' : ''}`}>
-        {hasSprint && (
-        <section className="glass card glass-hover record-card-detail">
-          <p className="eyebrow">홈 → 1루 → 외야 (직선 거리 55M)</p>
-          <h2 className="card-title" style={{ fontSize: 24, marginTop: 8 }}>55M 직선 스프린트</h2>
-          <div className="trial-grid split-grid">
-            {SPRINT_COLUMNS.map((c) => {
-              const v = r.records[c.key];
-              return (
-                <div key={c.key} className={c.key === 'sprint' ? 'final' : undefined}>
-                  <small>{c.title}</small>
-                  <div className={`v${typeof v !== 'number' ? ' empty' : ''}`}>
-                    {formatTime(v)}
-                    {typeof v === 'number' && <span className="u">{RECORD_UNIT}</span>}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-        )}
-        {grip != null && (
-          <section className="glass card glass-hover record-card-detail">
-            <p className="eyebrow">Grip Strength</p>
-            <h2 className="card-title" style={{ fontSize: 24, marginTop: 8 }}>악력</h2>
-            <div className="trial-grid grip-grid">
-              <div>
-                <small>측정 기록</small>
-                <div className="v">
-                  {formatGrip(grip)}
-                  <span className="u">{GRIP_UNIT}</span>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
+        {hasSprint && <SprintCard records={r.records} rank={r.overallRank} count={r.overallCount} />}
+        {grip != null && <GripCard grip={grip} rank={r.gripRank} count={r.gripCount} />}
         {base2 != null && <BaserunCard base1={r.records.base1} base2={base2} rank={r.baseRank} count={r.baseCount} />}
-
       </div>
-
       <div className="notice notice-compact mt-24">
         <span className="i" aria-hidden="true">i</span>
         <span>

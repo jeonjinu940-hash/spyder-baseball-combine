@@ -765,6 +765,25 @@ main:focus {
   line-height: 1.65;
   color: var(--text);
 }
+/* (2026-12-21 가독성) 문장은 한 단계 차분하게, 핵심 수치만 밝고 굵게 + 숫자 줄바꿈 방지 */
+.air-notes li,
+.air-priority p,
+.air-verdict p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.air-notes li {
+  color: var(--text-2);
+  font-size: 15px;
+}
+.air-hl {
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.air-verdict p + p {
+  margin-top: 8px;
+}
 .air-notes li::before {
   content: '';
   position: absolute;
@@ -1122,46 +1141,48 @@ main:focus {
 .trial-grid.split-grid.base-grid {
   grid-template-columns: 1fr 1.3fr;
 }
-/* (2026-12-17) 베이스러닝 카드: 기록 줄 전체 폭(악력 카드 끝까지) · 높이 약 2/3로 압축 */
-.player-records .base-card {
+/* (2026-12-21) 기록 카드 공용(RecordCard): 스프린트·악력·베이스러닝 같은 크기·구성
+   머리(경로·제목 + 오른쪽 '○○ 전체 n위 / N명') → 기록 칸(이름 위, 숫자 아래). 베이스러닝은 기록 줄 전체 폭 */
+.player-records .rec-baserun {
   grid-column: 1 / -1;
 }
-.record-card-detail.base-card > .base-head {
+.record-card-detail.rec-card > .rec-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 0;
 }
-.record-card-detail.base-card .card-title {
+.record-card-detail.rec-card .card-title {
   font-size: 24px;
   margin: 6px 0 0;
 }
-.base-card .trial-grid small {
+.rec-card .trial-grid small {
   white-space: nowrap;
 }
-.record-card-detail.base-card > .trial-grid {
-  margin-top: 14px;
+.record-card-detail.rec-card > .trial-grid {
+  margin-top: 16px;
 }
-.record-card-detail.base-card .trial-grid > div {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 20px;
+.record-card-detail.rec-card .trial-grid > div {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 14px 20px;
 }
-.record-card-detail.base-card .trial-grid .v {
+.record-card-detail.rec-card .trial-grid .v {
   font-size: 36px;
 }
-.base-rank {
+.record-card-detail.rec-card .split-grid > div:not(.final) .v {
+  font-size: 30px;
+}
+.rec-rank {
   margin: 0;
   color: var(--text-2);
   font-size: 14px;
   white-space: nowrap;
 }
-.base-rank b {
+.rec-rank b {
   color: var(--text);
-}
-/* AI 리포트 상단: 제목 + PDF 다운로드 */
+}/* AI 리포트 상단: 제목 + PDF 다운로드 */
 .air-top-row {
   display: flex;
   align-items: flex-start;
@@ -1446,7 +1467,26 @@ main:focus {
 .pdf-doc .lg-player {
   border-color: #d7262f;
 }
-.pdf-doc .air-notes li::before {
+.pdf-doc /* (2026-12-21 가독성) 문장은 한 단계 차분하게, 핵심 수치만 밝고 굵게 + 숫자 줄바꿈 방지 */
+.air-notes li,
+.air-priority p,
+.air-verdict p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.air-notes li {
+  color: var(--text-2);
+  font-size: 15px;
+}
+.air-hl {
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.air-verdict p + p {
+  margin-top: 8px;
+}
+.air-notes li::before {
   background: #d7262f;
 }
 .pdf-doc .air-legend {
@@ -4053,11 +4093,52 @@ body:has(dialog[open]) {
   }
   .air-priority > li {
     padding: 16px 14px;
-    gap: 12px;
+    gap: 10px;
+  }
+  .air-rank {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
   }
   .air-verdict {
     padding: 16px 18px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  /* (2026-12-21 가독성) 리포트 문장: 14.5px · 줄 간격 정리 */
+  .air-notes {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .air-notes li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    padding-left: 14px;
+  }
+  .air-notes li::before {
+    width: 5px;
+    height: 5px;
+  }
+  .air-legend-note {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .air-priority h4 {
     font-size: 16px;
+  }
+  .air-priority p {
+    font-size: 14.5px;
+    color: var(--text-2);
+  }
+  .air-priority ul {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 10px 0;
+  }
+  .air-target {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.5;
   }
   .air-tick,
   .air-xlab,
@@ -4890,32 +4971,30 @@ body:has(dialog[open]) {
   .player-records {
     gap: 12px;
   }
-  .record-card-detail.base-card > .base-head {
-    flex-wrap: wrap;
-    gap: 4px 12px;
+  /* 기록 카드(RecordCard) — 베이스러닝 카드 기준 크기로 통일, 순위는 제목 아래 */
+  .record-card-detail.rec-card > .rec-head {
+    display: block;
   }
-  .record-card-detail.base-card .card-title {
+  .record-card-detail.rec-card .card-title {
     font-size: 19px !important;
   }
-  .base-rank {
+  .rec-rank {
+    margin-top: 4px;
     font-size: 12.5px;
   }
-  .record-card-detail.base-card > .trial-grid {
+  .record-card-detail.rec-card > .trial-grid {
     margin-top: 10px;
   }
-  .record-card-detail.base-card .trial-grid > div {
-    flex-direction: column;
-    align-items: flex-start;
+  .record-card-detail.rec-card .trial-grid > div {
     gap: 4px;
     padding: 10px 12px;
   }
-  .record-card-detail.base-card .trial-grid .v {
+  .record-card-detail.rec-card .trial-grid .v {
     font-size: 22px;
   }
-  .record-card-detail.base-card .split-grid > div:not(.final) .v {
+  .record-card-detail.rec-card .split-grid > div:not(.final) .v {
     font-size: 19px;
   }
-
   /* SHOP: 카테고리별 가로 한 줄 */
   .shop-grid > li {
     flex: 0 0 46%;

@@ -165,6 +165,9 @@ export function buildMyRecords({ measured, schools, rankOnly = [], schedule, mea
         // 베이스러닝 전체 순위(2루 기록, 리포트와 같은 모집단)
         baseRank: reports.get(p)?.baserun?.total?.rank ?? null,
         baseCount: reports.get(p)?.baserun?.population ?? null,
+        // 악력 전체 순위(리포트와 같은 모집단)
+        gripRank: reports.get(p)?.grip?.groups?.[0]?.rank ?? null,
+        gripCount: reports.get(p)?.grip?.population ?? null,
         schoolRank: schoolRank.get(p) ?? null,
         schoolCount: ms?.measuredCount ?? measured.filter((q) => q.schoolId === p.schoolId).length,
         overallRank: overall.get(p) ?? null,

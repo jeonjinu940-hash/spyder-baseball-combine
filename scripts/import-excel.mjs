@@ -285,6 +285,16 @@ function main() {
     baseRankOf.set(p, prev && prev.b2 === p.b2 ? baseRankOf.get(prev) : i + 1);
   });
 
+  // (2026-12-21) 스프린트(55M)·악력 전체 순위 — 선수 상세 카드에 표시 (동기록 = 같은 순위)
+  const rankOf = (list, getV, lower) => {
+    const sorted = list.filter((p) => getV(p) != null).sort((a, c) => (lower ? getV(a) - getV(c) : getV(c) - getV(a)));
+    const m = new Map();
+    sorted.forEach((p, i) => { const prev = sorted[i - 1]; m.set(p, prev && getV(prev) === getV(p) ? m.get(prev) : i + 1); });
+    return { m, count: sorted.length };
+  };
+  const sprintRk = rankOf(measured, (p) => p.m55, true);
+  const gripRk = rankOf(measured, (p) => p.grip, false);
+
   // 학교별 55M 상위 5명 (동기록 시 27m → 5m → 측정 순번 순)
   const schedule = readSchedule(wb, [...schools, ...rankOnly], season);
   const warnings = [];
@@ -329,6 +339,8 @@ function main() {
           base1: validBase(p) ? p.b1 : null,
           base2: validBase(p) ? p.b2 : null,
         },
+        ...(sprintRk.m.has(p) ? { sprintRank: sprintRk.m.get(p), sprintCount: sprintRk.count } : {}),
+        ...(gripMeasured && gripRk.m.has(p) ? { gripRank: gripRk.m.get(p), gripCount: gripRk.count } : {}),
         ...(validBase(p) ? { baseRank: baseRankOf.get(p), baseCount } : {}),
       }),
     );

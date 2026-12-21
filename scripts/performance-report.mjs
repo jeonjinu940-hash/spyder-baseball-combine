@@ -296,61 +296,42 @@ export function buildPerformanceReports(measured, { order }) {
     return out;
   }
 
-  // 시간 기록(55M·2루) 비교 집단 문장 — 작을수록 좋음
+  // (2026-12-21 가독성) 비교 집단 요약 — 전체 순위 1줄, 상위 10% 기준 1줄, 그룹별 상위 % 1줄
+  function band(pct) { return pct >= 90 ? '최상위권' : pct >= 75 ? '상위권' : pct >= 50 ? '중상위권' : pct >= 25 ? '중하위권' : '하위권'; }
+  function groupLine(groups) {
+    const parts = groups.filter((g) => g.key !== 'all' && !g.reason).map((g) => (g.level === 'limited' ? `${g.label} ${g.n}명(인원이 적어 생략)` : `${g.label} ${topPct(g)}${g.level === 'ref' ? '(참고)' : ''}`));
+    return parts.length ? `같은 그룹 안에서는 ${parts.join(', ')}입니다.` : null;
+  }
   function timeGroupText(groups, noun) {
-    const out = [];
     const all = groups[0];
-    if (!all || all.reason) return out;
-    const band = (pct) => (pct >= 90 ? '최상위권' : pct >= 75 ? '상위권' : pct >= 50 ? '중상위권' : pct >= 25 ? '중하위권' : '하위권');
-    const vsMed = (d) => (Math.abs(d) < 0.0005 ? '중앙값과 같은 수준' : d < 0 ? `중앙값보다 ${Math.abs(d).toFixed(2)}초 빠르고` : `중앙값보다 ${d.toFixed(2)}초 느리고`);
-    if (all.pct != null) out.push(`${josa(noun, '은', '는')} 전체 측정 선수 ${all.n}명 중 ${all.rank}위(${topPct(all)})로 ${band(all.pct)}에 해당합니다.`);
-    if (all.diffTop10pct <= 0) out.push('전체 상위 10% 기준 안에 드는 기록으로, 확실한 강점입니다.');
-    else out.push(`전체 상위 10% 기준까지는 ${all.diffTop10pct.toFixed(2)}초 차이가 있습니다.`);
-    for (const k of ['grade', 'position', 'gradePos']) {
-      const gr = groups.find((x) => x.key === k);
-      if (!gr || gr.reason) continue;
-      if (gr.level === 'limited') {
-        out.push(`${gr.label} 그룹은 비교 가능한 선수가 ${gr.n}명뿐이라 순위·상위 %는 표시하지 않고 참고 정보로만 봅니다.`);
-        continue;
-      }
-      const rel = vsMed(gr.diffMedian);
-      out.push(`${gr.label} ${gr.n}명 기준으로는 ${rel}${rel.endsWith('수준') ? '이고' : ''} ${topPct(gr)}${gr.level === 'ref' ? '(표본이 적어 참고용)' : ''}입니다.`);
-    }
+    if (!all || all.reason) return [];
+    const out = [];
+    if (all.pct != null) out.push(`${josa(noun, '은', '는')} 전체 ${all.n}명 중 ${all.rank}위(${topPct(all)}), ${band(all.pct)}입니다.`);
+    out.push(all.diffTop10pct <= 0 ? '전체 상위 10% 기준 안에 드는 확실한 강점입니다.' : `전체 상위 10% 기준까지 ${all.diffTop10pct.toFixed(2)}초 남았습니다.`);
+    const gl = groupLine(groups);
+    if (gl) out.push(gl);
     return out;
   }
-
   function baserunText(b) {
     const out = [...b.groupText];
-    if (b.inTop10) out.push('2루 기록 기준 베이스러닝 TOP 10에 포함된 선수입니다.');
+    if (b.inTop10) out.push('베이스러닝 TOP 10에 든 선수입니다.');
     const tr = b.turn;
     if (tr) {
-      const how = tr.player >= 0 ? `${tr.player.toFixed(2)}초 더 걸렸습니다` : `${Math.abs(tr.player).toFixed(2)}초 덜 걸렸습니다`;
-      const judge = tr.pct >= 60 ? '1루를 도는 동작에서 잃는 시간이 적은 편입니다' : tr.pct < 40 ? '1루를 도는 동작에서 잃는 시간이 큰 편입니다' : '1루를 돌며 잃는 시간은 중간 수준입니다';
-      out.push(`같은 55M라도 직선 스프린트보다 ${how}(전체 중앙값 ${tr.median.toFixed(2)}초). ${judge}(${topPct(tr)}).`);
-    } else out.push('직선 55M 기록이 없어 1루 회전 효율(직선 대비 시간 차이)은 비교하지 않았습니다.');
+      const judge = tr.pct >= 60 ? '적은 편' : tr.pct < 40 ? '큰 편' : '중간 수준';
+      out.push(`1루를 돌며 직선 55M보다 ${signed(tr.player, 2, '초')} 더 걸렸고(전체 중앙값 ${signed(tr.median, 2, '초')}), 손실이 ${judge}입니다(${topPct(tr)}).`);
+    } else out.push('직선 55M 기록이 없어 1루 회전 손실은 비교하지 않았습니다.');
     return out;
   }
   function gripText(groups) {
-    const out = [];
     const all = groups[0];
-    const band = (pct) => (pct >= 90 ? '최상위권' : pct >= 75 ? '상위권' : pct >= 50 ? '중상위권' : pct >= 25 ? '중하위권' : '하위권');
-    if (all.pct != null) out.push(`전체 측정 선수 ${all.n}명 중 ${all.rank}위(${topPct(all)})로 ${band(all.pct)}에 해당합니다. 전체 중앙값과의 차이는 ${signed(all.diffMedian, 1, 'kg')}입니다.`);
-    if (all.diffTop10pct >= 0) out.push('전체 상위 10% 기준값 이상으로, 악력은 전체 참가자 중 확실한 강점입니다.');
-    else out.push(`전체 상위 10% 기준값까지는 ${Math.abs(all.diffTop10pct).toFixed(1)}kg 차이가 있습니다.`);
-    for (const k of ['grade', 'position', 'gradePos']) {
-      const gr = groups.find((x) => x.key === k);
-      if (!gr || gr.reason) continue;
-      if (gr.level === 'limited') {
-        out.push(`${gr.label} 그룹은 비교 가능한 선수가 ${gr.n}명뿐이라 순위·상위 %는 표시하지 않고 참고 정보로만 봅니다.`);
-        continue;
-      }
-      const rel = Math.abs(gr.diffMedian) < 0.05 ? '중앙값과 같은 수준이고' : gr.diffMedian > 0 ? `중앙값보다 ${gr.diffMedian.toFixed(1)}kg 높고` : `중앙값보다 ${Math.abs(gr.diffMedian).toFixed(1)}kg 낮고`;
-      out.push(`${gr.label} ${gr.n}명 기준으로는 ${rel} ${topPct(gr)}${gr.level === 'ref' ? '(표본이 적어 참고용)' : ''}입니다.`);
-    }
-    out.push('악력은 상체·손의 근력 지표일 뿐, 타격 파워나 송구 능력을 직접 판단하는 기준은 아닙니다.');
+    const out = [];
+    if (all.pct != null) out.push(`악력은 전체 ${all.n}명 중 ${all.rank}위(${topPct(all)}), ${band(all.pct)}입니다.`);
+    out.push(all.diffTop10pct >= 0 ? '전체 상위 10% 기준 이상인 확실한 강점입니다.' : `전체 상위 10% 기준까지 ${Math.abs(all.diffTop10pct).toFixed(1)}kg 남았습니다.`);
+    const gl = groupLine(groups);
+    if (gl) out.push(gl);
+    out.push('악력은 손·전완 근력 지표로, 타격 파워나 송구 능력을 직접 뜻하지는 않습니다.');
     return out;
   }
-
   function strengthText(metrics, strengths, gaps, groups) {
     if (!metrics.length) return ['비교할 수 있는 측정 지표가 없어 강점·개선 여지를 판단하지 않습니다.'];
     const out = [];
@@ -439,20 +420,19 @@ export function buildPerformanceReports(measured, { order }) {
     else if (best && best.pct >= 60) out.push(`${josa(best.label, '이', '가')} 전체 평균보다 앞서는 상대적 강점입니다${inTop10 ? '(55M 전체 TOP 10)' : ''}.`);
     else if (inTop10) out.push('55M 기록 전체 TOP 10에 든 스프린트형 선수입니다.');
     else if (best) out.push(`측정 지표 가운데 ${josa(best.label, '이', '가')} 상대적으로 가장 경쟁력 있는 항목입니다.`);
-    const sg = sprintGroups.filter((x) => x.pct != null).map((x) => `${x.label} ${topPct(x)}`);
-    if (sg.length) out.push(`55M 스프린트 기록은 ${sg.join(', ')}입니다.`);
+    const short = (gs) => { const a = gs?.[0], g = gs?.find((x) => x.key === 'grade' && x.pct != null); return a?.pct != null ? `전체 ${topPct(a)}${g ? `(같은 학년 ${topPct(g)})` : ''}` : null; };
+    const sg = short(sprintGroups);
+    if (sg) out.push(`55M 스프린트는 ${sg}입니다.`);
     if (sprintOk) {
       if (behind.length) out.push(`스프린트는 ${behind[0].label} 구간에서 TOP 10과의 격차가 가장 크게 벌어져, 이 구간이 기록 단축의 핵심입니다.`);
       else out.push('스프린트는 전 구간에서 TOP 10 평균 이상의 속도를 보여 구간별 약점이 드러나지 않았습니다.');
     } else out.push('스프린트 구간 기록이 없어 스프린트 특성은 판단을 유보합니다.');
     if (baserun?.available && baserun.total.pct != null) {
-      const parts = baserun.groups.filter((x) => x.pct != null).map((x) => `${x.label} ${topPct(x)}`);
-      out.push(`베이스러닝 2루 기록은 ${parts.join(', ')}입니다${baserun.inTop10 ? '(베이스러닝 TOP 10)' : ''}.`);
+      out.push(`베이스러닝 2루 기록은 ${short(baserun.groups)}입니다${baserun.inTop10 ? '(베이스러닝 TOP 10)' : ''}.`);
     }
     if (hasGrip) {
-      const parts = groups.filter((x) => x.pct != null).map((x) => `${x.label} ${topPct(x)}`);
-      if (parts.length) out.push(`악력은 ${parts.join(', ')}입니다.`);
-      if (groups.some((x) => x.level === 'limited' && !x.reason)) out.push('비교 인원이 적은 그룹은 판단을 유보했습니다.');
+      const gs = short(groups);
+      if (gs) out.push(`악력은 ${gs}입니다.`);
     } else out.push('악력 기록이 없어 근력 특성은 판단을 유보합니다.');
     return out;
   }

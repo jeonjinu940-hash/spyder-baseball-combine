@@ -1,10 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { useData } from '../lib/data.jsx';
-import { RECORD_EVENTS, SPRINT_COLUMNS, formatMeasured, formatGrip, formatTime, recordValue, sortPlayers } from '../lib/records.js';
+import { formatMeasured, recordValue, sortPlayers } from '../lib/records.js';
 import { schoolRegionLabel } from '../lib/regions.js';
-import { GRIP_UNIT, RECORD_UNIT } from '../config.js';
-import BaseDiagram from '../components/BaseDiagram.jsx';
-import BaserunCard from '../components/BaserunCard.jsx';
+import BaserunCard, { SprintCard, GripCard } from '../components/BaserunCard.jsx';
 import UpdatedAt from '../components/UpdatedAt.jsx';
 import NotFound from './NotFound.jsx';
 
@@ -100,53 +98,12 @@ export default function PlayerDetail() {
         <UpdatedAt />
       </div>
 
+      {/* 기록 카드: 스프린트·악력·베이스러닝 같은 크기·구성, 각 전체 순위 (2026-12-21) */}
       <div className={`event-grid player-records${grip != null ? ' with-grip' : ''}`}>
-        {RECORD_EVENTS.map((e) => (
-          <section key={e.key} className="glass card glass-hover record-card-detail" aria-labelledby={`h-${e.key}`}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}>
-              <div>
-                <p className="eyebrow">{e.routeKo}</p>
-                <h2 id={`h-${e.key}`} style={{ fontSize: 24, marginTop: 8 }}>{e.label}</h2>
-              </div>
-              <div className="diagram" style={{ width: 96, flex: '0 0 auto' }}><BaseDiagram event={e.key} /></div>
-            </div>
-            {/* 1인 1회 측정 — 5M·27M 지점 통과 기록 + 55M 최종 기록 */}
-            <div className="trial-grid split-grid">
-              {SPRINT_COLUMNS.map((c) => {
-                const v = recordValue(player, c.key);
-                return (
-                  <div key={c.key} className={c.key === 'sprint' ? 'final' : undefined}>
-                    <small>{c.title}</small>
-                    <div className={`v${v == null ? ' empty' : ''}`}>
-                      {formatTime(v)}
-                      {v != null && <span className="u">{RECORD_UNIT}</span>}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-        {/* 악력: 측정한 학교(덕수고~)만 표시 */}
-        {grip != null && (
-          <section className="glass card glass-hover record-card-detail" aria-labelledby="h-grip">
-            <p className="eyebrow">Grip Strength</p>
-            <h2 id="h-grip" className="card-title" style={{ fontSize: 24, marginTop: 8 }}>악력</h2>
-            <div className="trial-grid grip-grid">
-              <div>
-                <small>측정 기록</small>
-                <div className="v">
-                  {formatGrip(grip)}
-                  <span className="u">{GRIP_UNIT}</span>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-        {/* 55M 베이스러닝 (2026-12-17 공개) */}
+        <SprintCard records={player.records} rank={player.sprintRank} count={player.sprintCount} />
+        {grip != null && <GripCard grip={grip} rank={player.gripRank} count={player.gripCount} />}
         {base2 != null && <BaserunCard base1={recordValue(player, 'base1')} base2={base2} rank={player.baseRank} count={player.baseCount} />}
       </div>
-
       <div className="notice mt-24">
         <span className="i" aria-hidden="true">i</span>
         <span>

@@ -20,12 +20,18 @@ function SectionHead({ no, en, ko }) {
   );
 }
 
+// (2026-12-21 가독성) 문장 속 핵심 수치(순위·상위 %·초·kg)는 굵게, 줄이 바뀌어도 숫자가 쪼개지지 않게
+const KEY_NUM = /(\d+명 중 \d+위|상위 \d+%(?! 기준)|[+−-]?\d+(?:\.\d+)?(?:초|kg|m\/s))/g;
+function Hl({ text }) {
+  return text.split(KEY_NUM).map((part, i) => (i % 2 ? <b key={i} className="air-hl">{part}</b> : part));
+}
+
 function Notes({ lines }) {
   if (!lines?.length) return null;
   return (
     <ul className="air-notes">
       {lines.map((t) => (
-        <li key={t} data-pdf-block>{t}</li>
+        <li key={t} data-pdf-block><Hl text={t} /></li>
       ))}
     </ul>
   );
@@ -81,7 +87,7 @@ function Groups({ groups, unit, d, lower }) {
         ))}
       </div>
       <p className="muted small air-legend-note" data-pdf-block>
-        ± 는 내 기록과의 차이{lower ? ' (− = 더 빠름, 예: 중앙값 −0.12 = 중앙값보다 0.12초 빠름)' : ' (예: 중앙값 +2.0 = 중앙값보다 2.0kg 높음)'}. 비교 인원 20명 미만은 참고, 10명 미만은 분석 제한.
+        ±는 내 기록과의 차이{lower ? '(− = 더 빠름)' : '(+ = 더 강함)'} · 20명 미만 참고, 10명 미만 분석 제한
       </p>
     </>
   );
@@ -241,13 +247,13 @@ export default function PerformanceReport({ report, name, onDownload, pdfState, 
                 <span className="air-rank num">{i + 1}</span>
                 <div>
                   <h4>{it.title}</h4>
-                  <p>{it.text}</p>
+                  <p><Hl text={it.text} /></p>
                   <ul>
                     {it.tips.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
-                  <p className="air-target">{it.target}</p>
+                  <p className="air-target"><Hl text={it.target} /></p>
                 </div>
               </li>
             ))}
@@ -261,7 +267,11 @@ export default function PerformanceReport({ report, name, onDownload, pdfState, 
       {/* 06 */}
       <div className="air-sec">
         <SectionHead no={nos[5]} en="AI Scouting Verdict" ko="종합 평가" />
-        <blockquote className="air-verdict" data-pdf-block>{verdict.join(' ')}</blockquote>
+        <blockquote className="air-verdict" data-pdf-block>
+          {verdict.map((v) => (
+            <p key={v}><Hl text={v} /></p>
+          ))}
+        </blockquote>
       </div>
 
       <p className="air-foot muted small" data-pdf-block>
