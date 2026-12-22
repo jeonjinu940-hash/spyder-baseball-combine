@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import MeasureVideoDialog from './MeasureVideoDialog.jsx';
 import { EVENTS } from '../lib/records.js';
 import BaseDiagram from './BaseDiagram.jsx';
+import GripDiagram from './GripDiagram.jsx';
 import PageBanner from './PageBanner.jsx';
 import SwipeDots from './SwipeDots.jsx';
 
@@ -41,11 +42,12 @@ export default function AboutContent() {
       </section>
 
       <section className="home-section glass-stage" id="events" aria-labelledby="events-title">
-        <PageBanner as="h2" id="events-title" title="측정 종목" short="거리 55M · 종목별 1인 1회 측정">
-          두 종목 모두 거리는 55M이며, 종목별 1인당 1회씩 측정합니다.
+        <PageBanner as="h2" id="events-title" title="측정 종목" short="55M 달리기 2종 · 악력 · 1인 1회 측정">
+          스프린트·베이스러닝은 거리 55M, 악력은 악력계로 측정하며, 종목별 1인당 1회씩 측정합니다.
         </PageBanner>
         <div className="container">
-          <div className="event-grid swipe-row">
+          {/* (2026-12-22) 악력 추가 — 3종목 한 줄, 카드는 글 위·그림 아래 */}
+          <div className="event-grid event-grid-3 swipe-row">
             {EVENTS.map((e) => (
               <article key={e.key} className="event-card glass glass-strong">
                 <div className="event-text">
@@ -67,8 +69,20 @@ export default function AboutContent() {
                 </button>
               </article>
             ))}
+            {/* 악력: 측정 방법 영상 없음 — 그림만 (덕수고 측정부터 실시) */}
+            <article className="event-card glass glass-strong">
+              <div className="event-text">
+                <p className="eyebrow">악력</p>
+                <h3 className="en">GRIP STRENGTH</h3>
+                <p className="ko">악력계로 손·전완 근력 측정 (kg)</p>
+              </div>
+              <div className="diagram diagram-btn diagram-static">
+                <GripDiagram />
+                <span className="play-hint play-hint-muted">덕수고 측정부터 실시</span>
+              </div>
+            </article>
           </div>
-          <SwipeDots count={EVENTS.length} />
+          <SwipeDots count={EVENTS.length + 1} />
         </div>
         <MeasureVideoDialog event={video} onClose={() => setVideo(null)} />
       </section>

@@ -14,7 +14,7 @@ export default function BaseDiagram({ event }) {
   const id = `arrow-${event}`;
 
   return (
-    <svg className="diagram" viewBox="0 0 260 250" role="img" aria-label={label}>
+    <svg className="diagram" viewBox="0 62 260 192" role="img" aria-label={label}>
       <defs>
         <marker id={id} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#fff" />

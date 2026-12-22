@@ -3109,8 +3109,44 @@ a.shop-card:focus-visible .shop-go {
   border: 1px solid var(--divider-strong);
   border-radius: 999px;
 }
+/* (2026-12-22) 측정 종목 3개(스프린트·베이스러닝·악력) 한 줄: 카드 폭이 좁아져 글은 위, 그림은 아래 가운데 */
+.event-grid.event-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.event-grid-3 .event-card {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 8px;
+}
+.event-grid-3 .event-card .en {
+  font-size: clamp(24px, 2.3vw, 30px);
+}
+.event-grid-3 .event-card .diagram-btn {
+  width: 190px;
+  max-width: 100%;
+  justify-self: center;
+  align-self: start;
+  margin-top: 14px;
+}
+.diagram-static {
+  cursor: default;
+}
+.diagram-static:hover,
+.diagram-static:focus-visible {
+  background: transparent;
+  border-color: transparent;
+  transform: none;
+}
+.play-hint-muted {
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-2);
+  box-shadow: none;
+}
 @media (max-width: 960px) {
-  .event-grid {
+  .event-grid,
+  .event-grid.event-grid-3 {
     grid-template-columns: 1fr;
   }
 }
