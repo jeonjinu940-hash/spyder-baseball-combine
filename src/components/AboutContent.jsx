@@ -78,7 +78,6 @@ export default function AboutContent() {
               </div>
               <div className="diagram diagram-btn diagram-static">
                 <GripDiagram />
-                <span className="play-hint play-hint-muted">덕수고 측정부터 실시</span>
               </div>
             </article>
           </div>

@@ -3138,12 +3138,6 @@ a.shop-card:focus-visible .shop-go {
   border-color: transparent;
   transform: none;
 }
-.play-hint-muted {
-  padding: 4px 12px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-2);
-  box-shadow: none;
-}
 @media (max-width: 960px) {
   .event-grid,
   .event-grid.event-grid-3 {
@@ -3168,6 +3162,12 @@ a.shop-card:focus-visible .shop-go {
   stroke: var(--divider-strong);
   stroke-width: 1.5;
   fill: none;
+}
+.diagram .frame {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 .diagram .base {
   fill: var(--surface-2);
