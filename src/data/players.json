@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12",
-  "source": "(SPYDER) 베이스볼컴바인 기록 (12.12).xlsx",
+  "updatedAt": "2026-12-22",
+  "source": "(SPYDER) 베이스볼컴바인 기록 (12.22).xlsx",
   "topN": 5,
   "measuredSchools": [
     {
@@ -14,22 +14,22 @@
       "schoolId": "seongnam",
       "measuredAt": "2026-10-13",
       "measuredWeekday": "화",
-      "measuredCount": 21,
+      "measuredCount": 25,
       "gripMeasured": true
     },
     {
       "schoolId": "kyunggi-commercial",
       "measuredAt": "2026-10-14",
       "measuredWeekday": "수",
-      "measuredCount": 18,
+      "measuredCount": 26,
       "gripMeasured": true
     },
     {
       "schoolId": "yushin",
       "measuredAt": "2026-10-19",
       "measuredWeekday": "월",
-      "measuredCount": 17,
-      "gripMeasured": false
+      "measuredCount": 22,
+      "gripMeasured": true
     },
     {
       "schoolId": "incheon",
@@ -42,14 +42,14 @@
       "schoolId": "seoul",
       "measuredAt": "2026-10-22",
       "measuredWeekday": "목",
-      "measuredCount": 24,
+      "measuredCount": 26,
       "gripMeasured": true
     },
     {
       "schoolId": "whimoon",
       "measuredAt": "2026-10-23",
       "measuredWeekday": "금",
-      "measuredCount": 24,
+      "measuredCount": 28,
       "gripMeasured": true
     },
     {
@@ -171,8 +171,8 @@
       },
       "sprintRank": 2,
       "sprintCount": 413,
-      "gripRank": 244,
-      "gripCount": 399,
+      "gripRank": 274,
+      "gripCount": 440,
       "baseRank": 5,
       "baseCount": 228
     },
@@ -195,8 +195,8 @@
       },
       "sprintRank": 17,
       "sprintCount": 413,
-      "gripRank": 231,
-      "gripCount": 399
+      "gripRank": 261,
+      "gripCount": 440
     },
     {
       "id": "convention-19",
@@ -217,8 +217,8 @@
       },
       "sprintRank": 23,
       "sprintCount": 413,
-      "gripRank": 47,
-      "gripCount": 399,
+      "gripRank": 53,
+      "gripCount": 440,
       "baseRank": 44,
       "baseCount": 228
     },
@@ -263,8 +263,8 @@
       },
       "sprintRank": 74,
       "sprintCount": 413,
-      "gripRank": 149,
-      "gripCount": 399
+      "gripRank": 165,
+      "gripCount": 440
     },
     {
       "id": "seongnam-20",
@@ -285,8 +285,8 @@
       },
       "sprintRank": 67,
       "sprintCount": 413,
-      "gripRank": 197,
-      "gripCount": 399
+      "gripRank": 223,
+      "gripCount": 440
     },
     {
       "id": "seongnam-2",
@@ -307,8 +307,8 @@
       },
       "sprintRank": 68,
       "sprintCount": 413,
-      "gripRank": 272,
-      "gripCount": 399,
+      "gripRank": 304,
+      "gripCount": 440,
       "baseRank": 16,
       "baseCount": 228
     },
@@ -331,8 +331,8 @@
       },
       "sprintRank": 70,
       "sprintCount": 413,
-      "gripRank": 292,
-      "gripCount": 399,
+      "gripRank": 326,
+      "gripCount": 440,
       "baseRank": 43,
       "baseCount": 228
     },
@@ -355,8 +355,8 @@
       },
       "sprintRank": 97,
       "sprintCount": 413,
-      "gripRank": 162,
-      "gripCount": 399,
+      "gripRank": 179,
+      "gripCount": 440,
       "baseRank": 53,
       "baseCount": 228
     },
@@ -379,8 +379,8 @@
       },
       "sprintRank": 114,
       "sprintCount": 413,
-      "gripRank": 318,
-      "gripCount": 399,
+      "gripRank": 355,
+      "gripCount": 440,
       "baseRank": 145,
       "baseCount": 228
     },
@@ -403,8 +403,8 @@
       },
       "sprintRank": 11,
       "sprintCount": 413,
-      "gripRank": 231,
-      "gripCount": 399,
+      "gripRank": 261,
+      "gripCount": 440,
       "baseRank": 8,
       "baseCount": 228
     },
@@ -427,8 +427,8 @@
       },
       "sprintRank": 44,
       "sprintCount": 413,
-      "gripRank": 258,
-      "gripCount": 399,
+      "gripRank": 289,
+      "gripCount": 440,
       "baseRank": 18,
       "baseCount": 228
     },
@@ -452,7 +452,7 @@
       "sprintRank": 48,
       "sprintCount": 413,
       "gripRank": 3,
-      "gripCount": 399,
+      "gripCount": 440,
       "baseRank": 7,
       "baseCount": 228
     },
@@ -475,8 +475,8 @@
       },
       "sprintRank": 120,
       "sprintCount": 413,
-      "gripRank": 124,
-      "gripCount": 399,
+      "gripRank": 135,
+      "gripCount": 440,
       "baseRank": 100,
       "baseCount": 228
     },
@@ -515,12 +515,14 @@
         "split5": 0.962,
         "split27": 3.613,
         "sprint": 6.593,
-        "grip": null,
+        "grip": 55.8,
         "base1": 3.845,
         "base2": 7.139
       },
       "sprintRank": 1,
       "sprintCount": 413,
+      "gripRank": 255,
+      "gripCount": 440,
       "baseRank": 4,
       "baseCount": 228
     },
@@ -537,12 +539,14 @@
         "split5": 1.035,
         "split27": 3.712,
         "sprint": 6.811,
-        "grip": null,
+        "grip": 57.8,
         "base1": 3.931,
         "base2": 7.314
       },
       "sprintRank": 14,
       "sprintCount": 413,
+      "gripRank": 206,
+      "gripCount": 440,
       "baseRank": 12,
       "baseCount": 228
     },
@@ -559,12 +563,14 @@
         "split5": 0.974,
         "split27": 3.756,
         "sprint": 6.917,
-        "grip": null,
+        "grip": 68.4,
         "base1": 3.901,
         "base2": 7.387
       },
       "sprintRank": 30,
       "sprintCount": 413,
+      "gripRank": 48,
+      "gripCount": 440,
       "baseRank": 21,
       "baseCount": 228
     },
@@ -581,12 +587,14 @@
         "split5": 1.013,
         "split27": 3.797,
         "sprint": 6.983,
-        "grip": null,
+        "grip": 66.3,
         "base1": 3.987,
         "base2": 7.449
       },
       "sprintRank": 45,
       "sprintCount": 413,
+      "gripRank": 71,
+      "gripCount": 440,
       "baseRank": 30,
       "baseCount": 228
     },
@@ -603,12 +611,14 @@
         "split5": 0.982,
         "split27": 3.854,
         "sprint": 7.162,
-        "grip": null,
+        "grip": 62.6,
         "base1": null,
         "base2": null
       },
       "sprintRank": 89,
-      "sprintCount": 413
+      "sprintCount": 413,
+      "gripRank": 119,
+      "gripCount": 440
     },
     {
       "id": "incheon-4",
@@ -731,12 +741,14 @@
         "split5": 0.976,
         "split27": 3.732,
         "sprint": 6.897,
-        "grip": null,
+        "grip": 74.3,
         "base1": null,
         "base2": null
       },
       "sprintRank": 25,
-      "sprintCount": 413
+      "sprintCount": 413,
+      "gripRank": 11,
+      "gripCount": 440
     },
     {
       "id": "seoul-8",
@@ -757,8 +769,8 @@
       },
       "sprintRank": 28,
       "sprintCount": 413,
-      "gripRank": 92,
-      "gripCount": 399,
+      "gripRank": 102,
+      "gripCount": 440,
       "baseRank": 15,
       "baseCount": 228
     },
@@ -803,8 +815,8 @@
       },
       "sprintRank": 40,
       "sprintCount": 413,
-      "gripRank": 47,
-      "gripCount": 399,
+      "gripRank": 53,
+      "gripCount": 440,
       "baseRank": 67,
       "baseCount": 228
     },
@@ -827,8 +839,8 @@
       },
       "sprintRank": 52,
       "sprintCount": 413,
-      "gripRank": 169,
-      "gripCount": 399,
+      "gripRank": 187,
+      "gripCount": 440,
       "baseRank": 61,
       "baseCount": 228
     },
@@ -851,8 +863,8 @@
       },
       "sprintRank": 9,
       "sprintCount": 413,
-      "gripRank": 50,
-      "gripCount": 399
+      "gripRank": 56,
+      "gripCount": 440
     },
     {
       "id": "whimoon-4",
@@ -917,8 +929,8 @@
       },
       "sprintRank": 100,
       "sprintCount": 413,
-      "gripRank": 299,
-      "gripCount": 399
+      "gripRank": 333,
+      "gripCount": 440
     },
     {
       "id": "whimoon-7",
@@ -939,8 +951,8 @@
       },
       "sprintRank": 107,
       "sprintCount": 413,
-      "gripRank": 381,
-      "gripCount": 399,
+      "gripRank": 422,
+      "gripCount": 440,
       "baseRank": 58,
       "baseCount": 228
     },
@@ -1069,8 +1081,8 @@
       },
       "sprintRank": 4,
       "sprintCount": 413,
-      "gripRank": 71,
-      "gripCount": 399
+      "gripRank": 79,
+      "gripCount": 440
     },
     {
       "id": "deoksu-4",
@@ -1092,7 +1104,7 @@
       "sprintRank": 10,
       "sprintCount": 413,
       "gripRank": 8,
-      "gripCount": 399,
+      "gripCount": 440,
       "baseRank": 2,
       "baseCount": 228
     },
@@ -1115,8 +1127,8 @@
       },
       "sprintRank": 13,
       "sprintCount": 413,
-      "gripRank": 258,
-      "gripCount": 399,
+      "gripRank": 289,
+      "gripCount": 440,
       "baseRank": 29,
       "baseCount": 228
     },
@@ -1140,7 +1152,7 @@
       "sprintRank": 15,
       "sprintCount": 413,
       "gripRank": 8,
-      "gripCount": 399,
+      "gripCount": 440,
       "baseRank": 11,
       "baseCount": 228
     },
@@ -1163,8 +1175,8 @@
       },
       "sprintRank": 27,
       "sprintCount": 413,
-      "gripRank": 34,
-      "gripCount": 399
+      "gripRank": 37,
+      "gripCount": 440
     },
     {
       "id": "busan-5",
@@ -1185,8 +1197,8 @@
       },
       "sprintRank": 43,
       "sprintCount": 413,
-      "gripRank": 266,
-      "gripCount": 399,
+      "gripRank": 297,
+      "gripCount": 440,
       "baseRank": 78,
       "baseCount": 228
     },
@@ -1209,8 +1221,8 @@
       },
       "sprintRank": 47,
       "sprintCount": 413,
-      "gripRank": 388,
-      "gripCount": 399,
+      "gripRank": 429,
+      "gripCount": 440,
       "baseRank": 40,
       "baseCount": 228
     },
@@ -1233,8 +1245,8 @@
       },
       "sprintRank": 91,
       "sprintCount": 413,
-      "gripRank": 111,
-      "gripCount": 399
+      "gripRank": 122,
+      "gripCount": 440
     },
     {
       "id": "busan-3",
@@ -1255,8 +1267,8 @@
       },
       "sprintRank": 101,
       "sprintCount": 413,
-      "gripRank": 95,
-      "gripCount": 399,
+      "gripRank": 105,
+      "gripCount": 440,
       "baseRank": 32,
       "baseCount": 228
     },
@@ -1279,8 +1291,8 @@
       },
       "sprintRank": 124,
       "sprintCount": 413,
-      "gripRank": 285,
-      "gripCount": 399,
+      "gripRank": 318,
+      "gripCount": 440,
       "baseRank": 70,
       "baseCount": 228
     },
@@ -1303,8 +1315,8 @@
       },
       "sprintRank": 50,
       "sprintCount": 413,
-      "gripRank": 342,
-      "gripCount": 399
+      "gripRank": 380,
+      "gripCount": 440
     },
     {
       "id": "gaesung-4",
@@ -1325,8 +1337,8 @@
       },
       "sprintRank": 72,
       "sprintCount": 413,
-      "gripRank": 176,
-      "gripCount": 399,
+      "gripRank": 196,
+      "gripCount": 440,
       "baseRank": 42,
       "baseCount": 228
     },
@@ -1349,8 +1361,8 @@
       },
       "sprintRank": 81,
       "sprintCount": 413,
-      "gripRank": 38,
-      "gripCount": 399
+      "gripRank": 41,
+      "gripCount": 440
     },
     {
       "id": "gaesung-2",
@@ -1371,8 +1383,8 @@
       },
       "sprintRank": 83,
       "sprintCount": 413,
-      "gripRank": 17,
-      "gripCount": 399
+      "gripRank": 20,
+      "gripCount": 440
     },
     {
       "id": "gaesung-3",
@@ -1393,8 +1405,8 @@
       },
       "sprintRank": 98,
       "sprintCount": 413,
-      "gripRank": 213,
-      "gripCount": 399,
+      "gripRank": 242,
+      "gripCount": 440,
       "baseRank": 93,
       "baseCount": 228
     },
@@ -1417,8 +1429,8 @@
       },
       "sprintRank": 22,
       "sprintCount": 413,
-      "gripRank": 277,
-      "gripCount": 399,
+      "gripRank": 309,
+      "gripCount": 440,
       "baseRank": 10,
       "baseCount": 228
     },
@@ -1441,8 +1453,8 @@
       },
       "sprintRank": 85,
       "sprintCount": 413,
-      "gripRank": 311,
-      "gripCount": 399
+      "gripRank": 347,
+      "gripCount": 440
     },
     {
       "id": "kyungnam-3",
@@ -1463,8 +1475,8 @@
       },
       "sprintRank": 116,
       "sprintCount": 413,
-      "gripRank": 206,
-      "gripCount": 399,
+      "gripRank": 233,
+      "gripCount": 440,
       "baseRank": 80,
       "baseCount": 228
     },
@@ -1487,8 +1499,8 @@
       },
       "sprintRank": 128,
       "sprintCount": 413,
-      "gripRank": 74,
-      "gripCount": 399,
+      "gripRank": 83,
+      "gripCount": 440,
       "baseRank": 116,
       "baseCount": 228
     },
@@ -1511,8 +1523,8 @@
       },
       "sprintRank": 134,
       "sprintCount": 413,
-      "gripRank": 28,
-      "gripCount": 399,
+      "gripRank": 31,
+      "gripCount": 440,
       "baseRank": 123,
       "baseCount": 228
     },
@@ -1535,8 +1547,8 @@
       },
       "sprintRank": 57,
       "sprintCount": 413,
-      "gripRank": 386,
-      "gripCount": 399,
+      "gripRank": 427,
+      "gripCount": 440,
       "baseRank": 9,
       "baseCount": 228
     },
@@ -1559,8 +1571,8 @@
       },
       "sprintRank": 79,
       "sprintCount": 413,
-      "gripRank": 181,
-      "gripCount": 399
+      "gripRank": 203,
+      "gripCount": 440
     },
     {
       "id": "gangneung-17",
@@ -1581,8 +1593,8 @@
       },
       "sprintRank": 118,
       "sprintCount": 413,
-      "gripRank": 272,
-      "gripCount": 399
+      "gripRank": 304,
+      "gripCount": 440
     },
     {
       "id": "gangneung-16",
@@ -1603,8 +1615,8 @@
       },
       "sprintRank": 187,
       "sprintCount": 413,
-      "gripRank": 328,
-      "gripCount": 399
+      "gripRank": 365,
+      "gripCount": 440
     },
     {
       "id": "gangneung-5",
@@ -1625,8 +1637,8 @@
       },
       "sprintRank": 215,
       "sprintCount": 413,
-      "gripRank": 144,
-      "gripCount": 399,
+      "gripRank": 160,
+      "gripCount": 440,
       "baseRank": 83,
       "baseCount": 228
     },
@@ -1649,8 +1661,8 @@
       },
       "sprintRank": 62,
       "sprintCount": 413,
-      "gripRank": 351,
-      "gripCount": 399
+      "gripRank": 390,
+      "gripCount": 440
     },
     {
       "id": "yatap-3",
@@ -1671,8 +1683,8 @@
       },
       "sprintRank": 64,
       "sprintCount": 413,
-      "gripRank": 201,
-      "gripCount": 399,
+      "gripRank": 227,
+      "gripCount": 440,
       "baseRank": 77,
       "baseCount": 228
     },
@@ -1695,8 +1707,8 @@
       },
       "sprintRank": 120,
       "sprintCount": 413,
-      "gripRank": 159,
-      "gripCount": 399,
+      "gripRank": 176,
+      "gripCount": 440,
       "baseRank": 59,
       "baseCount": 228
     },
@@ -1719,8 +1731,8 @@
       },
       "sprintRank": 173,
       "sprintCount": 413,
-      "gripRank": 99,
-      "gripCount": 399
+      "gripRank": 109,
+      "gripCount": 440
     },
     {
       "id": "yatap-11",
@@ -1741,8 +1753,8 @@
       },
       "sprintRank": 202,
       "sprintCount": 413,
-      "gripRank": 226,
-      "gripCount": 399
+      "gripRank": 256,
+      "gripCount": 440
     },
     {
       "id": "daejeon-15",
@@ -1763,8 +1775,8 @@
       },
       "sprintRank": 5,
       "sprintCount": 413,
-      "gripRank": 150,
-      "gripCount": 399
+      "gripRank": 167,
+      "gripCount": 440
     },
     {
       "id": "daejeon-6",
@@ -1785,8 +1797,8 @@
       },
       "sprintRank": 21,
       "sprintCount": 413,
-      "gripRank": 99,
-      "gripCount": 399,
+      "gripRank": 109,
+      "gripCount": 440,
       "baseRank": 57,
       "baseCount": 228
     },
@@ -1809,8 +1821,8 @@
       },
       "sprintRank": 29,
       "sprintCount": 413,
-      "gripRank": 28,
-      "gripCount": 399
+      "gripRank": 31,
+      "gripCount": 440
     },
     {
       "id": "daejeon-1",
@@ -1831,8 +1843,8 @@
       },
       "sprintRank": 51,
       "sprintCount": 413,
-      "gripRank": 280,
-      "gripCount": 399,
+      "gripRank": 313,
+      "gripCount": 440,
       "baseRank": 54,
       "baseCount": 228
     },
@@ -1855,8 +1867,8 @@
       },
       "sprintRank": 95,
       "sprintCount": 413,
-      "gripRank": 115,
-      "gripCount": 399,
+      "gripRank": 126,
+      "gripCount": 440,
       "baseRank": 55,
       "baseCount": 228
     },
@@ -1879,8 +1891,8 @@
       },
       "sprintRank": 38,
       "sprintCount": 413,
-      "gripRank": 127,
-      "gripCount": 399,
+      "gripRank": 139,
+      "gripCount": 440,
       "baseRank": 22,
       "baseCount": 228
     },
@@ -1903,8 +1915,8 @@
       },
       "sprintRank": 49,
       "sprintCount": 413,
-      "gripRank": 11,
-      "gripCount": 399,
+      "gripRank": 13,
+      "gripCount": 440,
       "baseRank": 50,
       "baseCount": 228
     },
@@ -1927,8 +1939,8 @@
       },
       "sprintRank": 60,
       "sprintCount": 413,
-      "gripRank": 37,
-      "gripCount": 399,
+      "gripRank": 40,
+      "gripCount": 440,
       "baseRank": 31,
       "baseCount": 228
     },
@@ -1951,8 +1963,8 @@
       },
       "sprintRank": 73,
       "sprintCount": 413,
-      "gripRank": 280,
-      "gripCount": 399,
+      "gripRank": 313,
+      "gripCount": 440,
       "baseRank": 110,
       "baseCount": 228
     },
@@ -1975,8 +1987,8 @@
       },
       "sprintRank": 126,
       "sprintCount": 413,
-      "gripRank": 156,
-      "gripCount": 399,
+      "gripRank": 173,
+      "gripCount": 440,
       "baseRank": 72,
       "baseCount": 228
     },
@@ -1999,8 +2011,8 @@
       },
       "sprintRank": 36,
       "sprintCount": 413,
-      "gripRank": 139,
-      "gripCount": 399,
+      "gripRank": 153,
+      "gripCount": 440,
       "baseRank": 13,
       "baseCount": 228
     },
@@ -2023,8 +2035,8 @@
       },
       "sprintRank": 66,
       "sprintCount": 413,
-      "gripRank": 56,
-      "gripCount": 399,
+      "gripRank": 63,
+      "gripCount": 440,
       "baseRank": 38,
       "baseCount": 228
     },
@@ -2047,8 +2059,8 @@
       },
       "sprintRank": 76,
       "sprintCount": 413,
-      "gripRank": 124,
-      "gripCount": 399,
+      "gripRank": 135,
+      "gripCount": 440,
       "baseRank": 17,
       "baseCount": 228
     },
@@ -2071,8 +2083,8 @@
       },
       "sprintRank": 76,
       "sprintCount": 413,
-      "gripRank": 162,
-      "gripCount": 399
+      "gripRank": 179,
+      "gripCount": 440
     },
     {
       "id": "gwangju-first-2",
@@ -2093,8 +2105,8 @@
       },
       "sprintRank": 85,
       "sprintCount": 413,
-      "gripRank": 234,
-      "gripCount": 399,
+      "gripRank": 264,
+      "gripCount": 440,
       "baseRank": 36,
       "baseCount": 228
     },
@@ -2117,8 +2129,8 @@
       },
       "sprintRank": 26,
       "sprintCount": 413,
-      "gripRank": 328,
-      "gripCount": 399
+      "gripRank": 365,
+      "gripCount": 440
     },
     {
       "id": "gwangju-dongsung-1",
@@ -2139,8 +2151,8 @@
       },
       "sprintRank": 33,
       "sprintCount": 413,
-      "gripRank": 302,
-      "gripCount": 399,
+      "gripRank": 337,
+      "gripCount": 440,
       "baseRank": 27,
       "baseCount": 228
     },
@@ -2163,8 +2175,8 @@
       },
       "sprintRank": 54,
       "sprintCount": 413,
-      "gripRank": 49,
-      "gripCount": 399,
+      "gripRank": 55,
+      "gripCount": 440,
       "baseRank": 49,
       "baseCount": 228
     },
@@ -2187,8 +2199,8 @@
       },
       "sprintRank": 63,
       "sprintCount": 413,
-      "gripRank": 341,
-      "gripCount": 399
+      "gripRank": 379,
+      "gripCount": 440
     },
     {
       "id": "gwangju-dongsung-4",
@@ -2209,8 +2221,8 @@
       },
       "sprintRank": 91,
       "sprintCount": 413,
-      "gripRank": 189,
-      "gripCount": 399,
+      "gripRank": 214,
+      "gripCount": 440,
       "baseRank": 66,
       "baseCount": 228
     },
@@ -2233,8 +2245,8 @@
       },
       "sprintRank": 12,
       "sprintCount": 413,
-      "gripRank": 234,
-      "gripCount": 399,
+      "gripRank": 264,
+      "gripCount": 440,
       "baseRank": 6,
       "baseCount": 228
     },
@@ -2257,8 +2269,8 @@
       },
       "sprintRank": 24,
       "sprintCount": 413,
-      "gripRank": 16,
-      "gripCount": 399,
+      "gripRank": 19,
+      "gripCount": 440,
       "baseRank": 19,
       "baseCount": 228
     },
@@ -2281,8 +2293,8 @@
       },
       "sprintRank": 31,
       "sprintCount": 413,
-      "gripRank": 81,
-      "gripCount": 399,
+      "gripRank": 91,
+      "gripCount": 440,
       "baseRank": 22,
       "baseCount": 228
     },
@@ -2305,8 +2317,8 @@
       },
       "sprintRank": 41,
       "sprintCount": 413,
-      "gripRank": 379,
-      "gripCount": 399
+      "gripRank": 420,
+      "gripCount": 440
     },
     {
       "id": "sekwang-20",
@@ -2327,8 +2339,8 @@
       },
       "sprintRank": 112,
       "sprintCount": 413,
-      "gripRank": 285,
-      "gripCount": 399
+      "gripRank": 318,
+      "gripCount": 440
     },
     {
       "id": "daegu-3",
@@ -2349,8 +2361,8 @@
       },
       "sprintRank": 8,
       "sprintCount": 413,
-      "gripRank": 68,
-      "gripCount": 399,
+      "gripRank": 76,
+      "gripCount": 440,
       "baseRank": 1,
       "baseCount": 228
     },
@@ -2373,8 +2385,8 @@
       },
       "sprintRank": 53,
       "sprintCount": 413,
-      "gripRank": 219,
-      "gripCount": 399,
+      "gripRank": 248,
+      "gripCount": 440,
       "baseRank": 47,
       "baseCount": 228
     },
@@ -2419,8 +2431,8 @@
       },
       "sprintRank": 82,
       "sprintCount": 413,
-      "gripRank": 334,
-      "gripCount": 399,
+      "gripRank": 371,
+      "gripCount": 440,
       "baseRank": 33,
       "baseCount": 228
     },
@@ -2443,8 +2455,8 @@
       },
       "sprintRank": 150,
       "sprintCount": 413,
-      "gripRank": 399,
-      "gripCount": 399
+      "gripRank": 440,
+      "gripCount": 440
     },
     {
       "id": "bugil-2",
@@ -2465,8 +2477,8 @@
       },
       "sprintRank": 7,
       "sprintCount": 413,
-      "gripRank": 84,
-      "gripCount": 399,
+      "gripRank": 94,
+      "gripCount": 440,
       "baseRank": 14,
       "baseCount": 228
     },
@@ -2489,8 +2501,8 @@
       },
       "sprintRank": 32,
       "sprintCount": 413,
-      "gripRank": 244,
-      "gripCount": 399,
+      "gripRank": 274,
+      "gripCount": 440,
       "baseRank": 24,
       "baseCount": 228
     },
@@ -2513,8 +2525,8 @@
       },
       "sprintRank": 35,
       "sprintCount": 413,
-      "gripRank": 174,
-      "gripCount": 399,
+      "gripRank": 193,
+      "gripCount": 440,
       "baseRank": 35,
       "baseCount": 228
     },
@@ -2538,7 +2550,7 @@
       "sprintRank": 56,
       "sprintCount": 413,
       "gripRank": 1,
-      "gripCount": 399,
+      "gripCount": 440,
       "baseRank": 52,
       "baseCount": 228
     },
@@ -2561,8 +2573,8 @@
       },
       "sprintRank": 59,
       "sprintCount": 413,
-      "gripRank": 42,
-      "gripCount": 399
+      "gripRank": 45,
+      "gripCount": 440
     }
   ],
   "rankings": {
@@ -2925,6 +2937,24 @@
       },
       {
         "rank": 10,
+        "value": 74.5,
+        "name": "최연수",
+        "schoolId": "kyunggi-commercial",
+        "grade": "1",
+        "position": "포수",
+        "playerId": null
+      },
+      {
+        "rank": 11,
+        "value": 74.3,
+        "name": "이현우",
+        "schoolId": "seoul",
+        "grade": "2",
+        "position": "투수",
+        "playerId": "seoul-13"
+      },
+      {
+        "rank": 12,
         "value": 74.2,
         "name": "정주원",
         "schoolId": "busan",
@@ -2933,7 +2963,7 @@
         "playerId": null
       },
       {
-        "rank": 11,
+        "rank": 13,
         "value": 74.1,
         "name": "이성곤",
         "schoolId": "choongam",
@@ -2942,7 +2972,7 @@
         "playerId": "choongam-7"
       },
       {
-        "rank": 12,
+        "rank": 14,
         "value": 73.6,
         "name": "이동윤",
         "schoolId": "daejeon",
@@ -2951,7 +2981,7 @@
         "playerId": null
       },
       {
-        "rank": 13,
+        "rank": 15,
         "value": 73.5,
         "name": "엄백호",
         "schoolId": "seoul",
@@ -2960,19 +2990,10 @@
         "playerId": null
       },
       {
-        "rank": 13,
+        "rank": 15,
         "value": 73.5,
         "name": "이승진",
         "schoolId": "bugil",
-        "grade": "2",
-        "position": "투수",
-        "playerId": null
-      },
-      {
-        "rank": 15,
-        "value": 72.9,
-        "name": "김재혁",
-        "schoolId": "choongam",
         "grade": "2",
         "position": "투수",
         "playerId": null

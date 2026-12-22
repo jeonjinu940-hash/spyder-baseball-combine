@@ -37,7 +37,7 @@
 
 ## 현재 상태 · 남은 일
 - 사이트: https://spyder-baseball-combine.onrender.com (GitHub `jeonjinu940-hash/spyder-baseball-combine`, `main` push → 자동 배포)
-- 최근 반영 기록 파일: `(SPYDER) 베이스볼컴바인 기록 (12.12).xlsx` (2026-12-14 반영). 사용자는 날짜별 새 엑셀을 넣고 "기록 반영해줘"라고 요청한다.
+- 최근 반영 기록 파일: `(SPYDER) 베이스볼컴바인 기록 (12.22).xlsx` (2026-12-22 반영, 사용자가 '최종 업데이트'라고 함 — 측정 492명). 사용자는 날짜별 새 엑셀을 넣고 "기록 반영해줘"라고 요청한다.
   기록 엑셀 원본은 `AI 자동화` 폴더에서도 수정된다(워크스페이스 컴바인 탭이 사용) — 사용자가 거기서 고치고 파일명 날짜를 바꾸기도 하므로, 반영 요청 시 `AI 자동화` 폴더의 최신 기록 엑셀과 프로젝트 폴더 사본을 비교해 최신본을 복사해 쓴다.
 - 참가 학교 21개. 마산용마고는 참가 학교·지도·선수 기록에서 빼고 실시간 순위·나의 기록에만 악력 반영(`schools.json` `rankOnly`·`gripOnly`).
 - 방문자 수(TODAY)·관리자 방문 기록 시트: 연결 완료(2026-12-07). 시트 https://docs.google.com/spreadsheets/d/1BV6TRMhG8HMMdYrTxk2vImvidMKIQd1C-aVkOOE7wVA , 웹 앱 URL 은 `src/config/visits.json`. Apps Script 매개변수 `sid`·`c` 는 구글 예약어(요청 막힘).- SHOP 탭(2026-12-10): 패딩 3·야구화 2. 기획서 `SPYDER_BASEBALL_COMBINE_SHOP_VISITOR_ANALYTICS_PRD.md` 의 나머지(전용 할인 혜택, 관리자 상품 관리)는 미구현 — 쿠폰 정보 필요.
